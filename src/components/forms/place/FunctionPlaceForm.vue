@@ -1,10 +1,10 @@
 <template>
   <div class="wizard-center-form function-place-form">
-    <b-field
+    <app-field
       v-if="$attrs.place && !$attrs.place.id"
       label="Modifier le label"
     >
-      <b-input
+      <app-input
         v-model="updatedLabel"
         required
         type="text"
@@ -14,14 +14,14 @@
         @icon-right-click="updatedLabel = updatedLabel ? updatedLabel === initialLabel ? '' : initialLabel : ''"
         @keydown.ctrl.native="controlLabel($event)"
       />
-    </b-field>
-    <b-field
+    </app-field>
+    <app-field
       v-else
       label="Lieu existant : contacter l'administrateur pour modifier"
     >
       {{ $attrs.place.label }}
-    </b-field>
-    <b-field
+    </app-field>
+    <app-field
       v-if="$attrs.place && $attrs.place.functions && $attrs.place.functions.length > 0"
       label="Sélectionner une description déjà employée pour ce lieu"
       class="mb-5"
@@ -37,12 +37,12 @@
           {{ func }}
         </span>
       </span>
-    </b-field>
-    <b-field
+    </app-field>
+    <app-field
       :label="!updatedFunction || updatedFunction.length === 0 ? 'Ajouter une description' : 'Modifier la description'"
       class="mt-5"
     >
-      <b-input
+      <app-input
         v-model="updatedFunction"
         type="text"
         placeholder="Sous les remparts"
@@ -51,7 +51,7 @@
         @icon-right-click="updatedFunction = updatedFunction === initialFunction ? '' : initialFunction"
         @keydown.ctrl.native="controlFunction($event)"
       />
-    </b-field>
+    </app-field>
     <expanded-select
       v-if="updatedFunction ? updatedFunction.length > 0 : '*'"
       :items="filteredFunctions"
@@ -68,12 +68,13 @@
 import { mapActions } from "vuex";
 import ExpandedSelect from "@/components/ui/ExpandedSelect.vue";
 
+import AppField from "@/components/ui/AppField.vue";
+import AppInput from "@/components/ui/AppInput.vue";
+
 export default {
   name: "FunctionPlaceForm",
   emit: ["manage-place-data"],
-  components: {
-    ExpandedSelect,
-  },
+  components: { ExpandedSelect, AppField, AppInput },
   data() {
     return {
       initialLabel: "",

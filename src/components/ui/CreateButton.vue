@@ -1,5 +1,5 @@
 <template>
-  <b-button
+  <app-button
     type="is-primary"
     :label="label"
     class="create-btn"
@@ -9,8 +9,11 @@
 </template>
 
 <script>
+import AppButton from "@/components/ui/AppButton.vue";
+
 export default {
   name: "CreateButton",
+  components: { AppButton },
   props: {
     label: {type: String, required: true},
     loading: {type: Boolean, required: false},

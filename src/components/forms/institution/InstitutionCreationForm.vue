@@ -1,31 +1,36 @@
 <template>
   <div class="wizard-center-form">
-    <b-field label="Nom de l'institution *">
-      <b-input
+    <app-field label="Nom de l'institution *">
+      <app-input
         v-model="name"
         placeholder="Paris, Bibl. nat. Fr."
       />
-    </b-field>
-    <b-field label="Identifiant de référence">
-      <b-input
+    </app-field>
+    <app-field label="Identifiant de référence">
+      <app-input
         v-model="idRef"
         placeholder="https://data.bnf.fr/ark:/12148/cb123351707"
       />
-    </b-field>
+    </app-field>
 
-    <b-button
+    <app-button
       type="is-primary is-pulled-right"
       :disabled="!name"
       @click="addInstitution"
     >
       Ajouter
-    </b-button>
+    </app-button>
   </div>
 </template>
 
 <script>
+import AppButton from "@/components/ui/AppButton.vue";
+import AppField from "@/components/ui/AppField.vue";
+import AppInput from "@/components/ui/AppInput.vue";
+
 export default {
   name: "InstitutionTextInputForm",
+  components: { AppButton, AppField, AppInput },
   emits: ["manage-witness-data", "goto-wizard-step"],
   data() {
     return {

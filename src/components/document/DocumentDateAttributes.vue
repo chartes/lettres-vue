@@ -20,14 +20,14 @@
         :class="!editMode ? 'edit-btn' : 'close-btn'"
         @click="!editMode? enterEditMode() : leaveEditMode()"
       />
-      <b-field
+      <app-field
         label="Date de rédaction"
         label-position="inside"
         :type="creationTmpIsValid !== true ? 'is-danger' : null"
         :message="creationTmpIsValid !== true ? creationTmpIsValid !== false ? creationTmpIsValid : 'Format incorrect (AAAA-MM-JJ)' : null"
         @dblclick.native="enterEditMode"
       >
-        <b-input
+        <app-input
           v-model="creation"
           class="creation-date-input"
           name="creation"
@@ -36,13 +36,13 @@
           :disabled="!editMode"
           @keyup.esc.native="cancelInput($event)"
         />
-      </b-field>
-      <b-field
+      </app-field>
+      <app-field
         label="Étiquette"
         label-position="inside"
         @dblclick.native="enterEditMode"
       >
-        <b-input
+        <app-input
           v-model="creationLabel"
           class="creation-date-input"
           name="creationLabel"
@@ -51,15 +51,15 @@
           :disabled="!editMode"
           @keyup.esc.native="cancelInput($event)"
         />
-      </b-field>
-      <b-field
+      </app-field>
+      <app-field
         label="Rédigée avant le"
         label-position="inside"
         :type="notAfterTmpIsValid !== true ? 'is-danger' : null"
         :message="notAfterTmpIsValid !== true ? notAfterTmpIsValid !== false ? notAfterTmpIsValid : 'Format incorrect (AAAA-MM-JJ)' : null"
         @dblclick.native="enterEditMode"
       >
-        <b-input
+        <app-input
           v-model="creationNotAfter"
           class="creation-date-input"
           name="creationNotAfter"
@@ -68,7 +68,7 @@
           :disabled="!editMode"
           @keyup.esc.native="cancelInput($event)"
         />
-      </b-field>
+      </app-field>
       <div
         v-if="editMode && isModified"
         class="control"
@@ -92,24 +92,24 @@
       v-else
       class="creation-date"
     >
-      <!--<b-field
+      <!--<app-field
         label="Date de rédaction"
         class="creation-date-input"
       >
         <span class="control">{{ creation }}</span>
-      </b-field>-->
-      <b-field
+      </app-field>-->
+      <app-field
         label="Étiquette"
         class="creation-date-input"
       >
         <span class="control">{{ creationLabel }}</span>
-      </b-field>
-      <!--<b-field
+      </app-field>
+      <!--<app-field
         label="Rédigé avant le"
         class="creation-date-input"
       >
         <span class="control">{{ creationNotAfter }}</span>
-      </b-field>-->
+      </app-field>-->
     </div>
   </div>
 </template>
@@ -117,9 +117,12 @@
 import { mapState } from "vuex";
 import SaveButtonIcon from "@/components/ui/SaveButtonIcon.vue";
 
+import AppField from "@/components/ui/AppField.vue";
+import AppInput from "@/components/ui/AppInput.vue";
+
 export default {
   name: "DocumentAttributes",
-  components: {SaveButtonIcon},
+  components: { SaveButtonIcon, AppField, AppInput },
   props: {
     editable: {
       type: Boolean,

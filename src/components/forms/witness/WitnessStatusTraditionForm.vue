@@ -1,7 +1,7 @@
 <template>
   <div>
-    <b-field label="Statut">
-      <b-select
+    <app-field label="Statut">
+      <app-select
         v-model="selectedStatus"
         multiple
         native-size="4"
@@ -14,11 +14,11 @@
         >
           {{ status.label }}
         </option>
-      </b-select>
-    </b-field>
+      </app-select>
+    </app-field>
 
-    <b-field label="Tradition">
-      <b-select
+    <app-field label="Tradition">
+      <app-select
         v-model="selectedTradition"
         multiple
         native-size="4"
@@ -31,16 +31,20 @@
         >
           {{ tradition.label }}
         </option>
-      </b-select>
-    </b-field>
+      </app-select>
+    </app-field>
   </div>
 </template>
 
 <script>
 import { statuses, traditions } from "@/components/forms/data";
 
+import AppField from "@/components/ui/AppField.vue";
+import AppSelect from "@/components/ui/AppSelect.vue";
+
 export default {
   name: "WitnessStatusTraditionForm",
+  components: { AppField, AppSelect },
   emit: ["manage-witness-data"],
   data() {
     return {

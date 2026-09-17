@@ -2,7 +2,7 @@
   <div>
     <page-title :title="'Créer un nouveau document'" />
     <section>
-      <b-field
+      <app-field
         :label="'Renseigner le titre du document'"
         :type="invalidTitle ? 'is-danger' : null"
         :message="invalidTitle ? 'Titre obligatoire' : null"
@@ -13,7 +13,7 @@
           :formats="[['italic', 'superscript']]"
           :options="{ placeholder: 'Ex. Français 3512, Ms. 564, K 35' }"
         />
-      </b-field>
+      </app-field>
       <create-button
         label="Créer le document"
         :loading="loading"
@@ -30,13 +30,13 @@ import { mapState, mapActions } from "vuex";
 import PageTitle from "@/components/ui/PageTitle";
 import CreateButton from "@/components/ui/CreateButton.vue"
 
+import AppField from "@/components/ui/AppField.vue";
+
 export default {
   name: "DocumentCreationPage",
-  components: {
-    RichTextEditor,
+  components: { RichTextEditor,
     PageTitle,
-    CreateButton,
-  },
+    CreateButton, AppField },
   data() {
     return {
       title: "Ceci est le titre du nouveau document",

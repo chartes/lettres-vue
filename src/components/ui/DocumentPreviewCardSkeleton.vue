@@ -2,7 +2,7 @@
   <article class="media">
     <figure class="media-left">
       <p class="image is-64x64">
-        <b-skeleton
+        <app-skeleton
           width="128px"
           height="170px"
         />
@@ -11,11 +11,11 @@
     <div class="media-content">
       <div class="content">
         <p>
-          <b-skeleton
+          <app-skeleton
             active
             width="40%"
           />
-          <b-skeleton height="120px" />
+          <app-skeleton height="120px" />
         </p>
       </div>
     </div>
@@ -25,8 +25,11 @@
 <script>
 import { mapState, mapActions, mapGetters } from "vuex";
 
+import AppSkeleton from "@/components/ui/AppSkeleton.vue";
+
 export default {
   name: "DocumentPreviewCardSkeleton",
+  components: { AppSkeleton },
   props: {},
   data() {
     return {

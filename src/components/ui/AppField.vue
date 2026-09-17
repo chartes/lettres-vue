@@ -1,7 +1,11 @@
 <template>
   <div
     class="field"
-    :class="{ 'is-expanded': expanded }"
+    :class="{
+      'is-expanded': expanded,
+      'is-floating-in-label': hasLabel && labelPosition === 'inside',
+      'is-floating-label': hasLabel && labelPosition === 'on-border',
+    }"
   >
     <label
       v-if="hasLabel"
@@ -57,6 +61,7 @@ export default {
     addons: { type: Boolean, default: true },
     position: { type: String, default: null },
     expanded: { type: Boolean, default: false },
+    labelPosition: { type: String, default: null },
   },
   computed: {
     hasLabel() {

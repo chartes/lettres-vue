@@ -11,19 +11,22 @@
       <p class="has-text-justified mb-2">
         Chaque collection est placée sous la responsabilité d’un ou de plusieurs responsables scientifiques qui définissent la visée de leur entreprise éditoriale et le champ de leurs investigations. Chaque lettre constitue un item avec sa référence propre et peut ainsi apparaître dans différentes collections dans l’hypothèse où l’expéditeur et le destinataire font chacun l’objet d’une collection.
       </p>
-      <b-button
+      <app-button
         tag="router-link"
         to="/collections"
         type="is-primary">
         Découvrir les collections
-      </b-button>
+      </app-button>
     </section>
   </article>
 </template>
 
 <script>
+import AppButton from "@/components/ui/AppButton.vue";
+
 export default {
-  name: 'project'
+  name: 'project',
+  components: { AppButton },
 }
 </script>
 <style scoped lang="scss">

@@ -2,7 +2,7 @@
   <div v-if="current_user.isAdmin">
     <page-title :title="`Créer une nouvelle ${collectionType}`" />
     <section>
-      <b-field
+      <app-field
         :label="`Renseigner le titre de la ${collectionType}`"
         :type="error.field === 'title' ? 'is-danger' : null"
         :message="error.field === 'title' ? error.title : null"
@@ -14,21 +14,21 @@
           :placeholder="`Titre de la ${collectionType}`"
           @focus="$event.target.select()"
         >
-      </b-field>
-      <b-field :label="`Renseigner la description de la ${collectionType}`">
+      </app-field>
+      <app-field :label="`Renseigner la description de la ${collectionType}`">
         <rich-text-editor
           v-model="description"
           :multiline="true"
           :formats="[['italic', 'superscript']]"
           :options="{ placeholder: `Description de la ${collectionType}` }"
         />
-      </b-field>
-      <b-field
+      </app-field>
+      <app-field
         label="Curator"
         :type="!curatorId ? 'is-danger' : error.field === 'curator' ? 'is-danger' : null"
         :message="!curatorId ? 'Curator obligatoire' : error.field === 'curator' ? error.title : null"
       >
-        <b-select
+        <app-select
           v-model="curatorId"
         >
           <option
@@ -38,8 +38,8 @@
           >
             {{ option.username }}
           </option>
-        </b-select>
-      </b-field>
+        </app-select>
+      </app-field>
       <create-button
         :label="`Créer la ${collectionType}`"
         class="create-button"
@@ -67,13 +67,14 @@ import { mapState, mapActions } from "vuex";
 import PageTitle from "@/components/ui/PageTitle";
 import CreateButton from "@/components/ui/CreateButton.vue"
 
+import AppField from "@/components/ui/AppField.vue";
+import AppSelect from "@/components/ui/AppSelect.vue";
+
 export default {
   name: "CollectionCreationPage",
-  components: {
-    RichTextEditor,
+  components: { RichTextEditor,
     PageTitle,
-    CreateButton,
-  },
+    CreateButton, AppField, AppSelect },
   props: ["collectionId"],
   data() {
     return {

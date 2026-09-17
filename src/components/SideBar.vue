@@ -2,7 +2,7 @@
   <aside class="menu">
     <search-box class="mt-5 mb-2" />
     <router-link :to="{ name: 'search' }">
-      <b-button
+      <app-button
         icon-right="sliders-h"
         icon-pack="fa"
         class="mb-5 is-pulled-right toggle-form-btn"
@@ -10,7 +10,7 @@
         @click="setAdvancedSearchFormVisibility"
       >
         Recherche avancée
-      </b-button>
+      </app-button>
     </router-link>
     <p class="menu-label">
       Général
@@ -174,9 +174,11 @@
 import { mapState, mapGetters, mapActions } from "vuex";
 import SearchBox from "@/components/SearchBox";
 
+import AppButton from "@/components/ui/AppButton.vue";
+
 export default {
   name: "NavBar",
-  components: { SearchBox },
+  components: { SearchBox, AppButton },
   data() {
     return {};
   },

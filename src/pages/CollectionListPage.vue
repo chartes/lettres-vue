@@ -12,8 +12,8 @@
     <div v-if="!isLoading">
       <div class="collection-list-header is-flex is-justify-content-space-between is-align-items-center">
         <div class="search-container">
-          <b-field>
-            <b-input
+          <app-field>
+            <app-input
               v-model="searchTerm"
               placeholder="Rechercher une collection"
               type="search"
@@ -21,7 +21,7 @@
               icon-right-clickable
               @icon-right-click="searchTerm=''"
             />
-          </b-field>
+          </app-field>
         </div>
         <span
           v-if="current_user && current_user.isAdmin"
@@ -133,13 +133,14 @@ import CollectionListItem from "@/components/CollectionListItem.vue"
 import CollectionSearchResult from "@/components/CollectionSearchResult.vue"
 import CreateButton from "@/components/ui/CreateButton.vue"
 
+import AppField from "@/components/ui/AppField.vue";
+import AppInput from "@/components/ui/AppInput.vue";
+
 export default {
   name: "CollectionsPage",
-  components: {
-    CollectionListItem,
+  components: { CollectionListItem,
     CollectionSearchResult,
-    CreateButton,
-  },
+    CreateButton, AppField, AppInput },
   data() {
     return {
       searchTerm: "",

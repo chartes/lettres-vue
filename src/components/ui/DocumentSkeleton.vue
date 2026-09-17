@@ -3,7 +3,7 @@
     <div class="media-content">
       <div class="content">
         <p class="mb-5">
-          <b-skeleton
+          <app-skeleton
             active
             width="50%"
             height="32px"
@@ -21,7 +21,7 @@
               class="level-item"
               style="width: 30%"
             >
-              <b-skeleton
+              <app-skeleton
                 active
                 height="50px"
               /> 
@@ -30,7 +30,7 @@
               class="level-item"
               style="width: 30%"
             >
-              <b-skeleton
+              <app-skeleton
                 active
                 height="50px"
               />
@@ -38,10 +38,10 @@
           </div>
         </div>
         <p>
-          <b-skeleton height="150px" />
-          <b-skeleton height="150px" />
-          <b-skeleton height="320px" />
-          <b-skeleton height="60px" />
+          <app-skeleton height="150px" />
+          <app-skeleton height="150px" />
+          <app-skeleton height="320px" />
+          <app-skeleton height="60px" />
         </p>
       </div>
     </div>
@@ -51,8 +51,11 @@
 <script>
 import { mapState, mapActions, mapGetters } from "vuex";
 
+import AppSkeleton from "@/components/ui/AppSkeleton.vue";
+
 export default {
   name: "DocumentSkeleton",
+  components: { AppSkeleton },
   props: {},
   data() {
     return {

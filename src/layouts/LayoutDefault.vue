@@ -31,13 +31,13 @@
           <div
             class="row is-flex is-justify-content-center"
           >
-            <b-button
+            <app-button
               tag="router-link"
               to="/about"
               class="portail_button"
             >
               À propos du portail
-            </b-button>
+            </app-button>
           </div>
         </div>
         <div class="row search_row is-align-items-center">
@@ -179,15 +179,15 @@ import AdvancedSearchForm from "@/components/AdvancedSearchForm.vue";
 import background_image from "@/assets/images/about.jpg";
 /*import SideBar from "@/components/SideBar.vue";*/
 
+import AppButton from "@/components/ui/AppButton.vue";
+
 export default {
   name: "LayoutDefault",
   emit: ["refresh-viewer"],
-  components: {
-    NavBar,
+  components: { NavBar,
     /*SideBar,*/
     SearchBox,
-    AdvancedSearchForm,
-  },
+    AdvancedSearchForm, AppButton },
   data: function () {
     return {
       background_image: background_image,
