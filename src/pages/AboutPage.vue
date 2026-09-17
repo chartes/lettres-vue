@@ -14,48 +14,48 @@
         <div class="container fluid tab-tabs-parent"
              :class="isMenuOpened?'opened':''"
         >
-          <b-tabs
+          <app-tabs
             type="is-toggle"
             size="is-medium"
             vertical
             @click.native="scrollToTop"
           >
-            <b-tab-item
+            <app-tab-item
               key="contents"
               label="La correspondance"
               icon=""
             >
               <contents-section />
-            </b-tab-item>
-            <b-tab-item
+            </app-tab-item>
+            <app-tab-item
               key="project"
               label="Le projet"
               icon=""
             >
               <project-section />
-            </b-tab-item>
-            <b-tab-item
+            </app-tab-item>
+            <app-tab-item
               key="members"
               label="Membres"
               icon=""
             >
               <members-section />
-            </b-tab-item>
-            <b-tab-item
+            </app-tab-item>
+            <app-tab-item
               key="collections"
               label="Les collections"
               icon=""
             >
               <collections-section />
-            </b-tab-item>
-            <b-tab-item
+            </app-tab-item>
+            <app-tab-item
               key="editions"
               label="Les éditions"
               icon=""
             >
               <editions-section />
-            </b-tab-item>
-          </b-tabs>
+            </app-tab-item>
+          </app-tabs>
         </div>
       </div>
     </div>
@@ -69,9 +69,12 @@ import MembersSection from '../pages/about/MembersSection'
 import CollectionsSection from '../pages/about/CollectionsSection'
 import EditionsSection from '../pages/about/EditionsSection'
 
+import AppTabItem from "@/components/ui/AppTabItem.vue";
+import AppTabs from "@/components/ui/AppTabs.vue";
+
 export default {
   name: "AboutPage",
-  components: { ContentsSection, ProjectSection, MembersSection, CollectionsSection, EditionsSection },
+  components: { ContentsSection, ProjectSection, MembersSection, CollectionsSection, EditionsSection, AppTabItem, AppTabs },
   data () {
     return {
       isMenuOpened: false

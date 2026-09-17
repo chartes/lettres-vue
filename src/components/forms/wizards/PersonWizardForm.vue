@@ -29,8 +29,8 @@
         </h2>
       </div>
       <div class="center-content-area">
-        <b-tabs v-model="activeTab">
-          <b-tab-item
+        <app-tabs v-model="activeTab">
+          <app-tab-item
             v-for="(stepItem, i) in stepItems"
             :key="`center-step-${i}`"
             :label="stepItem.center ? stepItem.center.label : `center-step-${i}`"
@@ -43,18 +43,18 @@
                 @manage-person-data="managePersonData"
               />
             </keep-alive>
-          </b-tab-item>
-        </b-tabs>
+          </app-tab-item>
+        </app-tabs>
       </div>
       <div
         v-if="popupMode"
         class="leftbar-content-area"
       >
-        <b-tabs
+        <app-tabs
           v-model="activeTab"
           :animated="false"
         >
-          <b-tab-item
+          <app-tab-item
             v-for="(stepItem, i) in stepItems"
             :key="`left-step-${i}`"
             :label="stepItem.left ? stepItem.left.label : `left-step-${i}`"
@@ -67,8 +67,8 @@
                 @manage-person-data="managePersonData"
               />
             </keep-alive>
-          </b-tab-item>
-        </b-tabs>
+          </app-tab-item>
+        </app-tabs>
       </div>
 
       <div
@@ -141,11 +141,14 @@ import FunctionPersonForm from "@/components/forms/person/FunctionPersonForm.vue
 
 import AppButton from "@/components/ui/AppButton.vue";
 
+import AppTabItem from "@/components/ui/AppTabItem.vue";
+import AppTabs from "@/components/ui/AppTabs.vue";
+
 export default {
   name: "PersonWizardForm",
   components: { SelectOrCreatePersonForm,
     PersonInfoCard,
-    FunctionPersonForm, AppButton },
+    FunctionPersonForm, AppButton, AppTabItem, AppTabs },
   props: {
     subtitle: { type: String, default: null },
     popupMode: { type: Boolean, default: true },

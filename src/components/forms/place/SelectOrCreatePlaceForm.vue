@@ -1,7 +1,7 @@
 <template>
   <div class="place-wizard-center-form">
-    <b-tabs v-model="activeTab">
-      <b-tab-item
+    <app-tabs v-model="activeTab">
+      <app-tab-item
         id="search"
         label="Référentiel de l'application"
       >
@@ -10,9 +10,9 @@
           :popup-mode="popupMode"
           @manage-place-data="managePlaceData"
         />
-      </b-tab-item>
+      </app-tab-item>
 
-      <b-tab-item
+      <app-tab-item
         v-if="popupMode"
         id="add"
         label="Nouveau lieu"
@@ -22,8 +22,8 @@
           :popup-mode="popupMode"
           @manage-place-data="managePlaceData"
         />
-      </b-tab-item>
-    </b-tabs>
+      </app-tab-item>
+    </app-tabs>
   </div>
 </template>
 
@@ -31,12 +31,13 @@
 import PlaceList from "@/components/sections/PlaceList.vue";
 import CreatePlaceForm from "@/components/forms/place/CreatePlaceForm.vue";
 
+import AppTabItem from "@/components/ui/AppTabItem.vue";
+import AppTabs from "@/components/ui/AppTabs.vue";
+
 export default {
   name: "SelectOrCreatePlaceForm",
-  components: {
-    PlaceList,
-    CreatePlaceForm,
-  },
+  components: { PlaceList,
+    CreatePlaceForm, AppTabItem, AppTabs },
   props: {
     popupMode: { type: Boolean, default: true },
   },

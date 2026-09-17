@@ -1,7 +1,7 @@
 <template>
   <div class="person-wizard-center-form">
-    <b-tabs v-model="activeTab">
-      <b-tab-item
+    <app-tabs v-model="activeTab">
+      <app-tab-item
         id="search"
         label="Référentiel de l'application"
       >
@@ -10,9 +10,9 @@
           :popup-mode="popupMode"
           @manage-person-data="managePersonData"
         />
-      </b-tab-item>
+      </app-tab-item>
 
-      <b-tab-item
+      <app-tab-item
         v-if="popupMode"
         id="add"
         label="Nouvelle personne"
@@ -22,8 +22,8 @@
           :popup-mode="popupMode"
           @manage-person-data="managePersonData"
         />
-      </b-tab-item>
-    </b-tabs>
+      </app-tab-item>
+    </app-tabs>
   </div>
 </template>
 
@@ -31,12 +31,13 @@
 import PersonList from "@/components/sections/PersonList.vue";
 import CreatePersonForm from "@/components/forms/person/CreatePersonForm.vue";
 
+import AppTabItem from "@/components/ui/AppTabItem.vue";
+import AppTabs from "@/components/ui/AppTabs.vue";
+
 export default {
   name: "SelectOrCreatePersonForm",
-  components: {
-    PersonList,
-    CreatePersonForm,
-  },
+  components: { PersonList,
+    CreatePersonForm, AppTabItem, AppTabs },
   props: {
     popupMode: { type: Boolean, default: true },
   },
