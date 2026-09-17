@@ -26,44 +26,44 @@
               </div>
               <div class="column">
                 <div class="witness-actions">
-                  <b-field
+                  <app-field
                     grouped
                     group-multiline
                   >
                     <div class="controls">
                       <div class="control">
-                        <b-taglist attached>
-                          <b-tag>statut</b-tag>
-                          <b-tag type="is-success is-light">
+                        <app-tag-list attached>
+                          <app-tag>statut</app-tag>
+                          <app-tag type="is-success is-light">
                             {{ witness.status }}
-                          </b-tag>
-                        </b-taglist>
+                          </app-tag>
+                        </app-tag-list>
                       </div>
                       <div
                         v-if="witness.tradition"
                         class="control"
                       >
-                        <b-taglist attached>
-                          <b-tag>tradition</b-tag>
-                          <b-tag type="is-success is-light">
+                        <app-tag-list attached>
+                          <app-tag>tradition</app-tag>
+                          <app-tag type="is-success is-light">
                             {{ witness.tradition }}
-                          </b-tag>
-                        </b-taglist>
+                          </app-tag>
+                        </app-tag-list>
                       </div>
                       <div
                         v-if="witness.institution"
                         class="control"
                       >
-                        <b-taglist attached>
-                          <b-tag>institution</b-tag>
-                          <b-tag type="is-success is-light">
+                        <app-tag-list attached>
+                          <app-tag>institution</app-tag>
+                          <app-tag type="is-success is-light">
                             {{ witness.institution.name }}
-                          </b-tag>
-                        </b-taglist>
+                          </app-tag>
+                        </app-tag-list>
                       </div>
                     </div>
                     <div class="buttons">
-                      <b-field v-if="editable">
+                      <app-field v-if="editable">
                         <div class="field has-addons">
                           <p class="handle control">
                             <button class="button is-small is-light arrows-btn">
@@ -98,8 +98,8 @@
                             </button>
                           </p>
                         </div>
-                      </b-field>
-                      <b-field>
+                      </app-field>
+                      <app-field>
                         <p class="control">
                           <button
                             rounded
@@ -115,9 +115,9 @@
                             <span class="icon is-small"/>
                           </button>
                         </p>
-                      </b-field>
+                      </app-field>
                     </div>
-                  </b-field>
+                  </app-field>
                 </div>
               </div>
             </span>
@@ -159,12 +159,14 @@ import { mapState, mapActions } from "vuex";
 import WitnessWizardForm from "@/components/forms/wizards/WitnessWizardForm";
 import draggable from "vuedraggable";
 
+import AppField from "@/components/ui/AppField.vue";
+import AppTag from "@/components/ui/AppTag.vue";
+import AppTagList from "@/components/ui/AppTagList.vue";
+
 export default {
   name: "WitnessList",
-  components: {
-    draggable,
-    WitnessWizardForm,
-  },
+  components: { draggable,
+    WitnessWizardForm, AppField, AppTag, AppTagList },
   props: {
     openModal: { type: Boolean, default: false },
     editable: { type: Boolean, default: false },

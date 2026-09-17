@@ -414,14 +414,14 @@
                         @add-note="addNote"
                         @close-witness-modal="openWitnessModal = false"
                       />
-                      <b-button
+                      <app-button
                         v-if="canEdit"
                         value="+"
                         class="open-modal-button "
                         @click="openWitnessModal = true"
                       >
                         <icon-add />
-                      </b-button>
+                      </app-button>
                     </div>
                   </template>
                 </b-collapse>
@@ -728,11 +728,12 @@ import NoteActions from "@/components/forms/editor/NoteActions.vue";
 import DocumentNotes from "@/components/document/DocumentNotes.vue";
 import escapeRegExp from "lodash/escapeRegExp";
 import MiradorViewer from "@/components/MiradorViewer.vue";
+import AppButton from "@/components/ui/AppButton.vue";
+
 export default {
   name: "Document",
   //emit: ["open-witness-modal"],
-  components: {
-    DocumentNotes,
+  components: { DocumentNotes,
     IconAdd,
     Changelog,
     DocumentSkeleton,
@@ -751,8 +752,7 @@ export default {
     PersonWizardForm,
     NoteForm,
     NoteActions,
-    MiradorViewer
-  },
+    MiradorViewer, AppButton },
   props: {
     docId: { required: true, type: Number },
     preview: { type: Boolean, default: false },

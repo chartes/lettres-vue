@@ -17,7 +17,7 @@
         </router-link>
       </div>
       <div class="row is-flex-direction-column my-5">
-        <b-field>
+        <app-field>
           <b-taginput
             v-model="tags"
             :data="filteredTags"
@@ -35,7 +35,7 @@
               {{ props.tags.label }}
             </template>
           </b-taginput>
-        </b-field>
+        </app-field>
         <div>
           <span
             v-if="tags.length >0 " 
@@ -57,7 +57,7 @@
           >
             <!-- check why key is label, id not available ? -->
             <span id="tag_flag">EXP</span>
-            <b-tag
+            <app-tag
               id="tag_label"
               :title="tag.label"
               :class="{selected: tag.isSelected === true}"
@@ -65,7 +65,7 @@
               @click.native="removeTag(tag)"
             >
               {{ tag.label }}
-            </b-tag>
+            </app-tag>
           </div>
           <div
             v-for="tag in tags.filter(pl => (pl.role_id === 2))"
@@ -74,7 +74,7 @@
             class="is-flex mb-1"
           >
             <span id="tag_flag">DES</span>
-            <b-tag
+            <app-tag
               id="tag_label"
               :title="tag.label"
               :class="{selected: tag.isSelected === true}"
@@ -82,7 +82,7 @@
               @click.native="removeTag(tag)"
             >
               {{ tag.label }}
-            </b-tag>
+            </app-tag>
           </div>
           <div
             v-for="tag in tags.filter(pl => (pl.role_id === 3))"
@@ -91,7 +91,7 @@
             class="is-flex mb-1"
           >
             <span id="tag_flag">CIT</span>
-            <b-tag
+            <app-tag
               id="tag_label"
               :title="tag.label"
               :class="{selected: tag.isSelected === true}"
@@ -99,7 +99,7 @@
               @click.native="removeTag(tag)"
             >
               {{ tag.label }}
-            </b-tag>
+            </app-tag>
           </div>
         </div>
       </div>
@@ -111,7 +111,11 @@
 import {mapState, mapActions} from "vuex";
 import {value} from "lodash/seq";
 
+import AppField from "@/components/ui/AppField.vue";
+import AppTag from "@/components/ui/AppTag.vue";
+
 export default {
+  components: { AppField, AppTag },
   props: {
     type: {
       type: String,

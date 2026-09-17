@@ -42,7 +42,7 @@
         </b-table>
       </div>
       <div class="buttons">
-        <b-button
+        <app-button
           :disabled="existingNote"
           :title="existingNote ? 'Une note est en cours de sélection' : 'Créer une nouvelle note pour cet appel'"
           type="is-primary"
@@ -50,8 +50,8 @@
           @click="newAction"
         >
           <span>Créer</span>
-        </b-button>
-        <b-button
+        </app-button>
+        <app-button
           :disabled="existingNote ? docNotesCount <= 1 : docNotesCount === 0"
           :title="existingNote ? docNotesCount <= 1 ? 'Cette note est l\'unique note existante' : 'Lier cet appel à une autre note' : 'Lier cet appel à une note existante'"
           type="is-primary"
@@ -59,8 +59,8 @@
           @click="updateLinkAction"
         >
           <span>Lier</span>
-        </b-button>
-        <b-button
+        </app-button>
+        <app-button
           :disabled="!existingNote"
           :title="!existingNote ? 'Aucune note sélectionnée' : 'Modifier le contenu de la note'"
           type="is-primary"
@@ -68,7 +68,7 @@
           @click="editAction"
         >
           <span>Éditer</span>
-        </b-button>
+        </app-button>
       </div>
       <div>
         <div
@@ -95,7 +95,7 @@
           </span>
         </div>
         <div class="buttons">
-          <b-button
+          <app-button
             :disabled="!existingNote"
             :title="!existingNote ? 'Aucune note sélectionnée' : ''"
             type="is-primary"
@@ -103,15 +103,15 @@
             @click="deleteAction(parseInt(inputData.formats.note.id))"
           >
             <span>Supprimer</span>
-          </b-button>
-          <b-button
+          </app-button>
+          <app-button
             title="Revenir à l'éditeur"
             type="is-primary"
             size="is-medium"
             @click="cancelNoteAction"
           >
             <span>Annuler</span>
-          </b-button>
+          </app-button>
         </div>
       </div>
     </div>
@@ -133,9 +133,11 @@
   import ModalConfirmNoteDelete from "@/components/forms/ModalConfirmNoteDelete.vue";
   import {removeContentEditableAttributesFromString} from "@/modules/document-helpers";
 
+  import AppButton from "@/components/ui/AppButton.vue";
+
   export default {
     name: "NoteActions",
-    components: {ModalConfirmNoteDelete},
+    components: { ModalConfirmNoteDelete, AppButton },
     props: {
       inputData: {
         type: Object,

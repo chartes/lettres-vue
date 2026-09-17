@@ -22,7 +22,7 @@
       />
     </div>
 
-    <b-field
+    <app-field
       label="Institution de conservation"
       class="institution-input"
     >
@@ -47,18 +47,18 @@
           Aucun résultat pour {{ searchedInstitutionName }}
         </template>
       </b-autocomplete>
-    </b-field>
+    </app-field>
   </div>
 </template>
 
 <script>
 import RichTextEditor from "@/components/forms/fields/RichTextEditor";
 
+import AppField from "@/components/ui/AppField.vue";
+
 export default {
   name: "WitnessInputForm",
-  components: {
-    RichTextEditor,
-  },
+  components: { RichTextEditor, AppField },
   emits: ["goto-wizard-step", "manage-witness-data", "add-note"],
   data() {
     const witness = this.$attrs.witness;

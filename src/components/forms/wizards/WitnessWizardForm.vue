@@ -77,15 +77,15 @@
           class="nav-footer-area"
       >
         <div class="buttons">
-          <b-button
+          <app-button
             type="is-primary"
             size="is-medium"
             @click="closeWizard"
           >
             Annuler
-          </b-button>
+          </app-button>
 
-          <b-button
+          <app-button
             v-if="currentStep.prev"
             type="is-primary"
             size="is-medium"
@@ -93,9 +93,9 @@
             @click="gotoPrevStep"
           >
             Précédent
-          </b-button>
+          </app-button>
 
-          <b-button
+          <app-button
             v-if="currentStep.next"
             type="is-primary"
             size="is-medium"
@@ -103,14 +103,14 @@
             @click="gotoNextStep"
           >
             <span>Suivant</span>
-          </b-button>
+          </app-button>
 
           <span
             v-for="(stepItem, i) in stepItems"
             :key="`footer-buttons-step-${i}`"
           >
             <span v-if="stepItem.footer && activeTab === i">
-              <b-button
+              <app-button
                 v-for="(button, j) in stepItem.footer.buttons"
                 :key="`button-${j}`"
                 :type="button.type ? button.type : 'is-primary'"
@@ -118,7 +118,7 @@
                 @click="button.action()"
               >
                 {{ button.label }}
-              </b-button>
+              </app-button>
             </span>
           </span>
         </div>
@@ -134,15 +134,15 @@ import InstitutionCreationForm from "@/components/forms/institution/InstitutionC
 import ImageSourceForm from "@/components/forms/manifest/ImageSourceForm";
 import ManifestCreationForm from "@/components/forms/manifest/ManifestCreationForm";
 
+import AppButton from "@/components/ui/AppButton.vue";
+
 export default {
   name: "WizardForm",
-  components: {
-    WitnessInputForm,
+  components: { WitnessInputForm,
     WitnessStatusTraditionForm,
     ImageSourceForm,
     InstitutionCreationForm,
-    ManifestCreationForm,
-  },
+    ManifestCreationForm, AppButton },
   props: {
     popupMode: { type: Boolean, default: true },
     witnessInput: {

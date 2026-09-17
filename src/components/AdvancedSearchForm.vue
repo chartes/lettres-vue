@@ -15,7 +15,7 @@
                     class="date_label m-2"
                     style="font-size: small"
                   >ENTRE</span>
-                  <b-field
+                  <app-field
                     class="is-inline-block mb-0"
                   >
                     <b-autocomplete
@@ -39,12 +39,12 @@
                         }
                       "
                     />
-                  </b-field>
+                  </app-field>
                   <span
                     class="date_label m-2"
                     style="font-size: small"
                   >ET</span>
-                  <b-field class="is-inline-block">
+                  <app-field class="is-inline-block">
                     <b-autocomplete
                       v-model="creationDateTo.year"
                       :data="filteredCreationDateToYear"
@@ -71,7 +71,7 @@
                         Aucun résultat
                       </template>
                     </b-autocomplete>
-                  </b-field>
+                  </app-field>
                 </div>
                 <div class="vue-slider-parent">
                   <vue-slider
@@ -117,7 +117,7 @@
 
       <!--<div class="divider is-left">Dates de temps</div>
       <section class="date-section">
-        <b-field label="Date de rédaction" grouped>
+        <app-field label="Date de rédaction" grouped>
           <b-autocomplete
             v-model="creationDateFrom.day"
             :data="filteredCreationDateFromDay"
@@ -186,17 +186,17 @@
           >
             <template #empty> Aucun résultat </template>
           </b-autocomplete>
-        </b-field>-->
+        </app-field>-->
 
       <!--
         date
         to
         -->
-      <!--<b-field>
-          <b-checkbox v-model="withDateRange"> Plage de dates (jusqu'au…) </b-checkbox>
-        </b-field>
+      <!--<app-field>
+          <app-checkbox v-model="withDateRange"> Plage de dates (jusqu'au…) </app-checkbox>
+        </app-field>
 
-        <b-field grouped>
+        <app-field grouped>
           <b-autocomplete
             v-model="creationDateTo.day"
             :data="filteredCreationDateToDay"
@@ -268,12 +268,12 @@
           >
             <template #empty> Aucun résultat </template>
           </b-autocomplete>
-        </b-field>
+        </app-field>
       </section>-->
 
       <!--<div class="divider is-left">Dates de lieu</div>
       <section class="places-section">
-        <b-field label="Expédition">
+        <app-field label="Expédition">
           <b-autocomplete
             :data="placeFromData"
             placeholder="Montpellier"
@@ -288,8 +288,8 @@
               {{ props.option.attributes.label }}
             </template>
           </b-autocomplete>
-        </b-field>
-        <b-field label="Destination">
+        </app-field>
+        <app-field label="Destination">
           <b-autocomplete
             :data="placeToData"
             placeholder="Genève"
@@ -303,12 +303,12 @@
               {{ props.option.attributes.label }}
             </template>
           </b-autocomplete>
-        </b-field>
+        </app-field>
       </section>-->
 
       <!--<div class="divider is-left">Correspondants</div>
       <section class="correspondents-section">
-        <b-field label="Expéditeur">
+        <app-field label="Expéditeur">
           <b-autocomplete
             :data="personFromData"
             placeholder="Henri IV"
@@ -322,8 +322,8 @@
               {{ props.option.label }}
             </template>
           </b-autocomplete>
-        </b-field>
-        <b-field label="Destinataire">
+        </app-field>
+        <app-field label="Destinataire">
           <b-autocomplete
             :data="personToData"
             placeholder="Catherine de Médicis"
@@ -337,7 +337,7 @@
               {{ props.option.label }}
             </template>
           </b-autocomplete>
-        </b-field>
+        </app-field>
       </section>-->
 
       <div
@@ -351,11 +351,11 @@
         class="display-section"
       >
         <div class="with-status">
-          <b-field>
-            <b-checkbox v-model="showStatuses">
+          <app-field>
+            <app-checkbox v-model="showStatuses">
               Afficher les badges
-            </b-checkbox>
-          </b-field>
+            </app-checkbox>
+          </app-field>
         </div>
       </section>
     </div>
@@ -374,14 +374,15 @@ import FacetSearchBox from "@/components/FacetSearchBox.vue";
 import Suggestions from "@/components/Suggestions.vue";
 //import { templates, labels } from "@/store/modules/search";
 
+import AppCheckbox from "@/components/ui/AppCheckbox.vue";
+import AppField from "@/components/ui/AppField.vue";
+
 export default {
   name: "AdvancedSearchForm",
-  components: {
-    VueSlider,
+  components: { VueSlider,
     CollectionSearchBox,
     FacetSearchBox,
-    Suggestions
-  },
+    Suggestions, AppCheckbox, AppField },
   data() {
     return {
       minDateRange : 1300,

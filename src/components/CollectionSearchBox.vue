@@ -12,7 +12,7 @@
         </router-link>
       </div>
       <div class="row is-flex-direction-column my-5">
-        <b-field>
+        <app-field>
           <b-taginput
             v-model="tags"
             :data="filteredTags"
@@ -26,7 +26,7 @@
               {{ props.tags.title }}
             </template>
           </b-taginput>
-        </b-field>
+        </app-field>
         <div>
           <span
             v-if="tags.length >0 " 
@@ -46,7 +46,7 @@
             style="cursor: pointer"
             class="is-flex mb-1"
           >
-            <b-tag
+            <app-tag
               id="tag_label"
               :title="tag.title"
               :class="{selected: tag.isSelected === true}"
@@ -54,7 +54,7 @@
               @click.native="removeTag(tag)"
             >
               {{ tag.title }}
-            </b-tag>
+            </app-tag>
           </div>
         </div>
       </div>
@@ -62,7 +62,7 @@
   </div>
   <div v-else>
     <section>
-      <b-field label="Collections">
+      <app-field label="Collections">
         <b-taginput
           v-model="tags"
           :data="filteredTags"
@@ -72,7 +72,7 @@
           placeholder="Henri IV"
           @typing="updateFilteredTags"
         />
-      </b-field>
+      </app-field>
     </section>
   </div>
 </template>
@@ -80,7 +80,11 @@
 <script>
 import { mapState, mapActions } from "vuex";
 
+import AppField from "@/components/ui/AppField.vue";
+import AppTag from "@/components/ui/AppTag.vue";
+
 export default {
+  components: { AppField, AppTag },
   data() {
     return {
       filteredTags: [],

@@ -80,15 +80,15 @@
         class="nav-footer-area"
       >
         <div class="buttons">
-          <b-button
+          <app-button
             type="is-primary"
             size="is-medium"
             @click="closeWizard"
           >
             Annuler
-          </b-button>
+          </app-button>
 
-          <b-button
+          <app-button
             v-if="currentStep.prev"
             type="is-primary"
             size="is-medium"
@@ -96,9 +96,9 @@
             @click="gotoPrevStep"
           >
             Précédent
-          </b-button>
+          </app-button>
 
-          <b-button
+          <app-button
             :disabled="!currentStep.next"
             type="is-primary"
             size="is-medium"
@@ -106,14 +106,14 @@
             @click="gotoNextStep"
           >
             <span>Suivant</span>
-          </b-button>
+          </app-button>
 
           <span
             v-for="(stepItem, i) in stepItems"
             :key="`footer-buttons-step-${i}`"
           >
             <span v-if="stepItem.footer && activeTab === i">
-              <b-button
+              <app-button
                 v-for="(button, j) in stepItem.footer.buttons"
                 :key="`button-${j}`"
                 :type="button.type ? button.type : 'is-primary'"
@@ -123,7 +123,7 @@
                 @click="button.action()"
               >
                 {{ button.label }}
-              </b-button>
+              </app-button>
             </span>
           </span>
         </div>
@@ -139,13 +139,13 @@ import SelectOrCreatePersonForm from "@/components/forms/person/SelectOrCreatePe
 import PersonInfoCard from "@/components/forms/person/PersonInfoCard.vue";
 import FunctionPersonForm from "@/components/forms/person/FunctionPersonForm.vue";
 
+import AppButton from "@/components/ui/AppButton.vue";
+
 export default {
   name: "PersonWizardForm",
-  components: {
-    SelectOrCreatePersonForm,
+  components: { SelectOrCreatePersonForm,
     PersonInfoCard,
-    FunctionPersonForm,
-  },
+    FunctionPersonForm, AppButton },
   props: {
     subtitle: { type: String, default: null },
     popupMode: { type: Boolean, default: true },

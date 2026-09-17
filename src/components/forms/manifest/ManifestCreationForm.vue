@@ -23,7 +23,7 @@
 
               <div class="field is-grouped">
                 <div class="control image-preview">
-                  <b-skeleton
+                  <app-skeleton
                     v-if="firstPageImageUrl === null || firstPageError"
                     :width="`${previewWidth}px`"
                     :height="`${previewHeight}px`"
@@ -41,7 +41,7 @@
                   </div>
                 </div>
                 <div class="control image-preview">
-                  <b-skeleton
+                  <app-skeleton
                     v-if="lastPageImageUrl === null || lastPageError"
                     :width="`${previewWidth}px`"
                     :height="`${previewHeight}px`"
@@ -61,7 +61,7 @@
               </div>
               <div class="field is-grouped">
                 <p class="control">
-                  <b-field>
+                  <app-field>
                     <b-numberinput
                       v-model="startPageIndex"
                       :min="1"
@@ -70,10 +70,10 @@
                       size="is-small"
                       controls-position="compact"
                     />
-                  </b-field>
+                  </app-field>
                 </p>
                 <p class="control">
-                  <b-field>
+                  <app-field>
                     <b-numberinput
                       v-model="endPageIndex"
                       :min="startPageIndex"
@@ -82,7 +82,7 @@
                       class="number-input"
                       controls-position="compact"
                     />
-                  </b-field>
+                  </app-field>
                 </p>
               </div>
             </div>
@@ -90,22 +90,22 @@
           <div class="column">
             <div class="manage-manifest-buttons">
               <p class="control import-button">
-                <b-button
+                <app-button
                   type="is-light"
                   :disabled="!manifest"
                   @click="addSelectedPages"
                 >
                   Ajouter la sélection
-                </b-button>
+                </app-button>
               </p>
               <p class="control import-button">
-                <b-button
+                <app-button
                   type="is-danger is-light"
                   :disabled="!manifest"
                   @click="deleteAllPages"
                 >
                   Tout supprimer
-                </b-button>
+                </app-button>
               </p>
             </div>
           </div>
@@ -125,11 +125,13 @@
 <script>
 import SimpleManifestCarousel from "@/components/forms/manifest/SimpleManifestCarousel.vue";
 
+import AppButton from "@/components/ui/AppButton.vue";
+import AppField from "@/components/ui/AppField.vue";
+import AppSkeleton from "@/components/ui/AppSkeleton.vue";
+
 export default {
   name: "ManifestCreationForm",
-  components: {
-    SimpleManifestCarousel,
-  },
+  components: { SimpleManifestCarousel, AppButton, AppField, AppSkeleton },
   emit: ["manage-manifest-data"],
   data() {
     return {
