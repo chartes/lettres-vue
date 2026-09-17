@@ -3,7 +3,10 @@
     class="tag"
     :class="[type, size, { 'is-rounded': rounded }]"
   >
-    <span @click="$emit('click', $event)"><slot /></span>
+    <span
+      :class="{ 'has-ellipsis': ellipsis }"
+      @click="$emit('click', $event)"
+    ><slot /></span>
   </span>
 </template>
 
@@ -15,6 +18,7 @@ export default {
     type: { type: [String, Object], default: null },
     size: { type: String, default: null },
     rounded: { type: Boolean, default: false },
+    ellipsis: { type: Boolean, default: false },
   },
 };
 </script>

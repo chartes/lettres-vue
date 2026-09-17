@@ -208,7 +208,7 @@
             <router-link
               :to="{ name: 'search'}"
             >
-              <b-button
+              <app-button
                 class="search-collection"
                 label="Rechercher dans la collection"
                 @click="searchCollection"
@@ -754,12 +754,12 @@ import escapeRegExp from "lodash/escapeRegExp";
 import DocumentTagBar from "../document/DocumentTagBar"
 import DocumentListDetails from "./DocumentListDetails"
 
+import AppButton from "@/components/ui/AppButton.vue";
+
 export default {
   name: "DocumentList",
-  components: {
-    DocumentTagBar,
-    DocumentListDetails,
-  },
+  components: { DocumentTagBar,
+    DocumentListDetails, AppButton },
   props: {
       "collectionId": {
           type: Number,

@@ -34,15 +34,15 @@
           </article>
         </div>
         <div v-if="canEditLock">
-          <b-field label="Raison du verrouillage">
-            <b-input 
+          <app-field label="Raison du verrouillage">
+            <app-input 
               id="description" 
               v-model="description"
               maxlength="200"
               type="textarea"
               rows="2"
             />
-          </b-field>
+          </app-field>
         </div>
       </div>
       <div v-else>
@@ -50,15 +50,15 @@
           Vous pouvez verrouiller le <b>document {{ docId }}</b> pour une période
           renouvelable de sept jours.
         </p>
-        <b-field label="Raison du verrouillage">
-          <b-input 
+        <app-field label="Raison du verrouillage">
+          <app-input 
             id="description" 
             v-model="description"
             maxlength="200"
             type="textarea"
             rows="2"
           />
-        </b-field>
+        </app-field>
       </div>
     </div>
     <!-- Admin features -->
@@ -69,7 +69,7 @@
         class=""
       >
         <form @submit.prevent="">
-          <b-field 
+          <app-field 
             label="Propriétaire du verrou"
           >
             <b-autocomplete
@@ -84,7 +84,7 @@
                 Aucun résultat
               </template>
             </b-autocomplete>
-          </b-field>
+          </app-field>
         </form>
       </div>
     </div>
@@ -98,12 +98,13 @@ import ModalForm from "./ModalForm";
 import LoadingIndicator from "../ui/LoadingIndicator";
 import http_with_auth from "../../modules/http-common";
 
+import AppField from "@/components/ui/AppField.vue";
+import AppInput from "@/components/ui/AppInput.vue";
+
 export default {
   name: "LockForm",
-  components: {
-    LoadingIndicator,
-    ModalForm,
-  },
+  components: { LoadingIndicator,
+    ModalForm, AppField, AppInput },
   props: {
     docId: {type: Number, required: true },
     currentLock: { type: Object, default: null },

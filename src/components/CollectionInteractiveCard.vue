@@ -54,12 +54,12 @@
             </span>
           </div>
           <div class="col-5">
-            <b-button
+            <app-button
               class="TOC-button ml-auto is-small"
               @click="showHierarchy = !showHierarchy"
             >
               SOMMAIRE
-            </b-button>
+            </app-button>
             <b-sidebar
               v-model="showHierarchy"
               position="fixed"
@@ -345,7 +345,7 @@
               Administrateur :
             </p>
             <div class="is-inline-block">
-              <b-field>
+              <app-field>
                 <div class="select-parent">
                   <select @change="updateCuratorId">
                     <option :value="collection.admin.id">
@@ -360,7 +360,7 @@
                     </option>
                   </select>
                 </div>
-              </b-field>
+              </app-field>
             </div>
           </div>
         </div>
@@ -373,7 +373,7 @@
         ><i class="fas fa-arrow-right" /></router-link>
       </div>-->
         <!--<div class="control">
-          <b-field label="Curator">
+          <app-field label="Curator">
             <select @change="updateCuratorId">
               <option :value="collection.admin.id">{{ collection.admin.username }}</option>
               <option
@@ -384,18 +384,18 @@
                 {{ option.username }}
               </option>
             </select>
-          </b-field>
+          </app-field>
         </div>-->
 
         <!-- Colonne 3 : Sommaire -->
         <div class="column toc-column">
-          <b-button
+          <app-button
             class="TOC-button"
             :class="showHierarchy ? 'opened' : ''"
             @click="showHierarchy = !showHierarchy"
           >
             SOMMAIRE
-          </b-button>
+          </app-button>
           <div v-if="showHierarchy">
             <collection-hierarchy
               :collection-id="collectionId"
@@ -471,7 +471,7 @@
                     ><i class="fas fa-arrow-right" /></router-link>
                   </div>
                   <div class="control">
-                    <b-field label="Curator">
+                    <app-field label="Curator">
                       <select @change="updateCuratorId">
                         <option :value="collection.admin.id">{{ collection.admin.username }}</option>
                         <option
@@ -482,7 +482,7 @@
                           {{ option.username }}
                         </option>
                       </select>
-                    </b-field>
+                    </app-field>
                   </div>
                 </span>
               </span>
@@ -535,16 +535,17 @@ import IconSuccess from '@/components/ui/icons/IconSuccess';
 import CreateButton from "@/components/ui/CreateButton.vue"
 
 
+import AppButton from "@/components/ui/AppButton.vue";
+import AppField from "@/components/ui/AppField.vue";
+
 export default {
   name: "CollectionInteractiveCard",
-  components: {
-    CollectionResponsables,
+  components: { CollectionResponsables,
     SaveButtonIcon,
     CollectionHierarchy,
     CollectionDeletion,
     RichTextEditor,
-    CreateButton,
-  }, // original component for description TitleFieldInPlace
+    CreateButton, AppButton, AppField }, // original component for description TitleFieldInPlace
   props: {
     collectionId: { type: Number, required: true },
     editable: { type: Boolean, default: false },

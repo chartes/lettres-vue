@@ -12,7 +12,7 @@
         class="field-title__icon"
       />-->
     </span>
-    <b-field label="Langues">
+    <app-field label="Langues">
       <b-taginput
         v-if="editable && editMode"
         v-model="tags"
@@ -27,17 +27,17 @@
         @keyup.esc.native="cancelInput($event)"
       />
       <div v-else>
-        <b-taglist>
-          <b-tag
+        <app-tag-list>
+          <app-tag
             v-for="tag in tags"
             :key="tag.id"
             type="is-light"
           >
             {{ tag.label }}
-          </b-tag>
-        </b-taglist>
+          </app-tag>
+        </app-tag-list>
       </div>
-    </b-field>
+    </app-field>
   </div>
 </template>
 
@@ -46,8 +46,13 @@ import {mapActions, mapState} from "vuex";
 import IconPenEdit from "../ui/icons/IconPenEdit";
 import IconSuccess from "../ui/icons/IconSuccess";
 
+import AppField from "@/components/ui/AppField.vue";
+import AppTag from "@/components/ui/AppTag.vue";
+import AppTagList from "@/components/ui/AppTagList.vue";
+
 export default {
   name: "DocumentLanguages",
+  components: { AppField, AppTag, AppTagList },
   //components: {IconPenEdit, IconSuccess},
   props: {
     editable: {

@@ -5,10 +5,10 @@
         <header />
         <div>
           <div class="search-container">
-            <b-field
+            <app-field
               label="Nom"
             >
-              <b-input
+              <app-input
                 v-model="inputTerm"
                 class="search_input"
                 type="search"
@@ -37,68 +37,68 @@
                   </span>
                 </a>
               </div>
-            </b-field>
+            </app-field>
 
-            <b-field
+            <app-field
               v-if="false"
               label="Correspondants"
             >
-              <b-field>
-                <b-checkbox
+              <app-field>
+                <app-checkbox
                   v-model="sender"
                   type="is-info"
                 >
                   Expéditeur
-                </b-checkbox>
-              </b-field>
-              <b-field>
-                <b-checkbox
+                </app-checkbox>
+              </app-field>
+              <app-field>
+                <app-checkbox
                   v-model="recipient"
                   type="is-info"
                 >
                   Destinataire
-                </b-checkbox>
-              </b-field>
-            </b-field>
+                </app-checkbox>
+              </app-field>
+            </app-field>
 
-            <b-field
+            <app-field
               v-if="false"
               label="Parties du document"
             >
-              <b-field>
-                <b-checkbox
+              <app-field>
+                <app-checkbox
                   v-model="inAddress"
                   type="is-info"
                 >
                   Adresse
-                </b-checkbox>
-              </b-field>
+                </app-checkbox>
+              </app-field>
 
-              <b-field>
-                <b-checkbox
+              <app-field>
+                <app-checkbox
                   v-model="inTranscription"
                   type="is-info"
                 >
                   Transcription
-                </b-checkbox>
-              </b-field>
-              <b-field>
-                <b-checkbox
+                </app-checkbox>
+              </app-field>
+              <app-field>
+                <app-checkbox
                   v-model="inArgument"
                   type="is-info"
                 >
                   Analyse
-                </b-checkbox>
-              </b-field>
-              <b-field>
-                <b-checkbox
+                </app-checkbox>
+              </app-field>
+              <app-field>
+                <app-checkbox
                   v-model="inNotes"
                   type="is-info"
                 >
                   Notes
-                </b-checkbox>
-              </b-field>
-            </b-field>
+                </app-checkbox>
+              </app-field>
+            </app-field>
           </div>
         </div>
       </section>
@@ -507,11 +507,13 @@
 import { mapState, mapActions, mapGetters } from "vuex";
 import DocumentTitleBar from "../forms/place/DocumentTitleBar.vue";
 
+import AppCheckbox from "@/components/ui/AppCheckbox.vue";
+import AppField from "@/components/ui/AppField.vue";
+import AppInput from "@/components/ui/AppInput.vue";
+
 export default {
   name: "PersonList",
-  components: {
-    DocumentTitleBar,
-  },
+  components: { DocumentTitleBar, AppCheckbox, AppField, AppInput },
   props: {
     popupMode: { type: Boolean, default: true },
   },

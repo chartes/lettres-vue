@@ -18,29 +18,29 @@
       />
     </div>
     <div class="buttons">
-      <b-button
+      <app-button
         type="is-primary"
         size="is-medium"
         @click="submitAction"
       >
         Sauvegarder
-      </b-button>
-      <b-button
+      </app-button>
+      <app-button
         :title="inputData.note ? 'Revenir au document' : 'Revenir à l\'éditeur'"
         type="is-primary"
         size="is-medium"
         @click="cancelAction"
       >
         Annuler
-      </b-button>
-      <!--<b-button
+      </app-button>
+      <!--<app-button
         v-if="inputData.note || inputData.formats.note"
         type="is-primary"
         size="is-medium"
         @click="deleteAction(parseInt(inputData.note || inputData.formats.note.id))"
       >
         Supprimer l'appel de note
-      </b-button>-->
+      </app-button>-->
       <!--<modal-confirm-note-delete
         v-if="noteIdToDelete"
         :note-id="noteIdToDelete ? noteIdToDelete : null"
@@ -154,7 +154,7 @@
 
     </div>
     <div class="buttons">
-      <b-button
+      <app-button
         :title="!selected ? 'Sélectionner une note' : existingNote && existingNote.id === selected.id ? 'Choisir une autre note pour cet appel' : ''"
         :disabled="!selected || existingNote && existingNote.id === selected.id"
         type="is-primary"
@@ -162,15 +162,15 @@
         @click="linkAction"
       >
         Associer à cette note
-      </b-button>
-      <b-button
+      </app-button>
+      <app-button
         title="Revenir à l'éditeur"
         type="is-primary"
         size="is-medium"
         @click="cancelAction"
       >
         Annuler
-      </b-button>
+      </app-button>
     </div>
   </div>
 </template>
@@ -180,9 +180,11 @@ import { mapState } from "vuex";
 import ModalConfirmNoteDelete from "@/components/forms/ModalConfirmNoteDelete.vue";
 //import IconPenEdit from "@/components/ui/icons/IconPenEdit.vue";
 //import IconBin from "@/components/ui/icons/IconBin.vue";
+import AppButton from "@/components/ui/AppButton.vue";
+
 export default {
   name: "NoteForm",
-  components: {ModalConfirmNoteDelete},
+  components: { ModalConfirmNoteDelete, AppButton },
   props: {
       inputData: {
         type: Object,

@@ -29,12 +29,12 @@
         v-if="selected.name === 'gallica'"
         class="gallica-form"
       >
-        <b-field
+        <app-field
           label="URL de la ressource"
           :message="loadingMsg"
           :type="loadingMsgType"
         >
-          <b-input
+          <app-input
             v-model="inputGallicaUrl"
             class="url-input"
             placeholder="https://gallica.bnf.fr/ark:/12148/bpt6k1521194n"
@@ -43,25 +43,25 @@
             expanded
           />
           <p class="control">
-            <b-button
+            <app-button
               class="button is-primary"
               :disabled="loadingManifest || !inputGallicaUrl"
               :loading="loadingManifest"
               @click="validateGallicaUrl"
             >
               Valider
-            </b-button>
+            </app-button>
           </p>
-        </b-field>
+        </app-field>
 
-        <b-message
+        <app-message
           v-if="pagesHaveBeenCollected"
           type="is-warning is-small"
           has-icon
         >
           Impossible de changer la source du document pour le moment. Supprimez toutes les
           pages collectées et réessayez.
-        </b-message>
+        </app-message>
 
         <div
           v-if="manifest"
@@ -105,8 +105,14 @@
 <script>
 import { debounce } from "lodash";
 
+import AppButton from "@/components/ui/AppButton.vue";
+import AppField from "@/components/ui/AppField.vue";
+import AppInput from "@/components/ui/AppInput.vue";
+import AppMessage from "@/components/ui/AppMessage.vue";
+
 export default {
   name: "ImageSourceForm",
+  components: { AppButton, AppField, AppInput, AppMessage },
   emits: ["manage-manifest-data"],
 
   data() {

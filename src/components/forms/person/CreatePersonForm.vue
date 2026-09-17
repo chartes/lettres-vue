@@ -2,9 +2,9 @@
   <div class="create-person-form">
     <div class="search-container mb-5">
       <span class="label">Chercher sur Wikidata</span>
-      <b-field class="term-search">
+      <app-field class="term-search">
         <div class="field has-addons">
-          <b-input
+          <app-input
             v-model="personNameWikidataInput"
             class="search_input"
             type="search"
@@ -28,7 +28,7 @@
             </a>
           </div>
         </div>
-      </b-field>
+      </app-field>
     </div>
     <div>
       <b-table
@@ -77,8 +77,8 @@
 
     <div class="search-container">
       <span class="label">Aucun résultat ? Ajoutez une nouvelle personne :</span>
-      <b-field>
-        <b-input
+      <app-field>
+        <app-input
           v-model="personNameInput"
           class="search_input"
           type="search"
@@ -99,7 +99,7 @@
             </span>
           </a>
         </div>
-      </b-field>
+      </app-field>
 
       <expanded-select
         v-if="personNameInput.length > 0"
@@ -109,30 +109,30 @@
         :selected-index="selectedPersonName"
       />
 
-      <b-field label="Identifiant de référence" v-show="false">
-        <b-input
+      <app-field label="Identifiant de référence" v-show="false">
+        <app-input
           v-model="refId"
           type="text"
           placeholder="https://www.wikidata.org/entity/Q640968"
         />
-      </b-field>
+      </app-field>
     </div>
 
-    <b-message
+    <app-message
       v-if="existsCount > 0 && refId"
       type="is-warning is-small"
       has-icon
     >
       Une personne possédant l'identifiant <b>{{ this.refId }}</b> existe déjà dans
       l'application.
-    </b-message>
-    <b-message
+    </app-message>
+    <app-message
       v-else-if="existsCount > 0 && !refId"
       type="is-warning is-small"
       has-icon
     >
       Une personne similaire existe déjà dans l'application.
-    </b-message>
+    </app-message>
   </div>
 </template>
 
@@ -142,9 +142,13 @@ import debounce from "lodash/debounce";
 import { searchWikidataPerson } from "@/modules/sparql-helpers";
 import ExpandedSelect from "@/components/ui/ExpandedSelect.vue";
 
+import AppField from "@/components/ui/AppField.vue";
+import AppInput from "@/components/ui/AppInput.vue";
+import AppMessage from "@/components/ui/AppMessage.vue";
+
 export default {
   name: "CreatePersonForm",
-  components: { ExpandedSelect },
+  components: { ExpandedSelect, AppField, AppInput, AppMessage },
   props: {
     popupMode: { type: Boolean, default: true },
   },
