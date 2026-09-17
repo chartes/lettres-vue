@@ -34,7 +34,7 @@
                     @mouseover="toolTipImageFullIndex = startPageIndex"
                     @mouseleave="toolTipImageFullIndex = null"
                   >
-                    <b-image
+                    <app-image
                       :src="firstPageImageUrl.url"
                       @error="firstPageError = true"
                     />
@@ -52,7 +52,7 @@
                     @mouseover="toolTipImageFullIndex = endPageIndex"
                     @mouseleave="toolTipImageFullIndex = null"
                   >
-                    <b-image
+                    <app-image
                       :src="lastPageImageUrl.url"
                       @error="lastPageError = false"
                     />
@@ -62,7 +62,7 @@
               <div class="field is-grouped">
                 <p class="control">
                   <app-field>
-                    <b-numberinput
+                    <app-number-input
                       v-model="startPageIndex"
                       :min="1"
                       :max="manifestPageCount"
@@ -74,7 +74,7 @@
                 </p>
                 <p class="control">
                   <app-field>
-                    <b-numberinput
+                    <app-number-input
                       v-model="endPageIndex"
                       :min="startPageIndex"
                       :max="manifestPageCount"
@@ -116,7 +116,7 @@
         v-if="toolTipImageFullUrl"
         class="tooltip-image-full"
       >
-        <b-image :src="toolTipImageFullUrl.url" />
+        <app-image :src="toolTipImageFullUrl.url" />
       </div>
     </div>
   </div>
@@ -129,9 +129,12 @@ import AppButton from "@/components/ui/AppButton.vue";
 import AppField from "@/components/ui/AppField.vue";
 import AppSkeleton from "@/components/ui/AppSkeleton.vue";
 
+import AppImage from "@/components/ui/AppImage.vue";
+import AppNumberInput from "@/components/ui/AppNumberInput.vue";
+
 export default {
   name: "ManifestCreationForm",
-  components: { SimpleManifestCarousel, AppButton, AppField, AppSkeleton },
+  components: { SimpleManifestCarousel, AppButton, AppField, AppSkeleton, AppImage, AppNumberInput },
   emit: ["manage-manifest-data"],
   data() {
     return {

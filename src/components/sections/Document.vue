@@ -489,7 +489,7 @@
         />
 
         <!-- modals -->
-        <b-modal
+        <app-modal
           v-if="canEdit && isNewNoteFormModalActive"
           v-model="isNewNoteFormModalActive"
           trap-focus
@@ -515,9 +515,9 @@
               "
             />
           </template>
-        </b-modal>
+        </app-modal>
         <!--new-->
-        <b-modal
+        <app-modal
           v-if="canEdit && isNoteFormModalActive"
           v-model="isNoteFormModalActive"
           trap-focus
@@ -550,8 +550,8 @@
               "
             />
           </template>
-        </b-modal>
-        <b-modal
+        </app-modal>
+        <app-modal
           v-if="canEdit && isNoteListFormModalActive"
           v-model="isNoteListFormModalActive"
           trap-focus
@@ -577,10 +577,10 @@
               "
             />
           </template>
-        </b-modal>
+        </app-modal>
         <!--end new-->
 
-        <b-modal
+        <app-modal
           v-if="canEdit"
           v-model="isPlaceWizardFormModalActive"
           trap-focus
@@ -604,9 +604,9 @@
               "
             />
           </template>
-        </b-modal>
+        </app-modal>
 
-        <b-modal
+        <app-modal
           v-if="canEdit"
           v-model="isPersonWizardFormModalActive"
           trap-focus
@@ -630,7 +630,7 @@
               "
             />
           </template>
-        </b-modal>
+        </app-modal>
       </div>
     </div>
 
@@ -732,6 +732,8 @@ import AppButton from "@/components/ui/AppButton.vue";
 
 import AppCollapse from "@/components/ui/AppCollapse.vue";
 
+import AppModal from "@/components/ui/AppModal.vue";
+
 export default {
   name: "Document",
   //emit: ["open-witness-modal"],
@@ -754,7 +756,7 @@ export default {
     PersonWizardForm,
     NoteForm,
     NoteActions,
-    MiradorViewer, AppButton, AppCollapse },
+    MiradorViewer, AppButton, AppCollapse, AppModal },
   props: {
     docId: { required: true, type: Number },
     preview: { type: Boolean, default: false },

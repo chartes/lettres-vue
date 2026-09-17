@@ -83,15 +83,18 @@
         v-show="toolTipImageFullUrl && displayPreview"
         class="tooltip-image-full"
       >
-        <b-image :src="toolTipImageFullUrl" />
+        <app-image :src="toolTipImageFullUrl" />
       </div>
     </div>
   </div>
 </template>
 
 <script>
+import AppImage from "@/components/ui/AppImage.vue";
+
 export default {
   name: "SimpleManifestCarousel",
+  components: { AppImage },
   emit: ["manage-manifest-data"],
   props: {
     itemWidth: { type: Number, default: 140 },

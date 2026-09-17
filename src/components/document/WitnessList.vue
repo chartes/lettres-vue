@@ -125,7 +125,7 @@
         </transition-group>
       </draggable>
 
-      <b-modal
+      <app-modal
         v-model="isComponentModalActive"
         trap-focus
         has-modal-card
@@ -149,7 +149,7 @@
             "
           />
         </template>
-      </b-modal>
+      </app-modal>
     </div>
   </div>
 </template>
@@ -163,10 +163,12 @@ import AppField from "@/components/ui/AppField.vue";
 import AppTag from "@/components/ui/AppTag.vue";
 import AppTagList from "@/components/ui/AppTagList.vue";
 
+import AppModal from "@/components/ui/AppModal.vue";
+
 export default {
   name: "WitnessList",
   components: { draggable,
-    WitnessWizardForm, AppField, AppTag, AppTagList },
+    WitnessWizardForm, AppField, AppTag, AppTagList, AppModal },
   props: {
     openModal: { type: Boolean, default: false },
     editable: { type: Boolean, default: false },
