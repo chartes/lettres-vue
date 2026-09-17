@@ -30,7 +30,7 @@
         v-for="collection in sortedCollections"
         :key="collection.id"
       >
-        <b-tag
+        <app-tag
           attached
           :closable="editable && !(collections.length === 1 && collections[0].title === 'Hors collections')"
           aria-close-label="Remove from collection"
@@ -40,7 +40,7 @@
           @close="removeCollection(collection)"
         >
           <collection-breadcrumb :collection-id="collection.id" />
-        </b-tag>
+        </app-tag>
       </li>
     </ul>
   </div>
@@ -51,9 +51,11 @@ import { mapActions, mapGetters, mapState } from "vuex";
 import sortBy from 'lodash/sortBy';
 import CollectionBreadcrumb from "../CollectionBreadcrumb.vue";
 
+import AppTag from "@/components/ui/AppTag.vue";
+
 export default {
   name: "DocumentCollections",
-  components: {CollectionBreadcrumb},
+  components: { CollectionBreadcrumb, AppTag },
   props: {
     editable: {
       type: Boolean,
