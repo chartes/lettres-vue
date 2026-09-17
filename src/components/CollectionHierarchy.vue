@@ -1,7 +1,7 @@
 <template>
   <div v-if="!isLoading">
-    <b-menu-list>
-      <b-menu-item
+    <app-menu-list>
+      <app-menu-item
         v-for="collection of flattenedCollectionsTree([findRoot(collectionId).id])"
         :key="collection.id"
         tag="router-link"
@@ -11,15 +11,19 @@
         :style="`padding-left: ${ 20 * (collection.depth) }px;`"
         :class="collection.id === collectionId ? 'is-active' : ''"
       />
-    </b-menu-list>
+    </app-menu-list>
   </div>
 </template>
 
 <script>
 import { mapGetters, mapState} from "vuex";
 
+import AppMenuItem from "@/components/ui/AppMenuItem.vue";
+import AppMenuList from "@/components/ui/AppMenuList.vue";
+
 export default {
   name: "CollectionHierarchy",
+  components: { AppMenuItem, AppMenuList },
   props: {
     collectionId: {
       type: Number,

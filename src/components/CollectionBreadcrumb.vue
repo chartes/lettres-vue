@@ -1,21 +1,25 @@
 <template>
-  <b-breadcrumb size="is-small">
-    <b-breadcrumb-item
+  <app-breadcrumb size="is-small">
+    <app-breadcrumb-item
       v-for="pathCollection of path"
       :key="pathCollection.id"
       tag="router-link"
       :to="{name: 'collection', params: {collectionId: pathCollection.id}}"
     >
       {{ pathCollection.title }}
-    </b-breadcrumb-item>
-  </b-breadcrumb>
+    </app-breadcrumb-item>
+  </app-breadcrumb>
 </template>
 
 <script>
 
 
+import AppBreadcrumb from "@/components/ui/AppBreadcrumb.vue";
+import AppBreadcrumbItem from "@/components/ui/AppBreadcrumbItem.vue";
+
 export default {
   name: "CollectionBreadcrumb",
+  components: { AppBreadcrumb, AppBreadcrumbItem },
   props: {
     collectionId: {
       type: Number,
