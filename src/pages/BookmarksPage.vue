@@ -306,14 +306,6 @@ export default {
     DocumentTagBar,
     PageTitle,
   },
-  filters: {
-    /**
-     * Filter to truncate string, accepts a length parameter
-     */
-    truncate(value, length) {
-      return value.length > length ? value.substr(0, length) + "..." : value;
-    },
-  },
   data() {
     return {
       data: [],

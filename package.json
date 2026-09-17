@@ -33,7 +33,6 @@
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
     "vue": "^2.6.12",
-    "vue-click-outside": "^1.1.0",
     "vue-router": "^3.5.1",
     "vue-slider-component": "^3.2.24",
     "vue2-leaflet": "^2.7.1",

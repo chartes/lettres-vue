@@ -64,7 +64,6 @@
 
 <script>
 import Vue from "vue";
-import ClickOutside from "vue-click-outside";
 import EditorButton from "./EditorButton.vue";
 import TextfieldForm from "../TextfieldForm";
 import FieldLabel from "./FieldLabel";
@@ -83,9 +82,6 @@ export default {
     TextfieldForm,
     EditorButton,
   },//FieldLabel, NoteActions,
-  directives: {
-    ClickOutside,
-  },
   //mixins: [EditorMixins],
   props: {
     label: { type: String, default: null },

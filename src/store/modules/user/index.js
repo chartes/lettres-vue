@@ -1,7 +1,7 @@
 import http_with_auth,  {http} from '../../../modules/http-common';
 import {getUserRoles} from '../../../modules/user-helpers';
 
-import { authenticate, register,  isValidJwt, EventBus } from '@/modules/http-common'
+import { authenticate, register,  isValidJwt } from '@/modules/http-common'
 
 const state = {
   current_user: null,

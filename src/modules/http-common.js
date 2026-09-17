@@ -1,5 +1,4 @@
 import axios from 'axios';
-import Vue from 'vue'
 import store from '../store'
 
 const _baseApiURL = `${process.env.VUE_APP_API_URL}/api/1.0`;
@@ -36,7 +35,6 @@ export function http_with_auth(jwt) {
 
 export default http_with_auth;
 
-export const EventBus = new Vue()
 
 export function isValidJwt (jwt) {
   if (!jwt || jwt.split('.').length < 3) {
