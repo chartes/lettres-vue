@@ -71,17 +71,37 @@ Relevé sur la base actuelle :
 
 Chaque étape est vérifiable et déployable seule. C'est ce qui permet de ne jamais garder une branche longue en parallèle de `dev`.
 
-**Étape 0 – Préparation, en Vue 2** *(commencée)*
-- Retirer le code mort incompatible avec Vue 3 : filtres, bus d'événements.
-- Remplacer `vue-click-outside` par une directive locale.
-- Vérification : le site se construit et fonctionne comme avant.
+**Étape 0 – Préparation, en Vue 2** *(faite)*
+- Code mort incompatible avec Vue 3 retiré : filtre `truncate`, bus d'événements `new Vue()`, dépendance `vue-click-outside` dont la directive n'était utilisée nulle part.
 
-**Étape 1 – Remplacer Buefy par des composants maison, toujours en Vue 2**
-- Écrire les composants simples dans `src/components/ui/`, en reprenant le balisage et les classes que Buefy produit déjà, pour ne rien changer à l'écran : bouton, champ, saisie, case à cocher, liste déroulante, étiquette, message.
-- Remplacer les emplois écran par écran, en comparant le rendu avant et après.
-- Traiter ensuite les composants riches, un par un : tableau et colonnes, autocomplétion, saisie d'étiquettes, fenêtre modale, onglets, repli.
-- Retirer enfin la dépendance `buefy` et son CSS.
-- C'est l'étape la plus longue.
+**Étape 1 – Remplacer Buefy par des composants maison, toujours en Vue 2** *(en cours)*
+
+Les composants maison sont dans `src/components/ui/`. Chacun reprend le balisage et les classes que Buefy produisait, pour que le CSS existant continue de s'appliquer sans retouche.
+
+| Composant | Remplace | Emplois | État |
+|---|---|---|---|
+| `AppButton` | `b-button` | 37 | fait |
+| `AppField` | `b-field` | 75 | fait |
+| `AppInput` | `b-input` | 22 | fait |
+| `AppSelect` | `b-select` | 4 | fait |
+| `AppCheckbox` | `b-checkbox` | 14 | fait |
+| `AppTag`, `AppTagList` | `b-tag`, `b-taglist` | 16 | fait |
+| `AppSkeleton` | `b-skeleton` | 12 | fait |
+| `AppMessage` | `b-message` | 5 | fait |
+| `AppIcon` | `b-icon` (usage interne) | – | fait |
+| `AppCollapse` | `b-collapse` | 18 | fait |
+| `AppTabs`, `AppTabItem` | `b-tabs`, `b-tab-item` | 24 | fait |
+| `AppModal` | `b-modal` | 6 | fait |
+| `AppImage` | `b-image` | 4 | fait |
+| `AppNumberInput` | `b-numberinput` | 2 | fait |
+| `AppBreadcrumb`, `AppBreadcrumbItem` | `b-breadcrumb`, `b-breadcrumb-item` | 2 | fait |
+| `AppMenuList`, `AppMenuItem` | `b-menu-list`, `b-menu-item` | 2 | fait |
+| `AppSidebar` | `b-sidebar` | 1 | écrit, pas encore branché (voir ci-dessous) |
+| **à écrire** | `b-table` + `b-table-column` | 13 + 45 | à faire |
+| **à écrire** | `b-autocomplete` | 15 | à faire |
+| **à écrire** | `b-taginput` | 5 | à faire |
+
+Une fois ces trois derniers faits, la dépendance `buefy` et son CSS pourront être retirés.
 
 **Étape 2 – Vue 3 avec la version de compatibilité**
 - Passer à `vue@3` + `@vue/compat`, `vue-router@4`, `vuex@4`, `@vue/test-utils@2`.
@@ -94,6 +114,28 @@ Chaque étape est vérifiable et déployable seule. C'est ce qui permet de ne ja
 - Passer de Vue CLI à Vite, comme encpos-vue, ce qui accélérerait beaucoup le développement.
 - Remplacer Jest par Vitest.
 
+## Comment chaque remplacement est vérifié
+
+Deux fronts tournent en parallèle sur la même API : `dev` d'un côté, la branche de l'autre. Un script ouvre la même page sur les deux, compare le HTML de la zone concernée et les captures d'écran pixel par pixel, et relève les erreurs JavaScript.
+
+Pages comparées à ce stade : accueil, liste des collections, collections 1, 2 et 3, à propos, recherche, lettres 177 et 731, création de lettre, création de collection, personnes, lieux, verrous, signets. Scénarios comparés : recherche plein texte et par notices, dépliage des sections d'une collection, changement d'onglet, ouverture et fermeture de la fenêtre d'édition d'un témoin, passage d'une lettre en édition.
+
+Résultat : aucune différence de rendu, à trois exceptions près, toutes sans effet visible.
+- Les identifiants internes des onglets changent (`21-content` devient `tab-0-content`) : Buefy numérotait à partir d'un compteur interne.
+- La page de création de collection diffère, mais à cause d'une erreur JavaScript **déjà présente sur `dev`** (voir plus bas).
+- Le commentaire vide que Vue insère (`<!---->`) n'est pas toujours au même endroit.
+
+## Ce qui reste à vérifier à la main
+
+Ces écrans n'ont pas pu être atteints par les scripts :
+- **Assistants de saisie** (témoin, personne, lieu) : ils utilisent les onglets et les boutons convertis.
+- **Formulaires de manifeste IIIF** : images et champs numériques convertis.
+- **Panneau latéral « SOMMAIRE »** d'une collection : conversion volontairement laissée de côté, voir ci-dessous.
+
+## Deux problèmes préexistants repérés au passage
+
+1. **Marqueurs de conflit git dans `src/components/CollectionInteractiveCard.vue`** : le fichier contient `<<<<<<< HEAD`, `=======` et `>>>>>>> upstream/dev`, déjà sur `origin/dev`. Une partie du gabarit, dont le panneau latéral `b-sidebar`, se retrouve dans une zone que le compilateur ignore. C'est pour ça que `AppSidebar` est écrit mais pas encore branché : il faut d'abord résoudre ce conflit.
+2. **Erreur JavaScript sur `/collections/new`** : `Cannot read properties of undefined (reading 'children')`, dans `src/store/modules/collections/index.js`, appelée depuis `src/store/modules/search/index.js`. Elle se produit aussi sur `dev`.
 ## Décisions à prendre
 
 1. **Bulma** : conservé pour l'instant, puisque ses classes sont partout dans les gabarits. Faut-il prévoir de s'en passer aussi, une fois Buefy retiré ?
