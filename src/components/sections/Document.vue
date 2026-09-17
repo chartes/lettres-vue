@@ -117,7 +117,7 @@
                     <i :class="isTitleOpen ? 'fas fa-angle-up' : 'fas fa-angle-down'" />
                   </span>
                 </div>
-                <b-collapse
+                <app-collapse
                   :class="!canEdit? '' : isTitleOpen? '' : 'hiddendiv'"
                   aria-id="titleSection"
                 >
@@ -139,7 +139,7 @@
                       />
                     </div>
                   </template>
-                </b-collapse>
+                </app-collapse>
               </section>
 
               <!-- correspondants -->
@@ -162,7 +162,7 @@
                     <span class="slope tier-4" />
                   </div>-->
                 </div>
-                <b-collapse
+                <app-collapse
                   :class="!canEdit? '' : isPersonsOpen? '' : 'hiddendiv'"
                   aria-id="personsSection"
                 >
@@ -175,7 +175,7 @@
                       />
                     </div>
                   </template>
-                </b-collapse>
+                </app-collapse>
               </section>
 
               <!-- dates de temps -->
@@ -198,7 +198,7 @@
                     <span class="slope tier-4" />
                   </div>-->
                 </div>
-                <b-collapse
+                <app-collapse
                   :class="!canEdit? '' : isDatesOpen? '' : 'hiddendiv'"
                   aria-id="datesSection"
                 >
@@ -207,7 +207,7 @@
                       <document-date-attributes :editable="canEdit" name="datename" label="datelabel"/>
                     </div>
                   </template>
-                </b-collapse>
+                </app-collapse>
               </section>
 
               <!-- dates de lieux -->
@@ -230,7 +230,7 @@
                     <span class="slope tier-4" />
                   </div>-->
                 </div>
-                <b-collapse
+                <app-collapse
                   :class="!canEdit? '' : isPlacesOpen? '' : 'hiddendiv'"
                   aria-id="placesSection"
                 >
@@ -243,7 +243,7 @@
                       />
                     </div>
                   </template>
-                </b-collapse>
+                </app-collapse>
               </section>
 
               <!-- analyse -->
@@ -266,7 +266,7 @@
                     <span class="slope tier-4" />
                   </div>-->
                 </div>
-                <b-collapse
+                <app-collapse
                   :class="!canEdit? '' : isAnalyseOpen? '' : 'hiddendiv'"
                   aria-id="analyseSection"
                 >
@@ -284,7 +284,7 @@
                       />
                     </div>
                   </template>
-                </b-collapse>
+                </app-collapse>
               </section>
 
               <!-- transcription -->
@@ -307,7 +307,7 @@
                     <span class="slope tier-4" />
                   </div>-->
                 </div>
-                <b-collapse
+                <app-collapse
                   :class="!canEdit? '' : isTranscriptionOpen? '' : 'hiddendiv'"
                   aria-id="transcriptionSection"
                 >
@@ -328,7 +328,7 @@
                       />
                     </div>
                   </template>
-                </b-collapse>
+                </app-collapse>
               </section>
 
               <!-- notes -->
@@ -351,7 +351,7 @@
                     <span class="slope tier-4" />
                   </div>-->
                 </div>
-                <b-collapse
+                <app-collapse
                   :class="!canEdit? '' : isNotesOpen? '' : 'hiddendiv'"
                   aria-id="notesSection"
                 >
@@ -374,7 +374,7 @@
                       />
                     </div>
                   </template>
-                </b-collapse>
+                </app-collapse>
               </section>
 
 
@@ -402,7 +402,7 @@
                     <span class="slope tier-4" />
                   </div>-->
                 </div>
-                <b-collapse
+                <app-collapse
                   :class="!canEdit? '' : isWitnessOpen? '' : 'hiddendiv'"
                   aria-id="witnessSection"
                 >
@@ -424,7 +424,7 @@
                       </app-button>
                     </div>
                   </template>
-                </b-collapse>
+                </app-collapse>
               </section>
 
               <!-- collections -->
@@ -441,7 +441,7 @@
                     <i :class="isCollectionsOpen ? 'fas fa-angle-up' : 'fas fa-angle-down'" />
                   </span>
                 </div>
-                <b-collapse
+                <app-collapse
                   :class="!canEdit? '' : isCollectionsOpen? '' : 'hiddendiv'"
                   aria-id="collectionsSection"
                 >
@@ -450,7 +450,7 @@
                       <document-collections :editable="canEdit" />
                     </div>
                   </template>
-                </b-collapse>
+                </app-collapse>
               </section>
 
               <!-- historique des modifications -->
@@ -730,6 +730,8 @@ import escapeRegExp from "lodash/escapeRegExp";
 import MiradorViewer from "@/components/MiradorViewer.vue";
 import AppButton from "@/components/ui/AppButton.vue";
 
+import AppCollapse from "@/components/ui/AppCollapse.vue";
+
 export default {
   name: "Document",
   //emit: ["open-witness-modal"],
@@ -752,7 +754,7 @@ export default {
     PersonWizardForm,
     NoteForm,
     NoteActions,
-    MiradorViewer, AppButton },
+    MiradorViewer, AppButton, AppCollapse },
   props: {
     docId: { required: true, type: Number },
     preview: { type: Boolean, default: false },
