@@ -1,8 +1,8 @@
 <template>
   <div class="search-container">
-    <b-field>
+    <app-field>
       <div>
-        <b-select
+        <app-select
           v-model="searchType"
         >
           <option
@@ -12,9 +12,9 @@
           >
             {{ option.text }}
           </option>
-        </b-select>
+        </app-select>
       </div>
-      <b-input
+      <app-input
         v-model="inputTerm"
         class="search_input"
         :placeholder="searchType === 'isFullTextSearch' ? 'Veuillez renseigner une recherche' : 'Catherine de Médicis'"
@@ -43,16 +43,19 @@
           </span>
         </a>
       </div>
-    </b-field>
+    </app-field>
   </div>
 </template>
 
 <script>
 import { mapState, mapActions } from "vuex";
+import AppField from "@/components/ui/AppField.vue";
+import AppInput from "@/components/ui/AppInput.vue";
+import AppSelect from "@/components/ui/AppSelect.vue";
 
 export default {
   name: "SearchBox",
-  components: {},
+  components: { AppField, AppInput, AppSelect },
   props: {},
   data() {
     return {

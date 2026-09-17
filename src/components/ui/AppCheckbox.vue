@@ -1,0 +1,58 @@
+<template>
+  <label
+    ref="label"
+    class="b-checkbox checkbox"
+    :class="[size, { 'is-disabled': disabled }]"
+    :disabled="disabled"
+    @keydown.prevent.enter="$refs.label.click()"
+    @keydown.prevent.space="$refs.label.click()"
+  >
+    <input
+      ref="input"
+      v-model="checked"
+      type="checkbox"
+      :disabled="disabled"
+      :required="required"
+      :name="name"
+      :value="nativeValue"
+      :true-value="trueValue"
+      :false-value="falseValue"
+      @click.stop
+    >
+    <span
+      class="check"
+      :class="type"
+    />
+    <span class="control-label"><slot /></span>
+  </label>
+</template>
+
+<script>
+// Same markup and classes as buefy's b-checkbox.
+export default {
+  name: "AppCheckbox",
+  model: { prop: "value", event: "input" },
+  props: {
+    value: { type: [String, Number, Boolean, Function, Object, Array], default: null },
+    nativeValue: { type: [String, Number, Boolean, Function, Object, Array], default: null },
+    type: { type: String, default: null },
+    size: { type: String, default: null },
+    name: { type: String, default: null },
+    disabled: { type: Boolean, default: false },
+    required: { type: Boolean, default: false },
+    trueValue: { type: [String, Number, Boolean, Function, Object, Array], default: true },
+    falseValue: { type: [String, Number, Boolean, Function, Object, Array], default: false },
+  },
+  data() {
+    return { checked: this.value };
+  },
+  watch: {
+    value(newValue) {
+      this.checked = newValue;
+    },
+    checked(newValue) {
+      this.$emit("input", newValue);
+    },
+  },
+};
+</script>

@@ -1,0 +1,124 @@
+<template>
+  <div
+    class="control"
+    :class="[iconPosition, size, { 'is-expanded': expanded, 'is-loading': loading, 'is-clearfix': true }]"
+  >
+    <input
+      v-if="type !== 'textarea'"
+      ref="input"
+      class="input"
+      :class="[size, { 'is-rounded': rounded }]"
+      :type="type"
+      :maxlength="maxlength"
+      :autocomplete="autocomplete"
+      :value="value"
+      v-bind="$attrs"
+      v-on="inputListeners"
+    >
+    <textarea
+      v-else
+      ref="textarea"
+      class="textarea"
+      :class="[size, { 'is-rounded': rounded }]"
+      :maxlength="maxlength"
+      :value="value"
+      v-bind="$attrs"
+      v-on="inputListeners"
+    />
+
+    <app-icon
+      v-if="icon"
+      class="is-left"
+      :class="{ 'is-clickable': iconClickable }"
+      :icon="icon"
+      :size="iconSize"
+      @click.native="iconClickable && $emit('icon-click', $event)"
+    />
+    <app-icon
+      v-if="iconRight"
+      class="is-right"
+      :class="{ 'is-clickable': iconRightClickable }"
+      :icon="iconRight"
+      :size="iconSize"
+      @click.native="iconRightClickable && $emit('icon-right-click', $event)"
+    />
+
+    <small
+      v-if="maxlength && hasCounter && type !== 'number'"
+      class="help counter"
+      :class="{ 'is-invisible': !isFocused }"
+    >
+      {{ valueLength }} / {{ maxlength }}
+    </small>
+  </div>
+</template>
+
+<script>
+// Same markup and classes as buefy's b-input, without the password reveal and the field
+// validation status, which are unused here.
+import AppIcon from "./AppIcon.vue";
+
+export default {
+  name: "AppInput",
+  components: { AppIcon },
+  inheritAttrs: false,
+  model: { prop: "value", event: "input" },
+  props: {
+    value: { type: [Number, String], default: null },
+    type: { type: String, default: "text" },
+    size: { type: String, default: null },
+    maxlength: { type: [Number, String], default: null },
+    autocomplete: { type: String, default: "on" },
+    hasCounter: { type: Boolean, default: true },
+    icon: { type: String, default: null },
+    iconClickable: { type: Boolean, default: false },
+    iconRight: { type: String, default: null },
+    iconRightClickable: { type: Boolean, default: false },
+    expanded: { type: Boolean, default: false },
+    loading: { type: Boolean, default: false },
+    rounded: { type: Boolean, default: false },
+  },
+  data() {
+    return { isFocused: false };
+  },
+  computed: {
+    iconPosition() {
+      if (this.icon && this.iconRight) return "has-icons-left has-icons-right";
+      if (this.icon) return "has-icons-left";
+      if (this.iconRight) return "has-icons-right";
+      return null;
+    },
+    iconSize() {
+      // buefy shrinks the icon of large inputs
+      return this.size === "is-large" ? "is-medium" : this.size;
+    },
+    valueLength() {
+      return typeof this.value === "string" || typeof this.value === "number"
+        ? String(this.value).length
+        : 0;
+    },
+    inputListeners() {
+      return {
+        ...this.$listeners,
+        input: (event) => {
+          this.$emit("input", event.target.value);
+        },
+        focus: (event) => {
+          this.isFocused = true;
+          this.$emit("focus", event);
+        },
+        blur: (event) => {
+          this.isFocused = false;
+          this.$emit("blur", event);
+        },
+      };
+    },
+  },
+  methods: {
+    focus() {
+      const element = this.$refs.input || this.$refs.textarea;
+      if (element) element.focus();
+    },
+  },
+};
+</script>
