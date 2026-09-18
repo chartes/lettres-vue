@@ -1,6 +1,6 @@
 # Migration de lettres-vue vers Vue 3
 
-État au 18 septembre 2026, branche `chore/vue3-migration` (issue de `dev`).
+État au 18 septembre 2026, branche `chore/vue3-migration` (issue de `dev`). Étapes 0 à 3 faites : le front tourne sur Vue 3 sans couche de compatibilité.
 
 ## Où en est le projet
 
@@ -139,8 +139,37 @@ Autres corrections ponctuelles : clé sur `<template v-for>`, contenu enfant sou
 
 Deux fichiers morts, `CollectionCard.vue` et `CollectionCardList.vue`, ne sont importés nulle part et utilisent `<router-link tag="…">`, supprimé par vue-router 4. Ce sont les deux dernières erreurs de `yarn lint` ; le plus simple est de les supprimer.
 
-**Étape 3 – Vue 3 sans compatibilité** *(à faire)*
-- Retirer `@vue/compat` et les 431 avertissements de compatibilité restants : `v-model` des composants maison, `.sync`, `.native`, `beforeDestroy`, `Vue.set` / `Vue.delete`.
+**Étape 3 – Vue 3 sans compatibilité** *(faite)*
+
+`@vue/compat` est retiré : plus d'alias dans `vue.config.js`, plus de `configureCompat` dans `src/main.js`, plus de dépendance dans `package.json`. Le front tourne sur Vue 3 tel quel.
+
+Les familles traitées, chacune vérifiée avant de passer à la suivante :
+
+| Vue 2 | Vue 3 | Emplois |
+|---|---|---|
+| `.native` sur un composant | écouteur simple, qui retombe sur l'élément racine | 32 |
+| `:prop.sync` | `v-model:prop` | 16 |
+| `model: { prop, event }` | `modelValue` / `update:modelValue` | 11 composants |
+| `beforeDestroy` | `beforeUnmount` | 16 |
+| `$listeners` | `$attrs`, qui contient désormais les écouteurs | 4 |
+| `$scopedSlots` | `$slots` | 10 |
+| `slot-scope` | `v-slot` | 4 |
+| `Vue.set` / `Vue.delete` | affectation directe | 5 |
+| `Vue.nextTick` | `import { nextTick } from "vue"` | 3 |
+| observateur sur un tableau | `deep: true` explicite | 9 |
+| composant fonctionnel (`functional: true`) | composant normal avec `h()` | 2 |
+| `this.$parent.$on(...)` | supprimé : le seul émetteur était dans du code commenté | 1 |
+| `.slide-enter` | `.slide-enter-from` | 1 |
+| attribut lié à `false` sur un composant ou une balise sans attribut booléen | valeur ramenée à `null` | 72 |
+
+Deux points ont demandé plus qu'un renommage :
+
+1. **Les écouteurs et `$attrs`.** En Vue 3, `@clic` posé sur un composant arrive dans `$attrs`. Les composants qui réexpédient `$attrs` à un élément **interne** (`AppInput`, `AppSelect`, `AppAutocomplete`, `AppNumberInput`, `AppTagInput`) transmettaient donc aussi les écouteurs du parent, qui se déclenchaient en double. Ils filtrent maintenant ce qu'ils réémettent eux-mêmes, et reposent `class` et `style` sur leur racine, là où Vue 2 les mettait.
+2. **Les événements déclarés.** Chaque composant liste maintenant ses événements dans `emits` (31 composants). C'est ce qui empêche un écouteur d'être à la fois traité par le composant et reposé sur son élément racine.
+
+`vuedraggable` 4 et la liste des témoins sont passés à l'API `#item` à l'étape 2 ; la surcouche de compatibilité qui l'entourait a disparu avec le reste.
+
+**Ce qui reste.** `yarn lint` signale encore deux erreurs, toutes deux dans `CollectionCard.vue` et `CollectionCardList.vue` : ces fichiers ne sont importés nulle part et utilisent `<router-link tag="…">`, supprimé par vue-router 4. Le plus simple est de les supprimer. Les autres avertissements sont des règles de mise en forme (`max-attributes-per-line`, `html-self-closing`…), sans effet sur le rendu.
 
 **Étape 4 – Outillage** *(facultatif, à décider)*
 - Passer de Vue CLI à Vite, comme encpos-vue, ce qui accélérerait beaucoup le développement.
