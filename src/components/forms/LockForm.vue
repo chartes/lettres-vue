@@ -72,7 +72,7 @@
           <app-field 
             label="Propriétaire du verrou"
           >
-            <b-autocomplete
+            <app-autocomplete
               v-model="formLockOwnerName"
               :data="filteredUserList"
               field="username"
@@ -83,7 +83,7 @@
               <template #empty>
                 Aucun résultat
               </template>
-            </b-autocomplete>
+            </app-autocomplete>
           </app-field>
         </form>
       </div>
@@ -101,10 +101,12 @@ import http_with_auth from "../../modules/http-common";
 import AppField from "@/components/ui/AppField.vue";
 import AppInput from "@/components/ui/AppInput.vue";
 
+import AppAutocomplete from "@/components/ui/AppAutocomplete.vue";
+
 export default {
   name: "LockForm",
   components: { LoadingIndicator,
-    ModalForm, AppField, AppInput },
+    ModalForm, AppField, AppInput, AppAutocomplete },
   props: {
     docId: {type: Number, required: true },
     currentLock: { type: Object, default: null },

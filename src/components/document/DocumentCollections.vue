@@ -2,7 +2,7 @@
   <div
     v-if="!collectionsLoading"
   >
-    <b-autocomplete
+    <app-autocomplete
       v-if="editable"
       v-model="searchedCollectionName"
       field="title"
@@ -24,7 +24,7 @@
           {{ pathItem.title }}
         </span>
       </template>
-    </b-autocomplete>
+    </app-autocomplete>
     <ul>
       <li
         v-for="collection in sortedCollections"
@@ -53,9 +53,11 @@ import CollectionBreadcrumb from "../CollectionBreadcrumb.vue";
 
 import AppTag from "@/components/ui/AppTag.vue";
 
+import AppAutocomplete from "@/components/ui/AppAutocomplete.vue";
+
 export default {
   name: "DocumentCollections",
-  components: { CollectionBreadcrumb, AppTag },
+  components: { CollectionBreadcrumb, AppTag, AppAutocomplete },
   props: {
     editable: {
       type: Boolean,

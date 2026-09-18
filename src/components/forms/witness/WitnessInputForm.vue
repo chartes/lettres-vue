@@ -26,7 +26,7 @@
       label="Institution de conservation"
       class="institution-input"
     >
-      <b-autocomplete
+      <app-autocomplete
         v-model="searchedInstitutionName"
         placeholder="e.g. BnF"
         open-on-focus
@@ -46,7 +46,7 @@
         >
           Aucun résultat pour {{ searchedInstitutionName }}
         </template>
-      </b-autocomplete>
+      </app-autocomplete>
     </app-field>
   </div>
 </template>
@@ -56,9 +56,11 @@ import RichTextEditor from "@/components/forms/fields/RichTextEditor";
 
 import AppField from "@/components/ui/AppField.vue";
 
+import AppAutocomplete from "@/components/ui/AppAutocomplete.vue";
+
 export default {
   name: "WitnessInputForm",
-  components: { RichTextEditor, AppField },
+  components: { RichTextEditor, AppField, AppAutocomplete },
   emits: ["goto-wizard-step", "manage-witness-data", "add-note"],
   data() {
     const witness = this.$attrs.witness;

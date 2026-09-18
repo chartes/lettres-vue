@@ -18,7 +18,7 @@
                   <app-field
                     class="is-inline-block mb-0"
                   >
-                    <b-autocomplete
+                    <app-autocomplete
                       v-model="creationDateFrom.year"
                       :data="filteredCreationDateFromYear"
                       placeholder="Année"
@@ -45,7 +45,7 @@
                     style="font-size: small"
                   >ET</span>
                   <app-field class="is-inline-block">
-                    <b-autocomplete
+                    <app-autocomplete
                       v-model="creationDateTo.year"
                       :data="filteredCreationDateToYear"
                       placeholder="Année"
@@ -70,7 +70,7 @@
                       <template #empty>
                         Aucun résultat
                       </template>
-                    </b-autocomplete>
+                    </app-autocomplete>
                   </app-field>
                 </div>
                 <div class="vue-slider-parent">
@@ -118,7 +118,7 @@
       <!--<div class="divider is-left">Dates de temps</div>
       <section class="date-section">
         <app-field label="Date de rédaction" grouped>
-          <b-autocomplete
+          <app-autocomplete
             v-model="creationDateFrom.day"
             :data="filteredCreationDateFromDay"
             placeholder="Jour"
@@ -139,9 +139,9 @@
             "
           >
             <template #empty> Aucun résultat </template>
-          </b-autocomplete>
+          </app-autocomplete>
 
-          <b-autocomplete
+          <app-autocomplete
             v-model="creationDateFrom.month"
             :data="filteredCreationDateFromMonth"
             placeholder="Mois"
@@ -162,9 +162,9 @@
             "
           >
             <template #empty> Aucun résultat </template>
-          </b-autocomplete>
+          </app-autocomplete>
 
-          <b-autocomplete
+          <app-autocomplete
             v-model="creationDateFrom.year"
             :data="filteredCreationDateFromYear"
             placeholder="Année"
@@ -185,7 +185,7 @@
             "
           >
             <template #empty> Aucun résultat </template>
-          </b-autocomplete>
+          </app-autocomplete>
         </app-field>-->
 
       <!--
@@ -197,7 +197,7 @@
         </app-field>
 
         <app-field grouped>
-          <b-autocomplete
+          <app-autocomplete
             v-model="creationDateTo.day"
             :data="filteredCreationDateToDay"
             placeholder="Jour"
@@ -219,9 +219,9 @@
             "
           >
             <template #empty> Aucun résultat </template>
-          </b-autocomplete>
+          </app-autocomplete>
 
-          <b-autocomplete
+          <app-autocomplete
             v-model="creationDateTo.month"
             :data="filteredCreationDateToMonth"
             placeholder="Mois"
@@ -243,9 +243,9 @@
             "
           >
             <template #empty> Aucun résultat </template>
-          </b-autocomplete>
+          </app-autocomplete>
 
-          <b-autocomplete
+          <app-autocomplete
             v-model="creationDateTo.year"
             :data="filteredCreationDateToYear"
             placeholder="Année"
@@ -267,14 +267,14 @@
             "
           >
             <template #empty> Aucun résultat </template>
-          </b-autocomplete>
+          </app-autocomplete>
         </app-field>
       </section>-->
 
       <!--<div class="divider is-left">Dates de lieu</div>
       <section class="places-section">
         <app-field label="Expédition">
-          <b-autocomplete
+          <app-autocomplete
             :data="placeFromData"
             placeholder="Montpellier"
             field="attributes.label"
@@ -287,10 +287,10 @@
             <template v-slot="props">TODO: slot-scope replaced by v-slot
               {{ props.option.attributes.label }}
             </template>
-          </b-autocomplete>
+          </app-autocomplete>
         </app-field>
         <app-field label="Destination">
-          <b-autocomplete
+          <app-autocomplete
             :data="placeToData"
             placeholder="Genève"
             field="attributes.label"
@@ -302,14 +302,14 @@
             <template slot-scope="props">
               {{ props.option.attributes.label }}
             </template>
-          </b-autocomplete>
+          </app-autocomplete>
         </app-field>
       </section>-->
 
       <!--<div class="divider is-left">Correspondants</div>
       <section class="correspondents-section">
         <app-field label="Expéditeur">
-          <b-autocomplete
+          <app-autocomplete
             :data="personFromData"
             placeholder="Henri IV"
             field="label"
@@ -321,10 +321,10 @@
             <template slot-scope="props">
               {{ props.option.label }}
             </template>
-          </b-autocomplete>
+          </app-autocomplete>
         </app-field>
         <app-field label="Destinataire">
-          <b-autocomplete
+          <app-autocomplete
             :data="personToData"
             placeholder="Catherine de Médicis"
             field="label"
@@ -336,7 +336,7 @@
             <template slot-scope="props">
               {{ props.option.label }}
             </template>
-          </b-autocomplete>
+          </app-autocomplete>
         </app-field>
       </section>-->
 
@@ -377,12 +377,14 @@ import Suggestions from "@/components/Suggestions.vue";
 import AppCheckbox from "@/components/ui/AppCheckbox.vue";
 import AppField from "@/components/ui/AppField.vue";
 
+import AppAutocomplete from "@/components/ui/AppAutocomplete.vue";
+
 export default {
   name: "AdvancedSearchForm",
   components: { VueSlider,
     CollectionSearchBox,
     FacetSearchBox,
-    Suggestions, AppCheckbox, AppField },
+    Suggestions, AppCheckbox, AppField, AppAutocomplete },
   data() {
     return {
       minDateRange : 1300,
