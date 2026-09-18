@@ -108,16 +108,39 @@ La dépendance `buefy` est retirée de `package.json`, ainsi que son enregistrem
 1. **Police** : les textes qui héritaient du corps de page passent de la police par défaut de Bulma à Barlow, la police du projet, déjà utilisée par les titres et les menus. C'est visible sur la page À propos, l'accueil, les signets et les verrous.
 2. **Champ de recherche** : l'ombre intérieure de Bulma disparaît, le projet demandait `box-shadow: none`.
 
-Si vous préférez garder l'aspect actuel, il suffit de réintroduire ces deux règles dans `ui-components.css`.
+Ces deux règles ont finalement été **réintroduites** dans `ui-components.css`, pour conserver l'aspect actuel du site.
 
 **Panneau latéral supprimé.** Le fichier `CollectionInteractiveCard.vue` contenait 299 lignes de gabarit mortes, à l'intérieur d'un commentaire HTML où se trouvaient aussi des marqueurs de conflit git. Ce code a été supprimé. Le panneau latéral `b-sidebar` y était enfermé, donc invisible depuis longtemps : le composant `AppSidebar` écrit hier n'est utilisé nulle part et pourra être supprimé si vous ne comptez pas rétablir ce panneau.
 
-**Étape 2 – Vue 3 avec la version de compatibilité**
-- Passer à `vue@3` + `@vue/compat`, `vue-router@4`, `vuex@4`, `@vue/test-utils@2`.
-- Corriger les avertissements de compatibilité écran par écran.
+**Étape 2 – Vue 3 avec la version de compatibilité** *(faite)*
 
-**Étape 3 – Vue 3 sans compatibilité**
-- Retirer `@vue/compat` et les derniers avertissements : `v-model`, `.sync`, `::v-deep`, `beforeDestroy`.
+Le front tourne sur **Vue 3.5 avec `@vue/compat` en mode 2** : `vue-router` 4, `vuex` 4, `vue-loader` 17, `vuedraggable` 4, `@vue-leaflet/vue-leaflet`, `vue-slider-component` 4, `@vue/test-utils` 2, `eslint-plugin-vue` 9 (préréglage `vue3-recommended`). `src/main.js` crée l'application avec `createApp` et `configureCompat({ MODE: 2 })` ; `vue.config.js` pointe `vue` vers `@vue/compat` et compile les gabarits en mode 2.
+
+Ce qu'il a fallu corriger, par famille :
+
+| Ce qui change en Vue 3 | Corrigé comment |
+|---|---|
+| `::v-deep { … }` (bloc nu) fait planter le compilateur | Bloc aplati : chaque règle devient `:deep(sélecteur)`. `:deep(*)` n'est **pas** l'équivalent : il exige un élément intermédiaire, ce qui désactivait silencieusement les règles. |
+| Les styles à portée limitée n'atteignent plus le contenu d'un emplacement | `:slotted(.container)` dans `LayoutDefault.vue`, pour la largeur des pages |
+| `$slots.x` est une fonction, plus un tableau | `AppField` accepte les deux formes |
+| Un composant Vue 3 tiers reçoit ses emplacements au format Vue 2 | `vuedraggable` est importé avec `compatConfig: { MODE: 3 }`, et la liste des témoins passe à l'API `#item` |
+| `<transition>` attend une fin d'animation qui n'arrive jamais | `:css="false"` sur la modale, qui n'a aucune animation CSS |
+| `:disabled="false"` sur un composant écrit `disabled="false"` | valeur ramenée à `null` sur les liens de navigation entre lettres |
+| vue-router 4 n'active plus un lien pour les chemins qui le prolongent | `isSectionActive()` dans `NavBar.vue` |
+| Les paramètres de route passés en propriété retombent sur le composant enfant | `DocumentPage.vue` déclare `docId` |
+| `<ul>` dans `<p>` : le compilateur referme le paragraphe | Paragraphe scindé dans `ContentsSection.vue` |
+| Noms de composants d'un seul mot refusés | `StatusBadge`, `ChangelogSection`, `DocumentSection`, `MembersSection`, `ContentsSection`, `EditionsSection`, `CollectionsSection`, `ProjectSection` |
+
+Autres corrections ponctuelles : clé sur `<template v-for>`, contenu enfant sous `v-html`, fonction anonyme dans une expression de gabarit, `<transition>` sans `v-if` dans `AppImage`, `SlotRenderer` réécrit avec `h()`, classes de colonnes qui n'étaient plus dédoublées dans `AppTable`.
+
+**Résultat.** La compilation passe (0 erreur), les 16 pages comparées ne montrent **aucune erreur JavaScript**, et 14 d'entre elles sont **identiques au pixel près** à la version Vue 2.
+
+**La seule différence visible restante** touche les tableaux des pages Personnes et Lieux : Vue 3 supprime les espaces qui entourent une interpolation isolée (`<td>\n  {{ nom }}\n</td>`), là où Vue 2 en gardait un de chaque côté. Le texte des cellules commence donc 3 px plus à gauche et les étiquettes grises sont 6 px plus étroites. Rien ne bouge dans la mise en page. Le rétablir demanderait d'écrire ces espaces à la main (`{{ " " }}{{ nom }}{{ " " }}` ou une espace insécable), ce qui polluerait le texte copié depuis les cellules : à dire si vous préférez malgré tout l'aspect d'avant.
+
+Deux fichiers morts, `CollectionCard.vue` et `CollectionCardList.vue`, ne sont importés nulle part et utilisent `<router-link tag="…">`, supprimé par vue-router 4. Ce sont les deux dernières erreurs de `yarn lint` ; le plus simple est de les supprimer.
+
+**Étape 3 – Vue 3 sans compatibilité** *(à faire)*
+- Retirer `@vue/compat` et les 431 avertissements de compatibilité restants : `v-model` des composants maison, `.sync`, `.native`, `beforeDestroy`, `Vue.set` / `Vue.delete`.
 
 **Étape 4 – Outillage** *(facultatif, à décider)*
 - Passer de Vue CLI à Vite, comme encpos-vue, ce qui accélérerait beaucoup le développement.
@@ -131,7 +154,7 @@ Pages comparées à ce stade : accueil, liste des collections, collections 1, 2 
 
 Scénarios comparés : recherche plein texte et par notices, dépliage des sections d'une collection, changement d'onglet, ouverture et fermeture de la fenêtre d'édition d'un témoin, passage d'une lettre en édition, tri d'une colonne du tableau de résultats avec la requête envoyée à l'API, ouverture puis fermeture de lignes de détail, autocomplétion des années dans les filtres (ouverture au focus, filtrage, navigation au clavier, sélection, effacement), étiquettes des facettes (suggestions groupées) et étiquettes de langue d'une lettre (ajout puis retrait).
 
-Résultat : aucune différence de rendu, à trois exceptions près, toutes sans effet visible.
+Résultat après l'étape 2 : 14 des 16 pages sont identiques au pixel près, les deux autres ne diffèrent que par les espaces décrits plus haut. Restent trois écarts de balisage sans effet visible.
 - Les identifiants internes des onglets changent (`21-content` devient `tab-0-content`) : Buefy numérotait à partir d'un compteur interne.
 - Le commentaire vide que Vue insère (`<!---->`) n'est pas toujours au même endroit.
 - Buefy ajoutait au-dessus de chaque tableau un bloc de tri pour mobile (`.table-mobile-sort`) que la feuille de style du projet masque (`display: none`). `AppTable` ne le produit pas.
