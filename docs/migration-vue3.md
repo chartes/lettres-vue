@@ -74,38 +74,43 @@ Chaque étape est vérifiable et déployable seule. C'est ce qui permet de ne ja
 **Étape 0 – Préparation, en Vue 2** *(faite)*
 - Code mort incompatible avec Vue 3 retiré : filtre `truncate`, bus d'événements `new Vue()`, dépendance `vue-click-outside` dont la directive n'était utilisée nulle part.
 
-**Étape 1 – Remplacer Buefy par des composants maison, toujours en Vue 2** *(en cours)*
+**Étape 1 – Remplacer Buefy par des composants maison, toujours en Vue 2** *(faite)*
 
 Les composants maison sont dans `src/components/ui/`. Chacun reprend le balisage et les classes que Buefy produisait, pour que le CSS existant continue de s'appliquer sans retouche.
 
-| Composant | Remplace | Emplois | État |
-|---|---|---|---|
-| `AppButton` | `b-button` | 37 | fait |
-| `AppField` | `b-field` | 75 | fait |
-| `AppInput` | `b-input` | 22 | fait |
-| `AppSelect` | `b-select` | 4 | fait |
-| `AppCheckbox` | `b-checkbox` | 14 | fait |
-| `AppTag`, `AppTagList` | `b-tag`, `b-taglist` | 16 | fait |
-| `AppSkeleton` | `b-skeleton` | 12 | fait |
-| `AppMessage` | `b-message` | 5 | fait |
-| `AppIcon` | `b-icon` (usage interne) | – | fait |
-| `AppCollapse` | `b-collapse` | 18 | fait |
-| `AppTabs`, `AppTabItem` | `b-tabs`, `b-tab-item` | 24 | fait |
-| `AppModal` | `b-modal` | 6 | fait |
-| `AppImage` | `b-image` | 4 | fait |
-| `AppNumberInput` | `b-numberinput` | 2 | fait |
-| `AppBreadcrumb`, `AppBreadcrumbItem` | `b-breadcrumb`, `b-breadcrumb-item` | 2 | fait |
-| `AppMenuList`, `AppMenuItem` | `b-menu-list`, `b-menu-item` | 2 | fait |
-| `AppSidebar` | `b-sidebar` | 1 | écrit, pas encore branché (voir ci-dessous) |
-| `AppAutocomplete` | `b-autocomplete` | 15 | fait |
-| `AppTagInput` | `b-taginput` | 5 | fait, sauf la page des verrous |
-| `AppTable`, `AppTableColumn` | `b-table`, `b-table-column` | 13 + 45 | fait, sauf la page des verrous |
+| Composant | Remplace | Emplois |
+|---|---|---|
+| `AppButton` | `b-button` | 37 |
+| `AppField` | `b-field` | 75 |
+| `AppInput` | `b-input` | 22 |
+| `AppSelect` | `b-select` | 4 |
+| `AppCheckbox` | `b-checkbox` | 14 |
+| `AppTag`, `AppTagList` | `b-tag`, `b-taglist` | 16 |
+| `AppSkeleton` | `b-skeleton` | 12 |
+| `AppMessage` | `b-message` | 5 |
+| `AppIcon` | `b-icon` (usage interne) | – |
+| `AppCollapse` | `b-collapse` | 18 |
+| `AppTabs`, `AppTabItem` | `b-tabs`, `b-tab-item` | 24 |
+| `AppModal` | `b-modal` | 6 |
+| `AppImage` | `b-image` | 4 |
+| `AppNumberInput` | `b-numberinput` | 2 |
+| `AppBreadcrumb`, `AppBreadcrumbItem` | `b-breadcrumb`, `b-breadcrumb-item` | 2 |
+| `AppMenuList`, `AppMenuItem` | `b-menu-list`, `b-menu-item` | 2 |
+| `AppAutocomplete` | `b-autocomplete` | 15 |
+| `AppTagInput` | `b-taginput` | 5 |
+| `AppTable`, `AppTableColumn` | `b-table`, `b-table-column` | 13 + 45 |
 
-Il reste donc **trois emplois de Buefy** avant de pouvoir retirer la dépendance :
+La dépendance `buefy` est retirée de `package.json`, ainsi que son enregistrement et son CSS dans `src/main.js`.
 
-1. **Page des verrous** (`LocksPage.vue`) : son tableau utilise deux fonctions que `AppTable` ne couvre pas encore, les cases à cocher par ligne (`checkable`, `checked-rows`, `custom-is-checked`) et la ligne de filtres des colonnes (`searchable`). À faire ensuite.
-2. **Panneau latéral d'une collection** : `AppSidebar` est écrit mais pas branché, à cause des marqueurs de conflit git dans le fichier (voir plus bas).
-3. **Page d'accueil** : trois `b-button` dans un bloc mis en commentaire, sans effet.
+**Ce qui restait dans `buefy.css`.** Cette feuille contenait Bulma en entier, déjà importé par `main.scss`, plus les styles propres aux composants de Buefy. Seuls ces derniers ont été repris, dans `src/assets/css/ui-components.css` (11 Ko contre 425 Ko) : tableau, onglets, case à cocher, squelette, champ à étiquettes, autocomplétion, repli, et les animations utilisées.
+
+**Deux changements visuels assumés.** `buefy.css` était chargé **après** la feuille du projet et écrasait deux de ses règles. En le retirant, ce sont les styles du projet qui s'appliquent enfin :
+1. **Police** : les textes qui héritaient du corps de page passent de la police par défaut de Bulma à Barlow, la police du projet, déjà utilisée par les titres et les menus. C'est visible sur la page À propos, l'accueil, les signets et les verrous.
+2. **Champ de recherche** : l'ombre intérieure de Bulma disparaît, le projet demandait `box-shadow: none`.
+
+Si vous préférez garder l'aspect actuel, il suffit de réintroduire ces deux règles dans `ui-components.css`.
+
+**Panneau latéral supprimé.** Le fichier `CollectionInteractiveCard.vue` contenait 299 lignes de gabarit mortes, à l'intérieur d'un commentaire HTML où se trouvaient aussi des marqueurs de conflit git. Ce code a été supprimé. Le panneau latéral `b-sidebar` y était enfermé, donc invisible depuis longtemps : le composant `AppSidebar` écrit hier n'est utilisé nulle part et pourra être supprimé si vous ne comptez pas rétablir ce panneau.
 
 **Étape 2 – Vue 3 avec la version de compatibilité**
 - Passer à `vue@3` + `@vue/compat`, `vue-router@4`, `vuex@4`, `@vue/test-utils@2`.
