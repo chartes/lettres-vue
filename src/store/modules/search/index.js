@@ -2,7 +2,6 @@ import {debounce} from 'lodash';
 import {http_with_auth} from "@/modules/http-common";
 import {cloneDeep, uniq} from 'lodash';
 import store from "@/store";
-import Vue from "vue";
 
 
 const creationDateTemplate = {
@@ -255,7 +254,7 @@ const initial_State = {
 const mutations = {
   RESET_SEARCH_STATE(state, initial_State) {
     for (let f in state) {
-        Vue.set(state, f, cloneDeep(initial_State[f]))
+        state[f] = cloneDeep(initial_State[f])
        }
     /*Object.keys(state).forEach(key => {
       if (!initial_State[key] || initial_State[key].length === 0) {

@@ -1,5 +1,4 @@
 import {http_with_auth} from '@/modules/http-common';
-import Vue from 'vue';
 
 import {
   getPersons, getLanguages, getWitnesses,
@@ -144,7 +143,7 @@ const mutations = {
     state.witnesses.splice(index, 1, wit)
   },
   REORDER_WITNESSES (state, payload) {
-    Vue.set(state, 'witnesses', [ ...payload ])
+    state.witnesses = [ ...payload ]
   },
   REMOVE_DOCUMENT (state, payload) {
     if (state.documents) {

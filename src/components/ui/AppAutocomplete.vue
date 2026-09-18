@@ -42,7 +42,7 @@
               class="dropdown-item"
             >
               <slot
-                v-if="$scopedSlots.group"
+                v-if="$slots.group"
                 name="group"
                 :group="element.group"
                 :index="groupindex"
@@ -62,7 +62,7 @@
               @click.stop="select(option)"
             >
               <slot
-                v-if="$scopedSlots.default"
+                v-if="$slots.default"
                 :option="option"
                 :index="index"
               />
@@ -136,7 +136,7 @@ export default {
       return this.groupedData.reduce((all, element) => all.concat(element.items || []), []);
     },
     hasEmptySlot() {
-      return Boolean(this.$slots.empty || this.$scopedSlots.empty);
+      return Boolean(this.$slots.empty);
     },
     rightIcon() {
       if (this.clearable && this.inputValue) return "close-circle";

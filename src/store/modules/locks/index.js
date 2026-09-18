@@ -1,6 +1,5 @@
 import http_with_auth from '../../../modules/http-common';
 import {getUser} from "../../../modules/change-helpers";
-import Vue from "vue";
 
 const state = {
   fullLocks: [],
@@ -53,12 +52,12 @@ const mutations = {
 
   FETCH_LOCK_OWNER(state, {docId, user}) {
     console.log("FETCH_LOCK_OWNER", docId, user);
-    Vue.set(state.lockOwner, docId, user);
+    state.lockOwner[docId] = user;
   },
 
   RESET_LOCK_OWNER(state, {docId}) {
     console.log("RESET_LOCK_OWNER", docId);
-    Vue.set(state.lockOwner, docId, null);
+    state.lockOwner[docId] = null;
   }
 };
 

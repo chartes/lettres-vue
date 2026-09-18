@@ -46,9 +46,9 @@
                 :style="column.thWrapStyle"
               >
                 <slot-renderer
-                  v-if="column.$scopedSlots.header"
+                  v-if="column.$slots.header"
                   tag="span"
-                  :vnodes="column.$scopedSlots.header({ column, index })"
+                  :vnodes="column.$slots.header({ column, index })"
                 />
                 <template v-else>
                   {{ column.label }}
@@ -88,9 +88,9 @@
                 :style="column.thWrapStyle"
               >
                 <slot-renderer
-                  v-if="column.searchable && column.$scopedSlots.searchable"
+                  v-if="column.searchable && column.$slots.searchable"
                   tag="span"
-                  :vnodes="column.$scopedSlots.searchable({ column, filters })"
+                  :vnodes="column.$slots.searchable({ column, filters })"
                 />
                 <app-input
                   v-else-if="column.searchable"
@@ -329,7 +329,7 @@ export default {
       this.columns = this.columns.filter((registered) => registered !== column);
     },
     cellVNodes(column, row, index, colindex) {
-      const slot = column.$scopedSlots.default;
+      const slot = column.$slots.default;
       if (!slot) return [];
       return slot({ row, column, index, colindex, toggleDetails: this.toggleDetails, isActiveDetailRow: this.isActiveDetailRow });
     },

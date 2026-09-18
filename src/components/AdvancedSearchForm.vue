@@ -284,7 +284,7 @@
             setSelectedPlaceFrom = setSelectedPlaceFrom*/}"
             clearable
           >
-            <template v-slot="props">TODO: slot-scope replaced by v-slot
+            <template v-slot="props">
               {{ props.option.attributes.label }}
             </template>
           </app-autocomplete>
@@ -299,7 +299,7 @@
             @select="(option) => (selectedPlaceTo = option)"
             clearable
           >
-            <template slot-scope="props">
+            <template v-slot="props">
               {{ props.option.attributes.label }}
             </template>
           </app-autocomplete>
@@ -318,7 +318,7 @@
             @select="(option) => (selectedPersonFrom = option)"
             clearable
           >
-            <template slot-scope="props">
+            <template v-slot="props">
               {{ props.option.label }}
             </template>
           </app-autocomplete>
@@ -333,7 +333,7 @@
             @select="(option) => (selectedPersonTo = option)"
             clearable
           >
-            <template slot-scope="props">
+            <template v-slot="props">
               {{ props.option.label }}
             </template>
           </app-autocomplete>

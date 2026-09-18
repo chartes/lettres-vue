@@ -1,6 +1,5 @@
 import http_with_auth from '../../../modules/http-common';
 import findOrganization from "../../../modules/ref-providers/wikidata";
-import  Vue from "vue";
 
 const state = {
 
@@ -19,7 +18,7 @@ const mutations = {
     state.institutions = payload;
   },
   UPDATE_ONE (state, payload) {
-    Vue.set(state, 'currentInstitution', payload)//state.currentInstitution = payload;
+    state.currentInstitution = payload;
   },
   ADD_ONE (state, payload) {
     state.currentInstitution = payload;

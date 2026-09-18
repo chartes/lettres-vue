@@ -63,7 +63,7 @@
         @select="onSelect"
       >
         <template
-          v-if="$scopedSlots.default"
+          v-if="$slots.default"
           #default="props"
         >
           <slot
@@ -72,7 +72,7 @@
           />
         </template>
         <template
-          v-if="$slots.empty || $scopedSlots.empty"
+          v-if="$slots.empty"
           #empty
         >
           <slot name="empty" />

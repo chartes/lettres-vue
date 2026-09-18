@@ -15,7 +15,7 @@
       class="mb-5"
       @select="option => handleSelected(option)"
     >
-      <template slot-scope="props">
+      <template v-slot="props">
         <span
           v-for="(pathItem, index) of collectionPath(props.option.id)"
           :key="pathItem.id"
