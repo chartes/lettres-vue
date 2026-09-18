@@ -1,0 +1,128 @@
+/* Styles repris de buefy.css pour les composants maison ; le reste venait de bulma, déjà importé. */
+/* Règles reprises de buefy.css, limitées à celles qui servent encore aux composants maison. */
+@keyframes fadeOut { 
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes fadeOutDown { 
+  0% { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(0px, 100%, 0px); }
+}
+@keyframes fadeOutUp { 
+  0% { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(0px, -100%, 0px); }
+}
+@keyframes fadeIn { 
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes fadeInDown { 
+  0% { opacity: 0; transform: translate3d(0px, -100%, 0px); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes fadeInUp { 
+  0% { opacity: 0; transform: translate3d(0px, 100%, 0px); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes spinAround { 
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(359deg); }
+}
+@keyframes moveIndeterminate { 
+  0% { background-position: 200% 0px; }
+  100% { background-position: -200% 0px; }
+}
+@keyframes skeleton-loading { 
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0px 50%; }
+}
+.collapse .collapse-trigger { display: inline; cursor: pointer; }
+.collapse .collapse-content { display: inherit; }
+.table-wrapper .table { margin-bottom: 0px; }
+.table-wrapper:not(:last-child) { margin-bottom: 1.5rem; }
+.b-table { transition: opacity 86ms ease-out; }
+.b-table .icon { transition: transform 150ms ease-out, opacity 86ms ease-out; }
+.b-table .table { width: 100%; border: 1px solid transparent; border-radius: 4px; border-collapse: separate; }
+.b-table .table th { font-weight: 600; }
+.b-table .table th .th-wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; }
+.b-table .table th .th-wrap .icon { margin-left: 0.5rem; margin-right: 0px; font-size: 1rem; }
+.b-table .table th.is-sortable:hover { border-color: rgb(122, 122, 122); }
+.b-table .table th.is-sortable, .b-table .table th.is-sortable .th-wrap { cursor: pointer; }
+.b-table .table th.is-sortable .is-relative { position: absolute; }
+.b-table .table .chevron-cell { vertical-align: middle; }
+.b-table .table .chevron-cell > a { color: rgb(121, 87, 213) !important; }
+.b-table .table:focus { border-color: rgb(121, 87, 213); box-shadow: rgba(121, 87, 213, 0.25) 0px 0px 0px 0.125em; }
+.b-table .table-wrapper { position: relative; }
+.b-tabs .tabs { margin-bottom: 0px; flex-shrink: 0; }
+.b-tabs .tabs li a:focus { outline: none; border-bottom-color: rgb(121, 87, 213); }
+.b-tabs .tabs li:not(.is-active) a:focus { border-bottom-color: rgb(54, 54, 54); }
+.b-tabs .tabs.is-toggle li a:focus { background-color: rgb(121, 87, 213); border-color: rgb(121, 87, 213); }
+.b-tabs .tabs.is-toggle li:not(.is-active) a:focus { background-color: rgb(245, 245, 245); border-color: rgb(181, 181, 181); }
+.b-tabs .tab-content { position: relative; overflow: visible; display: flex; flex-direction: column; padding: 1rem; }
+.b-tabs .tab-content .tab-item { flex-shrink: 0; flex-basis: auto; }
+.b-tabs .tab-content .tab-item:focus { outline: none; }
+.b-tabs:not(:last-child) { margin-bottom: 1.5rem; }
+.b-tabs.is-vertical { display: flex; flex-flow: wrap; }
+.b-tabs.is-vertical > .tabs ul { flex-direction: column; border-bottom-color: transparent; }
+.b-tabs.is-vertical > .tabs ul li { width: 100%; }
+.b-tabs.is-vertical > .tabs ul li a { justify-content: left; }
+.b-tabs.is-vertical > .tabs.is-toggle li + li { margin-left: 0px; }
+.b-tabs.is-vertical > .tabs.is-toggle li:first-child a { border-radius: 4px 4px 0px 0px; }
+.b-tabs.is-vertical > .tabs.is-toggle li:last-child a { border-radius: 0px 0px 4px 4px; }
+.b-tabs.is-vertical > .tab-content { flex-grow: 1; }
+.select select, .taginput .taginput-container.is-focusable, .input, .button { appearance: none; align-items: center; border: 1px solid transparent; border-radius: 4px; box-shadow: none; display: inline-flex; font-size: 1rem; height: 2.5em; justify-content: flex-start; line-height: 1.5; padding: calc(0.5em - 1px) calc(0.75em - 1px); position: relative; vertical-align: top; }
+.select select:focus, .taginput .taginput-container.is-focusable:focus, .input:focus, .button:focus, .select select:active, .taginput .taginput-container.is-focusable:active, .input:active, .button:active { outline: none; }
+.b-checkbox.checkbox, .is-unselectable, .button { user-select: none; }
+.select select, .taginput .taginput-container.is-focusable, .input { background-color: rgb(255, 255, 255); border-color: rgb(219, 219, 219); border-radius: 4px; color: rgb(54, 54, 54); }
+.select select:hover, .taginput .taginput-container.is-focusable:hover, .input:hover { border-color: rgb(181, 181, 181); }
+.select select:focus, .taginput .taginput-container.is-focusable:focus, .input:focus, .select select:active, .taginput .taginput-container.is-focusable:active, .input:active { border-color: rgb(121, 87, 213); box-shadow: rgba(121, 87, 213, 0.25) 0px 0px 0px 0.125em; }
+.taginput .taginput-container.is-focusable, .input { box-shadow: rgba(10, 10, 10, 0.05) 0px 0.0625em 0.125em inset; max-width: 100%; width: 100%; }
+.dropdown-item { color: rgb(74, 74, 74); display: block; font-size: 0.875rem; line-height: 1.5; padding: 0.375rem 1rem; position: relative; }
+a.dropdown-item { padding-right: 3rem; text-align: inherit; white-space: nowrap; width: 100%; }
+a.dropdown-item:hover { background-color: rgb(245, 245, 245); color: rgb(10, 10, 10); }
+.autocomplete { position: relative; }
+.autocomplete .dropdown-menu { display: block; width: 100%; }
+.autocomplete .dropdown-content { overflow: auto; max-height: 200px; }
+.autocomplete .dropdown-item { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.b-checkbox.checkbox { outline: none; display: inline-flex; align-items: center; }
+.b-checkbox.checkbox:not(.button) { margin-right: 0.5em; }
+.b-checkbox.checkbox input[type="checkbox"] { position: absolute; left: 0px; opacity: 0; outline: none; z-index: -1; }
+.b-checkbox.checkbox input[type="checkbox"] + .check { width: 1.25em; height: 1.25em; flex-shrink: 0; border-radius: 4px; border: 2px solid rgb(122, 122, 122); transition: background 150ms ease-out; background: transparent; }
+.b-checkbox.checkbox input[type="checkbox"]:checked + .check { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Cpath style='fill:%23fff' d='M 0.04038059,0.6267767 0.14644661,0.52071068 0.42928932,0.80355339 0.3232233,0.90961941 z M 0.21715729,0.80355339 0.85355339,0.16715729 0.95961941,0.2732233 0.3232233,0.90961941 z'%3E%3C/path%3E%3C/svg%3E") center center no-repeat rgb(121, 87, 213); border-color: rgb(121, 87, 213); }
+.b-checkbox.checkbox input[type="checkbox"]:focus + .check { box-shadow: rgba(122, 122, 122, 0.8) 0px 0px 0.5em; }
+.b-checkbox.checkbox input[type="checkbox"]:focus:checked + .check { box-shadow: rgba(121, 87, 213, 0.8) 0px 0px 0.5em; }
+.b-checkbox.checkbox .control-label { padding-left: calc(0.75em - 1px); }
+.b-checkbox.checkbox:hover input[type="checkbox"]:not(:disabled) + .check { border-color: rgb(121, 87, 213); }
+.taginput .taginput-container { display: flex; }
+.taginput .taginput-container.is-focusable { padding: calc(0.275em - 1px) 0px 0px; align-items: center; flex-wrap: wrap; justify-content: flex-start; height: auto; cursor: text; }
+.taginput .taginput-container:not(.is-focusable) { align-items: center; flex-wrap: wrap; justify-content: flex-start; height: auto; }
+.taginput .taginput-container .autocomplete { position: static; flex: 1 1 0%; }
+.taginput .taginput-container .autocomplete input { height: calc(2em - 1px); margin-bottom: calc(0.275em - 1px); padding-top: 0px; padding-bottom: 0px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; box-shadow: none; min-width: 8em; }
+.taginput .taginput-container .autocomplete input:focus { box-shadow: none !important; }
+.taginput .taginput-container .autocomplete .icon { height: calc(2em - 1px); }
+.pagination-previous, .pagination-next, .pagination-link, .select select, .taginput .taginput-container.is-focusable, .input, .button { appearance: none; align-items: center; border: 1px solid transparent; border-radius: 4px; box-shadow: none; display: inline-flex; font-size: 1rem; height: 2.5em; justify-content: flex-start; line-height: 1.5; padding: calc(0.5em - 1px) calc(0.75em - 1px); position: relative; vertical-align: top; }
+.pagination-previous:focus, .pagination-next:focus, .pagination-link:focus, .select select:focus, .taginput .taginput-container.is-focusable:focus, .input:focus, .button:focus, .pagination-previous:active, .pagination-next:active, .pagination-link:active, .select select:active, .taginput .taginput-container.is-focusable:active, .input:active, .button:active { outline: none; }
+.field.has-addons.b-numberinput .control { margin-right: unset; }
+.field.is-floating-in-label > .label + .control:not(.datepicker):not(.timepicker):not(.taginput) .input { padding-top: calc(1.625em - 0.5625rem); padding-bottom: 1px; height: 3.25em; }
+.b-image-wrapper > img { object-fit: cover; }
+.b-numberinput.field { margin-bottom: 0px; }
+.b-numberinput input[type="number"] {  }
+.b-numberinput input[type="number"] { text-align: center; }
+.b-skeleton { display: inline-flex; flex-direction: column; vertical-align: middle; width: 100%; }
+.b-skeleton > .b-skeleton-item { background: linear-gradient(90deg, rgb(219, 219, 219) 25%, rgba(219, 219, 219, 0.5) 50%, rgb(219, 219, 219) 75%) 0% 0% / 400% 100%; width: 100%; }
+.b-skeleton > .b-skeleton-item.is-rounded { border-radius: 4px; }
+.b-skeleton > .b-skeleton-item::after { content: " "; }
+.b-skeleton > .b-skeleton-item { line-height: 1rem; }
+.b-table .table tr.is-empty:hover { background-color: transparent; }
+.taginput .taginput-container > .tag { margin-left: 0.275rem; margin-bottom: calc(0.275em - 1px); font-size: 0.9em; height: calc(2em - 1px); }
+.b-checkbox.checkbox input[type="checkbox"]:checked + .check.is-primary { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Cpath style='fill:%23fff' d='M 0.04038059,0.6267767 0.14644661,0.52071068 0.42928932,0.80355339 0.3232233,0.90961941 z M 0.21715729,0.80355339 0.85355339,0.16715729 0.95961941,0.2732233 0.3232233,0.90961941 z'%3E%3C/path%3E%3C/svg%3E") center center no-repeat rgb(121, 87, 213); border-color: rgb(121, 87, 213); }
+.b-checkbox.checkbox input[type="checkbox"]:focus:checked + .check.is-primary { box-shadow: rgba(121, 87, 213, 0.8) 0px 0px 0.5em; }
+.b-checkbox.checkbox:hover input[type="checkbox"]:not(:disabled) + .check.is-primary { border-color: rgb(121, 87, 213); }
+.b-table .table th .th-wrap.is-numeric { flex-direction: row-reverse; text-align: right; width: 95%; }
+.b-table .table .checkbox-cell { width: 40px; }
+.b-table .table .checkbox-cell .checkbox { vertical-align: middle; }
+.b-table .table .checkbox-cell .checkbox .check { transition: none; }
+.b-table .level:not(.top) { padding-bottom: 1.5rem; }
+@media screen and (max-width: 1023px) {
+.table-wrapper { overflow-x: auto; }
+}
