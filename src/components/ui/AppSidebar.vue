@@ -37,7 +37,6 @@
 // which are unused here.
 export default {
   name: "AppSidebar",
-  model: { prop: "open", event: "update:open" },
   props: {
     open: { type: Boolean, default: false },
     type: { type: [String, Object], default: null },

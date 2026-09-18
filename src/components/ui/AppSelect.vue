@@ -18,7 +18,7 @@
         v-model="selected"
         :multiple="multiple"
         :size="nativeSize"
-        v-bind="$attrs"
+        v-bind="innerAttrs"
         @blur="$emit('blur', $event)"
         @focus="$emit('focus', $event)"
       >
@@ -42,9 +42,8 @@ export default {
   name: "AppSelect",
   inject: { appField: { default: null } },
   inheritAttrs: false,
-  model: { prop: "value", event: "input" },
   props: {
-    value: { type: [String, Number, Boolean, Object, Array, Function], default: null },
+    modelValue: { type: [String, Number, Boolean, Object, Array, Function], default: null },
     placeholder: { type: String, default: null },
     size: { type: String, default: null },
     multiple: { type: Boolean, default: false },
@@ -54,19 +53,26 @@ export default {
     rounded: { type: Boolean, default: false },
   },
   data() {
-    return { selected: this.value };
+    return { selected: this.modelValue };
   },
   computed: {
+    innerAttrs() {
+      // vue 3 fait passer les ecouteurs du parent par $attrs : on retire ceux que ce composant reemet
+      const attrs = { ...this.$attrs };
+      for (const cle of ["onUpdate:modelValue", "onInput", "onFocus", "onBlur"]) delete attrs[cle];
+      return attrs;
+    },
     statusType() {
       // buefy's form elements take the type of the field they sit in
       return this.appField ? this.appField.type : null;
     },
   },
   watch: {
-    value(newValue) {
+    modelValue(newValue) {
       this.selected = newValue;
     },
     selected(newValue) {
+      this.$emit("update:modelValue", newValue);
       this.$emit("input", newValue);
     },
   },

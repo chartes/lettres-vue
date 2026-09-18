@@ -33,9 +33,8 @@
 // Same markup and classes as buefy's b-checkbox.
 export default {
   name: "AppCheckbox",
-  model: { prop: "value", event: "input" },
   props: {
-    value: { type: [String, Number, Boolean, Function, Object, Array], default: null },
+    modelValue: { type: [String, Number, Boolean, Function, Object, Array], default: null },
     nativeValue: { type: [String, Number, Boolean, Function, Object, Array], default: undefined },
     type: { type: String, default: null },
     size: { type: String, default: null },
@@ -48,13 +47,14 @@ export default {
     falseValue: { type: [String, Number, Boolean, Function, Object, Array], default: false },
   },
   data() {
-    return { checked: this.value };
+    return { checked: this.modelValue };
   },
   watch: {
-    value(newValue) {
+    modelValue(newValue) {
       this.checked = newValue;
     },
     checked(newValue) {
+      this.$emit("update:modelValue", newValue);
       this.$emit("input", newValue);
     },
   },

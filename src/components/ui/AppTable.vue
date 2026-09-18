@@ -25,7 +25,7 @@
             >
               <app-checkbox
                 autocomplete="off"
-                :value="isAllChecked"
+                :model-value="isAllChecked"
                 :type="checkboxType"
                 :disabled="isAllUncheckable"
                 @change="checkAll"
@@ -61,7 +61,7 @@
             >
               <app-checkbox
                 autocomplete="off"
-                :value="isAllChecked"
+                :model-value="isAllChecked"
                 :type="checkboxType"
                 :disabled="isAllUncheckable"
                 @change="checkAll"
@@ -133,7 +133,7 @@
               >
                 <app-checkbox
                   autocomplete="off"
-                  :value="isRowChecked(row)"
+                  :model-value="isRowChecked(row)"
                   :type="checkboxType"
                   @click.prevent.stop="checkRow(row)"
                 />
@@ -154,7 +154,7 @@
               >
                 <app-checkbox
                   autocomplete="off"
-                  :value="isRowChecked(row)"
+                  :model-value="isRowChecked(row)"
                   :type="checkboxType"
                   @click.prevent.stop="checkRow(row)"
                 />

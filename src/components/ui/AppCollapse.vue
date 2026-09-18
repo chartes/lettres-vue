@@ -42,7 +42,6 @@
 // Same markup and classes as buefy's b-collapse.
 export default {
   name: "AppCollapse",
-  model: { prop: "open", event: "update:open" },
   props: {
     open: { type: Boolean, default: true },
     animation: { type: String, default: "fade" },

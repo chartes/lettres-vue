@@ -11,7 +11,7 @@
       :type="type"
       :maxlength="maxlength"
       :autocomplete="autocomplete"
-      :value="value"
+      :value="modelValue"
       v-bind="inputAttrs"
       v-on="inputListeners"
     >
@@ -21,7 +21,7 @@
       class="textarea"
       :class="[statusType, size, { 'is-rounded': rounded }]"
       :maxlength="maxlength"
-      :value="value"
+      :value="modelValue"
       v-bind="inputAttrs"
       v-on="inputListeners"
     />
@@ -63,9 +63,8 @@ export default {
   components: { AppIcon },
   inject: { appField: { default: null } },
   inheritAttrs: false,
-  model: { prop: "value", event: "input" },
   props: {
-    value: { type: [Number, String], default: null },
+    modelValue: { type: [Number, String], default: null },
     type: { type: String, default: "text" },
     size: { type: String, default: null },
     maxlength: { type: [Number, String], default: null },
@@ -98,21 +97,20 @@ export default {
       return this.size === "is-large" ? "is-medium" : this.size;
     },
     valueLength() {
-      return typeof this.value === "string" || typeof this.value === "number"
-        ? String(this.value).length
+      return typeof this.modelValue === "string" || typeof this.modelValue === "number"
+        ? String(this.modelValue).length
         : 0;
     },
     inputAttrs() {
       // vue 3 fait passer les ecouteurs du parent par $attrs : on enleve ceux qu'on reemet
       const attrs = { ...this.$attrs };
-      delete attrs.onInput;
-      delete attrs.onFocus;
-      delete attrs.onBlur;
+      for (const cle of ["onUpdate:modelValue", "onInput", "onFocus", "onBlur"]) delete attrs[cle];
       return attrs;
     },
     inputListeners() {
       return {
         input: (event) => {
+          this.$emit("update:modelValue", event.target.value);
           this.$emit("input", event.target.value);
         },
         focus: (event) => {

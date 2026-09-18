@@ -8,9 +8,13 @@ import './assets/sass/main.scss'
 import './assets/css/ui-components.css'
 
 // mode de compatibilité vue 2 pendant la migration ; les options sont retirées une à une
-// INSTANCE_LISTENERS : les écouteurs posés sur un composant retombent sur son élément racine,
-// comme en vue 3, et `.native` n'est plus nécessaire
-configureCompat({ MODE: 2, INSTANCE_LISTENERS: false })
+configureCompat({
+  MODE: 2,
+  // les écouteurs posés sur un composant retombent sur son élément racine, comme en vue 3
+  INSTANCE_LISTENERS: false,
+  // v-model sur un composant utilise modelValue / update:modelValue, comme en vue 3
+  COMPONENT_V_MODEL: false,
+})
 
 const app = createApp(App)
 app.use(store)

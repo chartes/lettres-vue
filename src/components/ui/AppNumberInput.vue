@@ -31,7 +31,7 @@
       ref="input"
       v-model="inputValue"
       type="number"
-      v-bind="$attrs"
+      v-bind="innerAttrs"
       :step="stepValue"
       :max="max"
       :min="min"
@@ -76,9 +76,8 @@ export default {
   name: "AppNumberInput",
   components: { AppIcon, AppInput },
   inheritAttrs: false,
-  model: { prop: "value", event: "input" },
   props: {
-    value: { type: Number, default: null },
+    modelValue: { type: Number, default: null },
     min: { type: [Number, String], default: null },
     max: { type: [Number, String], default: null },
     stepValue: { type: [Number, String], default: 1 },
@@ -93,9 +92,15 @@ export default {
     placeholder: { type: [Number, String], default: null },
   },
   data() {
-    return { currentValue: this.value };
+    return { currentValue: this.modelValue };
   },
   computed: {
+    innerAttrs() {
+      // vue 3 fait passer les ecouteurs du parent par $attrs : on retire ceux que ce composant reemet
+      const attrs = { ...this.$attrs };
+      for (const cle of ["onUpdate:modelValue", "onInput", "onFocus", "onBlur"]) delete attrs[cle];
+      return attrs;
+    },
     inputValue: {
       get() {
         return this.currentValue;
@@ -103,6 +108,7 @@ export default {
       set(value) {
         const parsed = value === "" || value === null || value === undefined ? null : Number(value);
         this.currentValue = Number.isNaN(parsed) ? null : parsed;
+        this.$emit("update:modelValue", this.currentValue);
         this.$emit("input", this.currentValue);
       },
     },
@@ -123,7 +129,7 @@ export default {
     },
   },
   watch: {
-    value(value) {
+    modelValue(value) {
       this.currentValue = value;
     },
   },

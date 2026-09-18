@@ -49,9 +49,8 @@ const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), selec
 
 export default {
   name: "AppModal",
-  model: { prop: "active", event: "update:active" },
   props: {
-    active: { type: Boolean, default: false },
+    modelValue: { type: Boolean, default: false },
     width: { type: [String, Number], default: 960 },
     hasModalCard: { type: Boolean, default: false },
     animation: { type: String, default: "zoom-out" },
@@ -69,7 +68,7 @@ export default {
     destroyOnHide: { type: Boolean, default: true },
   },
   data() {
-    return { isActive: this.active, removed: !this.active };
+    return { isActive: this.modelValue, removed: !this.modelValue };
   },
   computed: {
     cancelOptions() {
@@ -85,7 +84,7 @@ export default {
     },
   },
   watch: {
-    active(value) {
+    modelValue(value) {
       this.isActive = value;
     },
     isActive(value) {
@@ -141,7 +140,7 @@ export default {
     close() {
       this.isActive = false;
       this.$emit("close");
-      this.$emit("update:active", false);
+      this.$emit("update:modelValue", false);
     },
   },
 };

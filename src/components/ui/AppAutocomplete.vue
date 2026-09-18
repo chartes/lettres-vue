@@ -15,7 +15,7 @@
       :maxlength="maxlength"
       :autocomplete="autocomplete || 'off'"
       :aria-autocomplete="keepFirst ? 'both' : 'list'"
-      v-bind="$attrs"
+      v-bind="innerAttrs"
       @input="onInput"
       @focus="onFocus"
       @blur="onBlur"
@@ -90,9 +90,8 @@ export default {
   name: "AppAutocomplete",
   components: { AppInput },
   inheritAttrs: false,
-  model: { prop: "value", event: "input" },
   props: {
-    value: { type: [String, Number], default: null },
+    modelValue: { type: [String, Number], default: null },
     data: { type: Array, default: () => [] },
     field: { type: String, default: "value" },
     type: { type: String, default: "text" },
@@ -116,9 +115,15 @@ export default {
     groupOptions: { type: String, default: null },
   },
   data() {
-    return { inputValue: this.value, isActive: false, hovered: null, isListInViewport: true };
+    return { inputValue: this.modelValue, isActive: false, hovered: null, isListInViewport: true };
   },
   computed: {
+    innerAttrs() {
+      // vue 3 fait passer les ecouteurs du parent par $attrs : on retire ceux que ce composant reemet
+      const attrs = { ...this.$attrs };
+      for (const cle of ["onUpdate:modelValue", "onInput", "onFocus", "onBlur"]) delete attrs[cle];
+      return attrs;
+    },
     groupedData() {
       if (!this.groupField) return [{ items: this.data }];
       return this.data.map((element) => ({
@@ -147,7 +152,7 @@ export default {
     },
   },
   watch: {
-    value(value) {
+    modelValue(value) {
       this.inputValue = value;
     },
     data() {
@@ -171,6 +176,7 @@ export default {
     },
     onInput(value) {
       this.inputValue = value;
+      this.$emit("update:modelValue", value);
       this.$emit("input", value);
       this.$emit("typing", value);
       this.isActive = true;
@@ -191,6 +197,7 @@ export default {
     onRightIconClick(event) {
       if (this.clearable && this.inputValue) {
         this.inputValue = "";
+        this.$emit("update:modelValue", "");
         this.$emit("input", "");
         this.$emit("typing", "");
       }
@@ -223,6 +230,7 @@ export default {
       if (!option) return;
       const label = this.optionLabel(option);
       this.inputValue = this.clearOnSelect ? "" : label;
+      this.$emit("update:modelValue", this.inputValue);
       this.$emit("input", this.inputValue);
       this.$emit("select", option);
       if (!this.keepOpen) this.isActive = false;

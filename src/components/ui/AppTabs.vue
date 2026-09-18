@@ -56,7 +56,7 @@ export default {
     return { appTabs: this };
   },
   props: {
-    value: { type: [String, Number], default: undefined },
+    modelValue: { type: [String, Number], default: undefined },
     type: { type: String, default: null },
     size: { type: String, default: null },
     animated: { type: Boolean, default: true },
@@ -67,7 +67,7 @@ export default {
     destroyOnHide: { type: Boolean, default: false },
   },
   data() {
-    return { items: [], activeId: this.value };
+    return { items: [], activeId: this.modelValue };
   },
   computed: {
     activeItem() {
@@ -77,7 +77,7 @@ export default {
     },
   },
   watch: {
-    value(value) {
+    modelValue(value) {
       this.activeId = this.idFromValue(value);
     },
     activeId(newId, oldId) {
@@ -88,14 +88,17 @@ export default {
         newItem.setTransition(newItem.index < oldItem.index);
       }
       const emitted = newItem
-        ? (typeof this.value === "number" ? this.items.indexOf(newItem) : newItem.value)
+        ? (typeof this.modelValue === "number" ? this.items.indexOf(newItem) : newItem.value)
         : undefined;
-      if (emitted !== this.value) this.$emit("input", emitted);
+      if (emitted !== this.modelValue) {
+        this.$emit("update:modelValue", emitted);
+        this.$emit("input", emitted);
+      }
     },
   },
   mounted() {
     this.sortItems();
-    this.activeId = this.idFromValue(this.value);
+    this.activeId = this.idFromValue(this.modelValue);
   },
   methods: {
     idFromValue(value) {

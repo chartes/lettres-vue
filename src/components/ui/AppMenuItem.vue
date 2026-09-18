@@ -45,7 +45,6 @@ export default {
   name: "AppMenuItem",
   components: { AppIcon },
   inheritAttrs: false,
-  model: { prop: "active", event: "update:active" },
   props: {
     label: { type: String, default: null },
     active: { type: Boolean, default: false },

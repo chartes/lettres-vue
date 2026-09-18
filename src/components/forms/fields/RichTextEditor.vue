@@ -57,7 +57,7 @@
       <pre
         v-if="debug"
         style="white-space: normal"
-      >{{ value }}</pre>
+      >{{ modelValue }}</pre>
     </div>
   </div>
 </template>
@@ -85,7 +85,7 @@ export default {
   //mixins: [EditorMixins],
   props: {
     label: { type: String, default: null },
-    value: { type: String, default: "" }, // v-model support
+    modelValue: { type: String, default: "" }, // v-model support
     multiline: { type: Boolean, default: true },
     enabled: { type: Boolean, default: true },
     formats: {
@@ -161,7 +161,7 @@ export default {
   },
 
   watch: {
-    value(val) {
+    modelValue(val) {
       console.log("watch", val)
       const range = this.editor.getSelection();
       this.editorContentElement.innerHTML = this.sanitize(val);
@@ -181,9 +181,9 @@ export default {
     },
   },
   mounted() {
-    console.log("mounted value: ", this.$props.value)
-    console.log("mounted editor, props.value, buttons", this.$refs.editor, this.$props.value, this.buttons)
-    this.initEditor(this.$refs.editor, this.$props.value);
+    console.log("mounted value: ", this.$props.modelValue)
+    console.log("mounted editor, props.value, buttons", this.$refs.editor, this.$props.modelValue, this.buttons)
+    this.initEditor(this.$refs.editor, this.$props.modelValue);
 
     let flattenFormats = [];
     this.$props.formats.forEach((group) => {
@@ -249,10 +249,12 @@ export default {
       if (this.multiline) {
         console.log("RTE updateValue multiline")
         console.log("RTE updateValue content", content.replace(/<p><br><\/p>$/, ""))
+        this.$emit("update:modelValue", content.replace(/<p><br><\/p>$/, ""));
         return this.$emit("input", content.replace(/<p><br><\/p>$/, ""));
               }
       let inputValue = content.replace(/<(\/)*p>/gi, "");
       inputValue = inputValue === "<br>" ? "" : inputValue;
+      this.$emit("update:modelValue", inputValue);
       this.$emit("input", inputValue);
     },
 

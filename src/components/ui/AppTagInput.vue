@@ -41,7 +41,7 @@
         v-if="hasInput"
         ref="autocomplete"
         v-model="newTag"
-        v-bind="$attrs"
+        v-bind="innerAttrs"
         :data="data"
         :field="field"
         :icon="icon"
@@ -92,9 +92,8 @@ export default {
   name: "AppTagInput",
   components: { AppAutocomplete, AppTag },
   inheritAttrs: false,
-  model: { prop: "value", event: "input" },
   props: {
-    value: { type: Array, default: () => [] },
+    modelValue: { type: Array, default: () => [] },
     data: { type: Array, default: () => [] },
     field: { type: String, default: "value" },
     type: { type: String, default: null },
@@ -123,15 +122,21 @@ export default {
     removeOnKeys: { type: Array, default: () => ["Backspace"] },
   },
   data() {
-    return { tags: Array.isArray(this.value) ? this.value : [], newTag: "", isFocused: false };
+    return { tags: Array.isArray(this.modelValue) ? this.modelValue : [], newTag: "", isFocused: false };
   },
   computed: {
+    innerAttrs() {
+      // vue 3 fait passer les ecouteurs du parent par $attrs : on retire ceux que ce composant reemet
+      const attrs = { ...this.$attrs };
+      for (const cle of ["onUpdate:modelValue", "onInput", "onFocus", "onBlur"]) delete attrs[cle];
+      return attrs;
+    },
     hasInput() {
       return !this.readonly;
     },
   },
   watch: {
-    value(value) {
+    modelValue(value) {
       this.tags = Array.isArray(value) ? value : [];
     },
   },
@@ -149,6 +154,7 @@ export default {
       const known = this.tags.some((existing) => this.tagText(existing) === this.tagText(tagToAdd));
       if (this.allowDuplicates || !known) {
         this.tags.push(tagToAdd);
+        this.$emit("update:modelValue", this.tags);
         this.$emit("input", this.tags);
         this.$emit("add", tagToAdd);
       }
@@ -159,6 +165,7 @@ export default {
     },
     removeTag(index, event) {
       const tag = this.tags.splice(index, 1)[0];
+      this.$emit("update:modelValue", this.tags);
       this.$emit("input", this.tags);
       this.$emit("remove", tag);
       if (event) event.stopPropagation();
