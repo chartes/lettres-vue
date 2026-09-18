@@ -4,7 +4,6 @@
     class="button"
     :class="[size, type, { 'is-loading': loading, 'is-fullwidth': expanded, 'is-rounded': rounded }]"
     :type="isNativeButton ? nativeType : undefined"
-    :disabled="isNativeButton && disabled ? true : undefined"
     v-bind="$attrs"
     v-on="$listeners"
   >
@@ -26,7 +25,8 @@
 </template>
 
 <script>
-// Same markup and classes as buefy's b-button.
+// Same markup and classes as buefy's b-button. Like buefy, disabled is not declared as a
+// property: it is passed through as an attribute.
 import AppIcon from "./AppIcon.vue";
 
 export default {
@@ -43,7 +43,6 @@ export default {
     iconPack: { type: String, default: "fas" },
     iconSize: { type: String, default: null },
     nativeType: { type: String, default: "button" },
-    disabled: { type: Boolean, default: false },
     loading: { type: Boolean, default: false },
     expanded: { type: Boolean, default: false },
     rounded: { type: Boolean, default: false },

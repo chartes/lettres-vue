@@ -41,7 +41,9 @@
         v-if="$slots.message"
         name="message"
       />
-      <template v-else>{{ message }}</template>
+      <template v-else>
+        {{ message }}
+      </template>
     </p>
   </div>
 </template>
@@ -51,6 +53,9 @@
 // labels, which are unused here.
 export default {
   name: "AppField",
+  provide() {
+    return { appField: this };
+  },
   props: {
     label: { type: String, default: null },
     labelFor: { type: String, default: null },

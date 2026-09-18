@@ -5,7 +5,7 @@
   >
     <span
       class="select"
-      :class="[size, {
+      :class="[size, statusType, {
         'is-fullwidth': expanded,
         'is-loading': loading,
         'is-multiple': multiple,
@@ -41,6 +41,7 @@
 export default {
   name: "AppSelect",
   inheritAttrs: false,
+  inject: { appField: { default: null } },
   model: { prop: "value", event: "input" },
   props: {
     value: { type: [String, Number, Boolean, Object, Array, Function], default: null },
@@ -54,6 +55,12 @@ export default {
   },
   data() {
     return { selected: this.value };
+  },
+  computed: {
+    statusType() {
+      // buefy's form elements take the type of the field they sit in
+      return this.appField ? this.appField.type : null;
+    },
   },
   watch: {
     value(newValue) {

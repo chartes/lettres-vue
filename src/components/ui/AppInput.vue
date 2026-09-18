@@ -7,7 +7,7 @@
       v-if="type !== 'textarea'"
       ref="input"
       class="input"
-      :class="[size, { 'is-rounded': rounded }]"
+      :class="[statusType, size, { 'is-rounded': rounded }]"
       :type="type"
       :maxlength="maxlength"
       :autocomplete="autocomplete"
@@ -19,7 +19,7 @@
       v-else
       ref="textarea"
       class="textarea"
-      :class="[size, { 'is-rounded': rounded }]"
+      :class="[statusType, size, { 'is-rounded': rounded }]"
       :maxlength="maxlength"
       :value="value"
       v-bind="$attrs"
@@ -62,6 +62,7 @@ export default {
   name: "AppInput",
   components: { AppIcon },
   inheritAttrs: false,
+  inject: { appField: { default: null } },
   model: { prop: "value", event: "input" },
   props: {
     value: { type: [Number, String], default: null },
@@ -82,6 +83,10 @@ export default {
     return { isFocused: false };
   },
   computed: {
+    statusType() {
+      // buefy's form elements take the type of the field they sit in
+      return this.appField ? this.appField.type : null;
+    },
     iconPosition() {
       if (this.icon && this.iconRight) return "has-icons-left has-icons-right";
       if (this.icon) return "has-icons-left";

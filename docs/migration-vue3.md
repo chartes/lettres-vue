@@ -128,7 +128,6 @@ Scénarios comparés : recherche plein texte et par notices, dépliage des secti
 
 Résultat : aucune différence de rendu, à trois exceptions près, toutes sans effet visible.
 - Les identifiants internes des onglets changent (`21-content` devient `tab-0-content`) : Buefy numérotait à partir d'un compteur interne.
-- La page de création de collection diffère, mais à cause d'une erreur JavaScript **déjà présente sur `dev`** (voir plus bas).
 - Le commentaire vide que Vue insère (`<!---->`) n'est pas toujours au même endroit.
 - Buefy ajoutait au-dessus de chaque tableau un bloc de tri pour mobile (`.table-mobile-sort`) que la feuille de style du projet masque (`display: none`). `AppTable` ne le produit pas.
 
@@ -141,8 +140,10 @@ Ces écrans n'ont pas pu être atteints par les scripts :
 
 ## Deux problèmes préexistants repérés au passage
 
-1. **Marqueurs de conflit git dans `src/components/CollectionInteractiveCard.vue`** : le fichier contient `<<<<<<< HEAD`, `=======` et `>>>>>>> upstream/dev`, déjà sur `origin/dev`. Une partie du gabarit, dont le panneau latéral `b-sidebar`, se retrouve dans une zone que le compilateur ignore. C'est pour ça que `AppSidebar` est écrit mais pas encore branché : il faut d'abord résoudre ce conflit.
-2. **Erreur JavaScript sur `/collections/new`** : `Cannot read properties of undefined (reading 'children')`, dans `src/store/modules/collections/index.js`, appelée depuis `src/store/modules/search/index.js`. Elle se produit aussi sur `dev`.
+1. **Marqueurs de conflit git dans `src/components/CollectionInteractiveCard.vue`** : le fichier contient `<<<<<<< HEAD`, `=======` et `>>>>>>> upstream/dev`, déjà sur `origin/dev`. Le site fonctionne quand même parce que ces marqueurs se trouvent **à l'intérieur d'un commentaire HTML** ouvert ligne 15 et fermé ligne 144 : le compilateur ne les voit pas. Conséquence : 299 des 520 lignes du gabarit sont du code mort, dont les deux `b-sidebar`. Le composant, lui, est bien utilisé par `CollectionPage.vue` et rendu à l'écran, avec la partie vivante du gabarit.
+
+   Le panneau latéral n'existe donc plus à l'écran. Plutôt que de brancher `AppSidebar`, il vaut mieux décider ce qu'on garde de ce commentaire, puis supprimer le reste.
+2. **Une adresse de collection invalide casse la page** : `/collections/<n'importe quoi>` correspond à la route `/collections/:collectionId`, et l'identifiant non numérique provoque `Cannot read properties of undefined (reading 'children')` dans `src/store/modules/collections/index.js`. C'est le cas sur `dev` comme sur la branche. La vraie page de création est `/collections/create`, et elle fonctionne.
 ## Décisions à prendre
 
 1. **Bulma** : conservé pour l'instant, puisque ses classes sont partout dans les gabarits. Faut-il prévoir de s'en passer aussi, une fois Buefy retiré ?
