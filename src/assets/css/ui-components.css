@@ -126,3 +126,23 @@ a.dropdown-item:hover { background-color: rgb(245, 245, 245); color: rgb(10, 10,
 @media screen and (max-width: 1023px) {
 .table-wrapper { overflow-x: auto; }
 }
+
+/* Deux règles que buefy.css appliquait par-dessus la feuille du projet. Elles sont conservées
+   pour ne rien changer à l'aspect du site : la police héritée du corps de page et l'ombre
+   intérieure des champs de saisie. */
+body,
+button,
+input,
+optgroup,
+select,
+textarea {
+  font-family: BlinkMacSystemFont, -apple-system, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", "Helvetica", "Arial", sans-serif;
+}
+
+.taginput .taginput-container.is-focusable,
+.textarea,
+.input {
+  box-shadow: inset 0 0.0625em 0.125em rgba(10, 10, 10, 0.05);
+  max-width: 100%;
+  width: 100%;
+}
