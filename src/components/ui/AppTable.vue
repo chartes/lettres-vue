@@ -298,11 +298,17 @@ export default {
     },
   },
   watch: {
-    openedDetailed(value) {
-      this.visibleDetails = value;
+    openedDetailed: {
+      deep: true,
+      handler(value) {
+        this.visibleDetails = value;
+      },
     },
-    checkedRows(value) {
-      this.rowsChecked = value;
+    checkedRows: {
+      deep: true,
+      handler(value) {
+        this.rowsChecked = value;
+      },
     },
     filters: {
       deep: true,

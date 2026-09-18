@@ -28,7 +28,7 @@
       <div>
         <a
           class="button pl-5 pr-5 search_button"
-          :disabled="searchType === 'isFullTextSearch' && !inputTerm"
+          :disabled="searchType === 'isFullTextSearch' && !inputTerm || null"
           @click="search"
         >
           <span class="icon">

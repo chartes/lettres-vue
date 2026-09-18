@@ -230,8 +230,11 @@ export default {
     "document.id"() {
       this.setDisplayedManifestUrl(null);
     },
-    witnesses() {
-      this.$emit("refresh-viewer");
+    witnesses: {
+      deep: true,
+      handler() {
+        this.$emit("refresh-viewer");
+      },
     },
     showRightSideBar() {
       if (this.showRightSideBar) {

@@ -1,12 +1,13 @@
 <template>
   <div
     class="taginput control"
-    :class="{ 'is-expanded': expanded }"
+    :class="[{ 'is-expanded': expanded }, $attrs.class]"
+    :style="$attrs.style"
   >
     <div
       class="taginput-container"
       :class="[size, { 'is-focused': isFocused, 'is-focusable': hasInput }]"
-      :disabled="disabled"
+      :disabled="disabled || null"
       @click="hasInput && focus()"
     >
       <slot
@@ -128,7 +129,7 @@ export default {
     innerAttrs() {
       // vue 3 fait passer les ecouteurs du parent par $attrs : on retire ceux que ce composant reemet
       const attrs = { ...this.$attrs };
-      for (const cle of ["onUpdate:modelValue", "onInput", "onFocus", "onBlur"]) delete attrs[cle];
+      for (const cle of ["onUpdate:modelValue", "onInput", "onFocus", "onBlur", "class", "style"]) delete attrs[cle];
       return attrs;
     },
     hasInput() {

@@ -5,7 +5,9 @@
       { 'has-addons': controlsPosition === 'compact' },
       { 'is-grouped': controlsPosition !== 'compact' },
       { 'is-expanded': expanded },
+      $attrs.class,
     ]"
+    :style="$attrs.style"
   >
     <p
       v-for="control in controlsLeft"
@@ -98,7 +100,7 @@ export default {
     innerAttrs() {
       // vue 3 fait passer les ecouteurs du parent par $attrs : on retire ceux que ce composant reemet
       const attrs = { ...this.$attrs };
-      for (const cle of ["onUpdate:modelValue", "onInput", "onFocus", "onBlur"]) delete attrs[cle];
+      for (const cle of ["onUpdate:modelValue", "onInput", "onFocus", "onBlur", "class", "style"]) delete attrs[cle];
       return attrs;
     },
     inputValue: {

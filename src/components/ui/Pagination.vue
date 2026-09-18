@@ -2,14 +2,14 @@
   <div v-show="totalPageNum > 1">
     <span
       class="icon button"
-      :disabled="loadingStatus"
+      :disabled="loadingStatus || null"
       @click="performAction(1)"
     >
       <i class="fas fa-angle-double-left" />
     </span>
     <span
       class="icon button"
-      :disabled="loadingStatus"
+      :disabled="loadingStatus || null"
       @click="performAction(parseInt(numPage) - 1)"
     >
       <i class="fas fa-angle-left" />
@@ -24,14 +24,14 @@
     </span>
     <span
       class="icon button"
-      :disabled="loadingStatus"
+      :disabled="loadingStatus || null"
       @click="performAction(parseInt(numPage) + 1)"
     >
       <i class="fas fa-angle-right" />
     </span>
     <span
       class="icon button"
-      :disabled="loadingStatus"
+      :disabled="loadingStatus || null"
       @click="performAction(totalPageNum)"
     >
       <i class="fas fa-angle-double-right" />

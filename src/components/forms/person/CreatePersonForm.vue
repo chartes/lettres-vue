@@ -18,7 +18,7 @@
           <div>
             <a
               class="button pl-5 pr-5 search_button"
-              :disabled="!personNameWikidataInput || personNameWikidataInput === ''"
+              :disabled="!personNameWikidataInput || personNameWikidataInput === '' || null"
               @click="fetchWikidataItems"
             >
               <span class="icon">
@@ -90,7 +90,7 @@
         <div class="hide">
           <a
             class="hide button pl-5 pr-5 search_button"
-            :disabled="!personNameWikidataInput || personNameWikidataInput === ''"
+            :disabled="!personNameWikidataInput || personNameWikidataInput === '' || null"
             @click="fetchWikidataItems"
           >
             <span class="hide icon">

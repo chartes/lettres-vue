@@ -1,7 +1,8 @@
 <template>
   <div
     class="autocomplete control"
-    :class="{ 'is-expanded': expanded }"
+    :class="[{ 'is-expanded': expanded }, $attrs.class]"
+    :style="$attrs.style"
   >
     <app-input
       ref="input"
@@ -121,7 +122,7 @@ export default {
     innerAttrs() {
       // vue 3 fait passer les ecouteurs du parent par $attrs : on retire ceux que ce composant reemet
       const attrs = { ...this.$attrs };
-      for (const cle of ["onUpdate:modelValue", "onInput", "onFocus", "onBlur"]) delete attrs[cle];
+      for (const cle of ["onUpdate:modelValue", "onInput", "onFocus", "onBlur", "class", "style"]) delete attrs[cle];
       return attrs;
     },
     groupedData() {
@@ -155,9 +156,12 @@ export default {
     modelValue(value) {
       this.inputValue = value;
     },
-    data() {
-      if (this.keepFirst) this.hovered = this.options[0] || null;
-      else if (!this.options.includes(this.hovered)) this.hovered = null;
+    data: {
+      deep: true,
+      handler() {
+        if (this.keepFirst) this.hovered = this.options[0] || null;
+        else if (!this.options.includes(this.hovered)) this.hovered = null;
+      },
     },
     isActive(active) {
       if (this.dropdownPosition === "auto") this.$nextTick(this.checkViewport);

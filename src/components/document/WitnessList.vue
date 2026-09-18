@@ -208,11 +208,14 @@ export default {
         this.$emit("close-witness-modal");
       }
     },
-    witnesses() {
-      if (this.$route.name !== 'search') {
-        this.witnessTmpList = this.witnesses;
-      }
-      //this.displayedWitness = this.witnessTmpList ? this.witnessTmpList[0] : null;
+    witnesses: {
+      deep: true,
+      handler() {
+        if (this.$route.name !== 'search') {
+          this.witnessTmpList = this.witnesses;
+        }
+        //this.displayedWitness = this.witnessTmpList ? this.witnessTmpList[0] : null;
+      },
     },
     displayedManifestUrl() {
       if (this.displayedManifestUrl) {

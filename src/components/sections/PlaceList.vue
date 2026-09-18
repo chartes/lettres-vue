@@ -22,7 +22,7 @@
               <div>
                 <a
                   class="button pl-5 pr-5 search_button"
-                  :disabled="!inputTerm || inputTerm === ''"
+                  :disabled="!inputTerm || inputTerm === '' || null"
                   @click="search"
                 >
                   <span class="icon">
@@ -129,13 +129,13 @@
             class="pagination-controls"
           >
             <a
-              :disabled="currentPage <= 1"
+              :disabled="currentPage <= 1 || null"
               :class="currentPage <= 1 ? 'button first-page disabled' : 'button first-page'"
               @click="currentPage <= 1 ? null : currentPage = 1"
             >
             </a>
             <a
-              :disabled="currentPage <= 1"
+              :disabled="currentPage <= 1 || null"
               :class="currentPage <= 1 ? 'button previous-page disabled' : 'button previous-page'"
               @click="currentPage <= 1 ? null : --currentPage"
             >
@@ -153,13 +153,13 @@
             <span class="label-sur-page">sur</span>
             <span class="total-pages">{{ totalPages }}</span>
             <a
-              :disabled="currentPage >= totalPages"
+              :disabled="currentPage >= totalPages || null"
               :class="currentPage < totalPages ? 'button next-page' : 'button next-page disabled'"
               @click="currentPage < totalPages ? ++currentPage : null"
             >
             </a>
             <a
-              :disabled="currentPage >= totalPages"
+              :disabled="currentPage >= totalPages || null"
               :class="currentPage < totalPages ? 'button last-page' : 'button last-page disabled'"
               @click="currentPage < totalPages ? currentPage = totalPages : null"
             >
@@ -466,13 +466,13 @@
             class="pagination-controls"
           >
             <a
-              :disabled="currentPage <= 1"
+              :disabled="currentPage <= 1 || null"
               :class="currentPage <= 1 ? 'button first-page disabled' : 'button first-page'"
               @click="currentPage <= 1 ? null : currentPage = 1"
             >
             </a>
             <a
-              :disabled="currentPage <= 1"
+              :disabled="currentPage <= 1 || null"
               :class="currentPage <= 1 ? 'button previous-page disabled' : 'button previous-page'"
               @click="currentPage <= 1 ? null : --currentPage"
             >
@@ -490,13 +490,13 @@
             <span class="label-sur-page">sur</span>
             <span class="total-pages">{{ totalPages }}</span>
             <a
-              :disabled="currentPage >= totalPages"
+              :disabled="currentPage >= totalPages || null"
               :class="currentPage < totalPages ? 'button next-page' : 'button next-page disabled'"
               @click="currentPage < totalPages ? ++currentPage : null"
             >
             </a>
             <a
-              :disabled="currentPage >= totalPages"
+              :disabled="currentPage >= totalPages || null"
               :class="currentPage < totalPages ? 'button last-page' : 'button last-page disabled'"
               @click="currentPage < totalPages ? currentPage = totalPages : null"
             >
@@ -594,8 +594,11 @@ export default {
     },
   },
   watch: {
-    placenames() {
-      this.loadAsyncData();
+    placenames: {
+      deep: true,
+      handler() {
+        this.loadAsyncData();
+      },
     },
     inputTerm(newVal, OldVal) {
       this.setSearchTerm(this.labeledInputTerm);

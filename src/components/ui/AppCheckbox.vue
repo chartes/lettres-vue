@@ -3,7 +3,7 @@
     ref="label"
     class="b-checkbox checkbox"
     :class="[size, { 'is-disabled': disabled }]"
-    :disabled="disabled"
+    :disabled="disabled || null"
     @keydown.prevent.enter="$refs.label.click()"
     @keydown.prevent.space="$refs.label.click()"
   >

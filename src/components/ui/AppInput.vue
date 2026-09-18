@@ -1,7 +1,8 @@
 <template>
   <div
     class="control"
-    :class="[iconPosition, size, { 'is-expanded': expanded, 'is-loading': loading, 'is-clearfix': true }]"
+    :class="[iconPosition, size, { 'is-expanded': expanded, 'is-loading': loading, 'is-clearfix': true }, $attrs.class]"
+    :style="$attrs.style"
   >
     <input
       v-if="type !== 'textarea'"
@@ -104,7 +105,7 @@ export default {
     inputAttrs() {
       // vue 3 fait passer les ecouteurs du parent par $attrs : on enleve ceux qu'on reemet
       const attrs = { ...this.$attrs };
-      for (const cle of ["onUpdate:modelValue", "onInput", "onFocus", "onBlur"]) delete attrs[cle];
+      for (const cle of ["onUpdate:modelValue", "onInput", "onFocus", "onBlur", "class", "style"]) delete attrs[cle];
       return attrs;
     },
     inputListeners() {

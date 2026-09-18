@@ -81,27 +81,30 @@ export default {
     }
   },
   watch: {
-    tags() {
-      if (this.init) {
-        const data = {
-          id: this.document.id,
-          relationships: {
-            languages: {
-              data: this.tags.map((l) => {
-                return {
-                  id: l.id,
-                  type: "language",
-                };
-              }),
+    tags: {
+      deep: true,
+      handler() {
+        if (this.init) {
+          const data = {
+            id: this.document.id,
+            relationships: {
+              languages: {
+                data: this.tags.map((l) => {
+                  return {
+                    id: l.id,
+                    type: "language",
+                  };
+                }),
+              },
             },
-          },
-        };
+          };
 
-        this.$store.dispatch("document/save", data);
-        console.log("lang data", data);
-      } else {
-        this.init = true;
-      }
+          this.$store.dispatch("document/save", data);
+          console.log("lang data", data);
+        } else {
+          this.init = true;
+        }
+      },
     },
   },
   created() {

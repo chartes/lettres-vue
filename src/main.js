@@ -14,6 +14,16 @@ configureCompat({
   INSTANCE_LISTENERS: false,
   // v-model sur un composant utilise modelValue / update:modelValue, comme en vue 3
   COMPONENT_V_MODEL: false,
+  // les observateurs de tableaux déclarent eux-mêmes `deep: true`
+  WATCH_ARRAY: false,
+  // un attribut lié à `false` est retiré en écrivant `null`
+  ATTR_FALSE_VALUE: false,
+  // draggable, contenteditable et spellcheck reçoivent des chaînes explicites
+  ATTR_ENUMERATED_COERCION: false,
+  // class et style passent par $attrs, les composants concernés les reposent sur leur racine
+  INSTANCE_ATTRS_CLASS_STYLE: false,
+  // les render() restants sont écrits pour vue 3
+  RENDER_FUNCTION: false,
 })
 
 const app = createApp(App)

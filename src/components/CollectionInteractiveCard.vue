@@ -34,7 +34,7 @@
             >
               <a
                 type="submit"
-                :disabled="!collection.title"
+                :disabled="!collection.title || null"
                 class="button is-primary"
                 :class="saving === 'loading' ? 'is-loading' : ''"
                 @click.stop="save"
