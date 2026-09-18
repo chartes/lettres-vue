@@ -383,7 +383,7 @@
       </div>
     </div>
     <div :class="toggleCssClass">
-      <b-table
+      <app-table
         ref="multiSortTable"
         :class="tableCssClass"
         :data="tableData"
@@ -413,7 +413,7 @@
         @sort="sortPressed"
         @sorting-priority-removed="sortingPriorityRemoved"
       >
-        <b-table-column
+        <app-table-column
           field="id"
           label="Lettre"
           :th-attrs="columnThAttrs"
@@ -452,9 +452,9 @@
               :preview="true"
             />
           </template>
-        </b-table-column>
+        </app-table-column>
 
-        <b-table-column
+        <app-table-column
           field="creation"
           label="Date de rédaction"
           :th-attrs="columnThAttrs"
@@ -489,9 +489,9 @@
           <template #default="props">
             {{ props.row.creation }}
           </template>
-        </b-table-column>
+        </app-table-column>
 
-        <b-table-column
+        <app-table-column
           field="title"
           label="Titre"
           :th-attrs="columnThAttrs"
@@ -536,8 +536,8 @@
               />
             </router-link>
           </template>
-        </b-table-column>
-        <b-table-column
+        </app-table-column>
+        <app-table-column
           field="senders.label.keyword_sort"
           label="Expéditeur(s)"
           :th-attrs="columnThAttrs"
@@ -572,9 +572,9 @@
           <template #default="props">
             {{ props.row.senders }}
           </template>
-        </b-table-column>
+        </app-table-column>
 
-        <b-table-column
+        <app-table-column
           field="recipients.label.keyword_sort"
           label="Destinataire(s)"
           :th-attrs="columnThAttrs"
@@ -609,9 +609,9 @@
           <template #default="props">
             {{ props.row.recipients }}
           </template>
-        </b-table-column>
+        </app-table-column>
 
-        <b-table-column
+        <app-table-column
           field="location_dates_from.label.keyword_sort"
           label="Lieu d'expédition"
           :th-attrs="columnThAttrs"
@@ -646,9 +646,9 @@
           <template #default="props">
             <p>{{ props.row.origins }}</p>
           </template>
-        </b-table-column>
+        </app-table-column>
 
-        <b-table-column
+        <app-table-column
           field="location_dates_to.label.keyword_sort"
           label="Lieu de destination"
           :th-attrs="columnThAttrs"
@@ -683,7 +683,7 @@
           <template #default="props">
             {{ props.row.destinations }}
           </template>
-        </b-table-column>
+        </app-table-column>
 
         <template #empty>
           <div
@@ -708,7 +708,7 @@
             :document-id="props.row.id"
           />
         </template>
-      </b-table>
+      </app-table>
     </div>
     <!-- Bottom pagination, /search and /collections/id routes -->
     <div class="pagination-controls mt-5">
@@ -756,10 +756,13 @@ import DocumentListDetails from "./DocumentListDetails"
 
 import AppButton from "@/components/ui/AppButton.vue";
 
+import AppTable from "@/components/ui/AppTable.vue";
+import AppTableColumn from "@/components/ui/AppTableColumn.vue";
+
 export default {
   name: "DocumentList",
   components: { DocumentTagBar,
-    DocumentListDetails, AppButton },
+    DocumentListDetails, AppButton, AppTable, AppTableColumn },
   props: {
       "collectionId": {
           type: Number,

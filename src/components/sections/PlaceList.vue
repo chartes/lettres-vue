@@ -169,7 +169,7 @@
       </div>
       <div class="result-container">
 
-        <b-table
+        <app-table
           ref="multiSortTable"
           :data="tableData"
           :loading="loadingStatus"
@@ -192,7 +192,7 @@
           @sorting-priority-removed="sortingPriorityRemoved"
         >
           <!--
-          <b-table-column
+          <app-table-column
             v-slot="props"
             field="id"
             label="Id"
@@ -200,9 +200,9 @@
             sortable
           >
             {{ props.row.id }}
-          </b-table-column>
+          </app-table-column>
           -->
-          <b-table-column
+          <app-table-column
             field="label.keyword"
             label="Lieu"
             :td-attrs="columnTdAttrs"
@@ -254,9 +254,9 @@
             <template v-slot="props">
               {{ props.row.label }}
             </template>
-          </b-table-column>
+          </app-table-column>
 
-          <b-table-column
+          <app-table-column
             v-slot="props"
             field="functions"
             label="Description"
@@ -271,9 +271,9 @@
                 {{ func }}
               </span>
             </span>
-          </b-table-column>
+          </app-table-column>
 
-          <b-table-column
+          <app-table-column
             v-slot="props"
             field="ref"
             label="Identifiant de référence"
@@ -287,19 +287,19 @@
               >{{ props.row.ref }}</a>
               <span v-else>{{ props.row.ref }}</span>
             </span>
-          </b-table-column>
+          </app-table-column>
 
           <!--
-          <b-table-column
+          <app-table-column
             v-slot="props"
             field="coords"
             label="Localisation"
             :td-attrs="columnTdAttrs"
           >
             {{ props.row.coords }}
-          </b-table-column>
+          </app-table-column>
 
-          <b-table-column
+          <app-table-column
             v-slot="props"
             field="documents"
             label="Documents"
@@ -311,7 +311,7 @@
             >{{ placenameCounts[props.row.id] }} document
               <span v-if="placenameCounts[props.row.id] > 1">(s)</span>
             </span>
-          </b-table-column>
+          </app-table-column>
 -->
           <template #empty>
             <div class="has-text-centered">
@@ -454,7 +454,7 @@
               </div>
             </div>
           </template>
-        </b-table>
+        </app-table>
       </div>
       <div
         v-if="!popupMode"
@@ -516,9 +516,12 @@ import AppCheckbox from "@/components/ui/AppCheckbox.vue";
 import AppField from "@/components/ui/AppField.vue";
 import AppInput from "@/components/ui/AppInput.vue";
 
+import AppTable from "@/components/ui/AppTable.vue";
+import AppTableColumn from "@/components/ui/AppTableColumn.vue";
+
 export default {
   name: "PlaceList",
-  components: { DocumentTitleBar, AppCheckbox, AppField, AppInput },
+  components: { DocumentTitleBar, AppCheckbox, AppField, AppInput, AppTable, AppTableColumn },
   props: {
     popupMode: { type: Boolean, default: true },
   },

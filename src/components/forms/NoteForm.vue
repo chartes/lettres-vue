@@ -71,7 +71,7 @@
       v-if="!existingNote"
       class="editor"
     >
-      <b-table
+      <app-table
         ref="multiSortTable"
         :data="notesList"
         :narrowed="true"
@@ -80,28 +80,28 @@
         class="note-table"
       >
         <!-- for admins debugging  : show NoteID
-        <b-table-column v-slot="props" field="id" label="ID">
+        <app-table-column v-slot="props" field="id" label="ID">
           <div class="id">
             {{ props.row.id }}
           </div>
-        </b-table-column>
+        </app-table-column>
         -->
-        <b-table-column v-slot="props" field="description" label="Note">
+        <app-table-column v-slot="props" field="description" label="Note">
           <div
             class="description"
             v-html="props.row.content"
           />
-        </b-table-column>
+        </app-table-column>
         <template #empty>
           <div class="has-text-centered">Aucun résultat</div>
         </template>
-      </b-table>
+      </app-table>
     </div>
     <div
       v-else
       class="editor"
     >
-      <b-table
+      <app-table
         ref="multiSortTable"
         :data="[existingNote]"
         :narrowed="true"
@@ -110,23 +110,23 @@
         class="note-table"
       >
         <!-- for admins debugging  : show NoteID
-        <b-table-column v-slot="props" field="id" label="ID">
+        <app-table-column v-slot="props" field="id" label="ID">
           <div class="id">
             {{ props.row.id }}
           </div>
-        </b-table-column>
+        </app-table-column>
         -->
-        <b-table-column v-slot="props" field="description" label="L'appel renvoie actuellement à la note :">
+        <app-table-column v-slot="props" field="description" label="L'appel renvoie actuellement à la note :">
           <div
             class="description"
             v-html="props.row.content"
           />
-        </b-table-column>
+        </app-table-column>
         <!--<template #empty>
           <div class="has-text-centered">Aucun résultat</div>
         </template>-->
-      </b-table>
-      <b-table
+      </app-table>
+      <app-table
         ref="multiSortTable"
         :data="notesList.filter(n => n.id !== existingNote.id)"
         :narrowed="true"
@@ -135,22 +135,22 @@
         class="note-table"
       >
         <!-- for admins debugging  : show NoteID
-        <b-table-column v-slot="props" field="id" label="ID">
+        <app-table-column v-slot="props" field="id" label="ID">
           <div class="id">
             {{ props.row.id }}
           </div>
-        </b-table-column>
+        </app-table-column>
         -->
-        <b-table-column v-slot="props" field="description" label="Associer cet appel de note à une autre note :">
+        <app-table-column v-slot="props" field="description" label="Associer cet appel de note à une autre note :">
           <div
             class="description"
             v-html="props.row.content"
           />
-        </b-table-column>
+        </app-table-column>
         <template #empty>
           <div class="has-text-centered">Aucun résultat</div>
         </template>
-      </b-table>
+      </app-table>
 
     </div>
     <div class="buttons">
@@ -182,9 +182,12 @@ import ModalConfirmNoteDelete from "@/components/forms/ModalConfirmNoteDelete.vu
 //import IconBin from "@/components/ui/icons/IconBin.vue";
 import AppButton from "@/components/ui/AppButton.vue";
 
+import AppTable from "@/components/ui/AppTable.vue";
+import AppTableColumn from "@/components/ui/AppTableColumn.vue";
+
 export default {
   name: "NoteForm",
-  components: { ModalConfirmNoteDelete, AppButton },
+  components: { ModalConfirmNoteDelete, AppButton, AppTable, AppTableColumn },
   props: {
       inputData: {
         type: Object,

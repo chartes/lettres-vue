@@ -1,14 +1,14 @@
 <template>
   <div>
     <div class="source-selection-table">
-      <b-table
+      <app-table
         :data="data"
         :show-header="false"
         :selected.sync="selected"
         hoverable
         striped
       >
-        <b-table-column
+        <app-table-column
           v-for="(column, index) in columns"
           :key="index"
           v-slot="props"
@@ -16,8 +16,8 @@
           :visible="column.visible"
         >
           {{ props.row[column.field] }}
-        </b-table-column>
-      </b-table>
+        </app-table-column>
+      </app-table>
     </div>
     <div class="division" />
 
@@ -110,9 +110,12 @@ import AppField from "@/components/ui/AppField.vue";
 import AppInput from "@/components/ui/AppInput.vue";
 import AppMessage from "@/components/ui/AppMessage.vue";
 
+import AppTable from "@/components/ui/AppTable.vue";
+import AppTableColumn from "@/components/ui/AppTableColumn.vue";
+
 export default {
   name: "ImageSourceForm",
-  components: { AppButton, AppField, AppInput, AppMessage },
+  components: { AppButton, AppField, AppInput, AppMessage, AppTable, AppTableColumn },
   emits: ["manage-manifest-data"],
 
   data() {

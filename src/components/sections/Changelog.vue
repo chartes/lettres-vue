@@ -47,7 +47,7 @@
       </div>
     </div>
     <div class="result-container">
-      <b-table
+      <app-table
         ref="multiSortTable"
         :data="data"
         :loading="isLoading"
@@ -69,7 +69,7 @@
           </section>
         </template>
 
-        <b-table-column
+        <app-table-column
           field="object-id"
           label="Lettre"
           sortablef
@@ -107,8 +107,8 @@
               <span>{{ props.row.docId }}</span>
             </router-link>
           </template>
-        </b-table-column>
-        <b-table-column
+        </app-table-column>
+        <app-table-column
           field="event-date"
           label="Date"
           sortable
@@ -141,8 +141,8 @@
           <template #default="props">
             <span v-html="props.row['event-date']" />
           </template>
-        </b-table-column>
-        <b-table-column
+        </app-table-column>
+        <app-table-column
           field="user_id"
           label="Utilisateur"
           sortable
@@ -175,9 +175,9 @@
           <template #default="props">
             <span v-html="props.row.user" />
           </template>
-        </b-table-column>
+        </app-table-column>
 
-        <b-table-column
+        <app-table-column
           field="description"
           label="Description"
           sortable
@@ -210,8 +210,8 @@
           <template #default="props">
             <span>{{ props.row.description }} </span>
           </template>
-        </b-table-column>
-      </b-table>
+        </app-table-column>
+      </app-table>
     </div>
     <div class="results-count-and-pagination is-flex is-justify-content-flex-end is-align-items-center mt-5">
       <div class="is-inline-block">
@@ -264,9 +264,12 @@
 <script>
 import { mapState, mapActions } from "vuex";
 
+import AppTable from "@/components/ui/AppTable.vue";
+import AppTableColumn from "@/components/ui/AppTableColumn.vue";
+
 export default {
   name: "Changelog",
-  components: {},
+  components: { AppTable, AppTableColumn },
   props: {
     pageSize: { type: Number, default: 30 },
     docId: { type: Number, default: null },

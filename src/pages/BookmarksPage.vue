@@ -48,7 +48,7 @@
       </div>
     </div>
     <div class="result-container">
-      <b-table
+      <app-table
         ref="multiSortTable"
         :data="data"
         :loading="isLoading"
@@ -69,7 +69,7 @@
             </div>
           </section>
         </template>
-        <b-table-column
+        <app-table-column
           field="id"
           label="Lettre"
           sortable
@@ -128,8 +128,8 @@
               :preview="true"
             />
           </template>
-        </b-table-column>
-        <b-table-column
+        </app-table-column>
+        <app-table-column
           field="title"
           label="Titre"
           width="40%"
@@ -181,9 +181,9 @@
           <template #default="props">
             <span v-html="props.row.title" />
           </template>
-        </b-table-column>
+        </app-table-column>
 
-        <b-table-column
+        <app-table-column
           field="witnesses"
           label="Témoins"
           width="50%"
@@ -244,8 +244,8 @@
               </li>
             </ul>
           </template>
-        </b-table-column>
-      </b-table>
+        </app-table-column>
+      </app-table>
     </div>
     <div class="results-count-and-pagination is-flex is-justify-content-flex-end is-align-items-center mt-5">
       <div class="is-inline-block">
@@ -300,12 +300,13 @@ import { mapState, mapActions, mapGetters } from "vuex";
 import DocumentTagBar from "@/components/document/DocumentTagBar";
 import PageTitle from "@/components/ui/PageTitle";
 
+import AppTable from "@/components/ui/AppTable.vue";
+import AppTableColumn from "@/components/ui/AppTableColumn.vue";
+
 export default {
   name: "BookmarksPage",
-  components: {
-    DocumentTagBar,
-    PageTitle,
-  },
+  components: { DocumentTagBar,
+    PageTitle, AppTable, AppTableColumn },
   data() {
     return {
       data: [],

@@ -31,7 +31,7 @@
       </app-field>
     </div>
     <div>
-      <b-table
+      <app-table
         ref="multiSortTable"
         :data="tableData"
         detail-key="label"
@@ -41,20 +41,20 @@
         :selected.sync="selected"
         class="place-table"
       >
-        <b-table-column v-slot="props" field="label" label="Nom">
+        <app-table-column v-slot="props" field="label" label="Nom">
           <div class="label">
             {{ props.row.label }}
           </div>
           <div class="description">
             {{ props.row.description }}
           </div>
-        </b-table-column>
+        </app-table-column>
 
-        <b-table-column v-slot="props" field="country" label="Pays">
+        <app-table-column v-slot="props" field="country" label="Pays">
           {{ props.row.country }}
-        </b-table-column>
+        </app-table-column>
 
-        <b-table-column v-slot="props" field="ref" label="Identifiant de référence">
+        <app-table-column v-slot="props" field="ref" label="Identifiant de référence">
           <span v-if="props.row.item">
             <a
               v-if="props.row.item.startsWith('http')"
@@ -67,7 +67,7 @@
               {{ props.row.item }}
             </span>
           </span>
-        </b-table-column>
+        </app-table-column>
 
         <template #empty>
           <div class="has-text-centered">Aucun résultat</div>
@@ -76,7 +76,7 @@
         <template #detail="props">
           {{ props.row }}
         </template>
-      </b-table>
+      </app-table>
     </div>
 
     <div class="search-container">
@@ -150,9 +150,12 @@ import AppField from "@/components/ui/AppField.vue";
 import AppInput from "@/components/ui/AppInput.vue";
 import AppMessage from "@/components/ui/AppMessage.vue";
 
+import AppTable from "@/components/ui/AppTable.vue";
+import AppTableColumn from "@/components/ui/AppTableColumn.vue";
+
 export default {
   name: "CreatePlaceForm",
-  components: { ExpandedSelect, AppField, AppInput, AppMessage },
+  components: { ExpandedSelect, AppField, AppInput, AppMessage, AppTable, AppTableColumn },
   props: {
     popupMode: { type: Boolean, default: true },
   },

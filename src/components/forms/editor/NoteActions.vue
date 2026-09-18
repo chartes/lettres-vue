@@ -12,7 +12,7 @@
       <div
         v-if="existingNote"
         class="editor">
-        <b-table
+        <app-table
           ref="multiSortTable"
           :data="[existingNote]"
           :narrowed="true"
@@ -20,7 +20,7 @@
           class="note-table"
         >
           <!-- for admins debugging  : show NoteID
-          <b-table-column
+          <app-table-column
             v-slot="props"
             field="id"
             label="ID"
@@ -28,18 +28,18 @@
             <div class="id">
               {{ props.row.id }}
             </div>
-          </b-table-column>
+          </app-table-column>
           -->
-          <b-table-column v-slot="props" field="description" label="Note">
+          <app-table-column v-slot="props" field="description" label="Note">
             <div
               class="description"
               v-html="props.row.content"
             />
-          </b-table-column>
+          </app-table-column>
           <template #empty>
             <div class="has-text-centered">Aucun résultat</div>
           </template>
-        </b-table>
+        </app-table>
       </div>
       <div class="buttons">
         <app-button
@@ -135,9 +135,12 @@
 
   import AppButton from "@/components/ui/AppButton.vue";
 
+  import AppTable from "@/components/ui/AppTable.vue";
+  import AppTableColumn from "@/components/ui/AppTableColumn.vue";
+
   export default {
     name: "NoteActions",
-    components: { ModalConfirmNoteDelete, AppButton },
+    components: { ModalConfirmNoteDelete, AppButton, AppTable, AppTableColumn },
     props: {
       inputData: {
         type: Object,
