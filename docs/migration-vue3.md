@@ -97,11 +97,15 @@ Les composants maison sont dans `src/components/ui/`. Chacun reprend le balisage
 | `AppBreadcrumb`, `AppBreadcrumbItem` | `b-breadcrumb`, `b-breadcrumb-item` | 2 | fait |
 | `AppMenuList`, `AppMenuItem` | `b-menu-list`, `b-menu-item` | 2 | fait |
 | `AppSidebar` | `b-sidebar` | 1 | écrit, pas encore branché (voir ci-dessous) |
-| **à écrire** | `b-table` + `b-table-column` | 13 + 45 | à faire |
-| **à écrire** | `b-autocomplete` | 15 | à faire |
-| **à écrire** | `b-taginput` | 5 | à faire |
+| `AppAutocomplete` | `b-autocomplete` | 15 | fait |
+| `AppTagInput` | `b-taginput` | 5 | fait, sauf la page des verrous |
+| `AppTable`, `AppTableColumn` | `b-table`, `b-table-column` | 13 + 45 | fait, sauf la page des verrous |
 
-Une fois ces trois derniers faits, la dépendance `buefy` et son CSS pourront être retirés.
+Il reste donc **trois emplois de Buefy** avant de pouvoir retirer la dépendance :
+
+1. **Page des verrous** (`LocksPage.vue`) : son tableau utilise deux fonctions que `AppTable` ne couvre pas encore, les cases à cocher par ligne (`checkable`, `checked-rows`, `custom-is-checked`) et la ligne de filtres des colonnes (`searchable`). À faire ensuite.
+2. **Panneau latéral d'une collection** : `AppSidebar` est écrit mais pas branché, à cause des marqueurs de conflit git dans le fichier (voir plus bas).
+3. **Page d'accueil** : trois `b-button` dans un bloc mis en commentaire, sans effet.
 
 **Étape 2 – Vue 3 avec la version de compatibilité**
 - Passer à `vue@3` + `@vue/compat`, `vue-router@4`, `vuex@4`, `@vue/test-utils@2`.
@@ -118,12 +122,15 @@ Une fois ces trois derniers faits, la dépendance `buefy` et son CSS pourront ê
 
 Deux fronts tournent en parallèle sur la même API : `dev` d'un côté, la branche de l'autre. Un script ouvre la même page sur les deux, compare le HTML de la zone concernée et les captures d'écran pixel par pixel, et relève les erreurs JavaScript.
 
-Pages comparées à ce stade : accueil, liste des collections, collections 1, 2 et 3, à propos, recherche, lettres 177 et 731, création de lettre, création de collection, personnes, lieux, verrous, signets. Scénarios comparés : recherche plein texte et par notices, dépliage des sections d'une collection, changement d'onglet, ouverture et fermeture de la fenêtre d'édition d'un témoin, passage d'une lettre en édition.
+Pages comparées à ce stade : accueil, liste des collections, collections 1, 2 et 3, à propos, recherche, lettres 177 et 731, création de lettre, création de collection, personnes, lieux, verrous, signets.
+
+Scénarios comparés : recherche plein texte et par notices, dépliage des sections d'une collection, changement d'onglet, ouverture et fermeture de la fenêtre d'édition d'un témoin, passage d'une lettre en édition, tri d'une colonne du tableau de résultats avec la requête envoyée à l'API, ouverture puis fermeture de lignes de détail, autocomplétion des années dans les filtres (ouverture au focus, filtrage, navigation au clavier, sélection, effacement), étiquettes des facettes (suggestions groupées) et étiquettes de langue d'une lettre (ajout puis retrait).
 
 Résultat : aucune différence de rendu, à trois exceptions près, toutes sans effet visible.
 - Les identifiants internes des onglets changent (`21-content` devient `tab-0-content`) : Buefy numérotait à partir d'un compteur interne.
 - La page de création de collection diffère, mais à cause d'une erreur JavaScript **déjà présente sur `dev`** (voir plus bas).
 - Le commentaire vide que Vue insère (`<!---->`) n'est pas toujours au même endroit.
+- Buefy ajoutait au-dessus de chaque tableau un bloc de tri pour mobile (`.table-mobile-sort`) que la feuille de style du projet masque (`display: none`). `AppTable` ne le produit pas.
 
 ## Ce qui reste à vérifier à la main
 
