@@ -13,7 +13,7 @@
       />-->
     </span>
     <app-field label="Langues">
-      <b-taginput
+      <app-tag-input
         v-if="editable && editMode"
         v-model="tags"
         placeholder="Français"
@@ -50,9 +50,11 @@ import AppField from "@/components/ui/AppField.vue";
 import AppTag from "@/components/ui/AppTag.vue";
 import AppTagList from "@/components/ui/AppTagList.vue";
 
+import AppTagInput from "@/components/ui/AppTagInput.vue";
+
 export default {
   name: "DocumentLanguages",
-  components: { AppField, AppTag, AppTagList },
+  components: { AppField, AppTag, AppTagList, AppTagInput },
   //components: {IconPenEdit, IconSuccess},
   props: {
     editable: {

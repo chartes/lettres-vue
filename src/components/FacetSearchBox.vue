@@ -18,7 +18,7 @@
       </div>
       <div class="row is-flex-direction-column my-5">
         <app-field>
-          <b-taginput
+          <app-tag-input
             v-model="tags"
             :data="filteredTags"
             autocomplete
@@ -34,7 +34,7 @@
             <template #selected="props">
               {{ props.tags.label }}
             </template>
-          </b-taginput>
+          </app-tag-input>
         </app-field>
         <div>
           <span
@@ -114,8 +114,10 @@ import {value} from "lodash/seq";
 import AppField from "@/components/ui/AppField.vue";
 import AppTag from "@/components/ui/AppTag.vue";
 
+import AppTagInput from "@/components/ui/AppTagInput.vue";
+
 export default {
-  components: { AppField, AppTag },
+  components: { AppField, AppTag, AppTagInput },
   props: {
     type: {
       type: String,

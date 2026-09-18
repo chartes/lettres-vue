@@ -23,7 +23,7 @@
 
     <transition name="fade">
       <div
-        v-show="isActive && (data.length > 0 || hasEmptySlot)"
+        v-show="isActive && (options.length > 0 || hasEmptySlot)"
         ref="dropdown"
         class="dropdown-menu"
         :class="{ 'is-opened-top': isOpenedTop }"
@@ -33,24 +33,42 @@
           class="dropdown-content"
           :style="contentStyle"
         >
-          <a
-            v-for="(option, index) in data"
-            :key="index"
-            class="dropdown-item"
-            role="button"
-            tabindex="0"
-            :class="{ 'is-hovered': option === hovered }"
-            @click.stop="select(option)"
-          >
-            <slot
-              v-if="$scopedSlots.default"
-              :option="option"
-              :index="index"
-            />
-            <span v-else>{{ optionLabel(option) }}</span>
-          </a>
+          <template v-for="(element, groupindex) in groupedData">
+            <div
+              v-if="element.group"
+              :key="`${groupindex}group`"
+              class="dropdown-item"
+            >
+              <slot
+                v-if="$scopedSlots.group"
+                name="group"
+                :group="element.group"
+                :index="groupindex"
+              />
+              <span
+                v-else
+                class="has-text-weight-bold"
+              >{{ element.group }}</span>
+            </div>
+            <a
+              v-for="(option, index) in element.items"
+              :key="`${groupindex}:${index}`"
+              class="dropdown-item"
+              role="button"
+              tabindex="0"
+              :class="{ 'is-hovered': option === hovered }"
+              @click.stop="select(option)"
+            >
+              <slot
+                v-if="$scopedSlots.default"
+                :option="option"
+                :index="index"
+              />
+              <span v-else>{{ optionLabel(option) }}</span>
+            </a>
+          </template>
           <div
-            v-if="data.length === 0 && hasEmptySlot"
+            v-if="options.length === 0 && hasEmptySlot"
             class="dropdown-item is-disabled"
           >
             <slot name="empty" />
@@ -62,8 +80,8 @@
 </template>
 
 <script>
-// Same markup and classes as buefy's b-autocomplete, without the grouped options, the header and
-// footer slots and the infinite scroll, which are unused here.
+// Same markup and classes as buefy's b-autocomplete, without the header and footer slots and the
+// infinite scroll, which are unused here.
 import AppInput from "./AppInput.vue";
 
 export default {
@@ -90,11 +108,24 @@ export default {
     keepOpen: { type: Boolean, default: false },
     maxHeight: { type: [String, Number], default: null },
     dropdownPosition: { type: String, default: "auto" },
+    groupField: { type: String, default: null },
+    groupOptions: { type: String, default: null },
   },
   data() {
     return { inputValue: this.value, isActive: false, hovered: null, isListInViewport: true };
   },
   computed: {
+    groupedData() {
+      if (!this.groupField) return [{ items: this.data }];
+      return this.data.map((element) => ({
+        group: element[this.groupField],
+        items: this.groupOptions ? element[this.groupOptions] : [],
+      }));
+    },
+    options() {
+      // all the selectable options, groups flattened
+      return this.groupedData.reduce((all, element) => all.concat(element.items || []), []);
+    },
     hasEmptySlot() {
       return Boolean(this.$slots.empty || this.$scopedSlots.empty);
     },
@@ -116,8 +147,8 @@ export default {
       this.inputValue = value;
     },
     data() {
-      if (this.keepFirst) this.hovered = this.data[0] || null;
-      else if (!this.data.includes(this.hovered)) this.hovered = null;
+      if (this.keepFirst) this.hovered = this.options[0] || null;
+      else if (!this.options.includes(this.hovered)) this.hovered = null;
     },
     isActive(active) {
       if (this.dropdownPosition === "auto") this.$nextTick(this.checkViewport);
@@ -143,7 +174,7 @@ export default {
     onFocus(event) {
       if (this.openOnFocus) {
         this.isActive = true;
-        if (this.keepFirst) this.hovered = this.data[0] || null;
+        if (this.keepFirst) this.hovered = this.options[0] || null;
       }
       this.$emit("focus", event);
     },
@@ -175,11 +206,12 @@ export default {
       }
     },
     moveHovered(step) {
-      if (!this.data.length) return;
+      const options = this.options;
+      if (!options.length) return;
       this.isActive = true;
-      const current = this.data.indexOf(this.hovered);
-      const next = Math.max(0, Math.min(this.data.length - 1, current + step));
-      this.hovered = this.data[current === -1 && step < 0 ? this.data.length - 1 : next];
+      const current = options.indexOf(this.hovered);
+      const next = Math.max(0, Math.min(options.length - 1, current + step));
+      this.hovered = options[current === -1 && step < 0 ? options.length - 1 : next];
     },
     select(option) {
       if (!option) return;

@@ -13,7 +13,7 @@
       </div>
       <div class="row is-flex-direction-column my-5">
         <app-field>
-          <b-taginput
+          <app-tag-input
             v-model="tags"
             :data="filteredTags"
             autocomplete
@@ -25,7 +25,7 @@
             <template #selected="props">
               {{ props.tags.title }}
             </template>
-          </b-taginput>
+          </app-tag-input>
         </app-field>
         <div>
           <span
@@ -63,7 +63,7 @@
   <div v-else>
     <section>
       <app-field label="Collections">
-        <b-taginput
+        <app-tag-input
           v-model="tags"
           :data="filteredTags"
           autocomplete
@@ -83,8 +83,10 @@ import { mapState, mapActions } from "vuex";
 import AppField from "@/components/ui/AppField.vue";
 import AppTag from "@/components/ui/AppTag.vue";
 
+import AppTagInput from "@/components/ui/AppTagInput.vue";
+
 export default {
-  components: { AppField, AppTag },
+  components: { AppField, AppTag, AppTagInput },
   data() {
     return {
       filteredTags: [],
