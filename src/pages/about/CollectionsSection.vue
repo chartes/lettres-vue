@@ -25,7 +25,7 @@
 import AppButton from "@/components/ui/AppButton.vue";
 
 export default {
-  name: 'project',
+  name: 'CollectionsSection',
   components: { AppButton },
 }
 </script>

@@ -52,7 +52,7 @@
       .collection-parent-title.breadcrumb {
         margin-bottom: 10px;
 
-        ::v-deep a {
+        :deep(a) {
           font-size: 16px;
           font-weight: 500;
           line-height: 1.2;
@@ -180,10 +180,8 @@
     & > div > .child-collection {
       margin-top: 20px;
 
-      &::v-deep {
-        li a.is-active {
-          background-color: #CB2158;
-        }
+      & :deep(li a.is-active) {
+        background-color: #CB2158;
       }
     }
 
@@ -227,14 +225,11 @@
     }
   }
 
-  .collection-title::v-deep,
-  .collection-description::v-deep {
-    mark {
-      background-color: #FF0053 !important;
-      color: white !important;
-    }
+  .collection-title :deep(mark),
+  .collection-description :deep(mark) {
+    background-color: #FF0053 !important;
+    color: white !important;
   }
-
   button {
     display: inline-flex;
     align-items: center;

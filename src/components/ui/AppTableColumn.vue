@@ -20,13 +20,11 @@ export default {
   },
   computed: {
     thClasses() {
-      const attrs = this.thAttrs(this) || {};
-      const classes = [this.headerClass, {
+      // la classe eventuelle de thAttrs est deja posee par le v-bind du tableau
+      return [this.headerClass, {
         "is-sortable": this.sortable,
         "is-unselectable": !this.headerSelectable && this.sortable,
       }];
-      if (attrs.class) classes.push(attrs.class);
-      return classes;
     },
     thStyle() {
       const attrs = this.thAttrs(this) || {};
@@ -50,10 +48,8 @@ export default {
   },
   methods: {
     cellClasses(row) {
-      const attrs = this.tdAttrs(row, this) || {};
-      const classes = [{ "has-text-right": this.numeric, "has-text-centered": this.centered }];
-      if (attrs.class) classes.push(attrs.class);
-      return classes;
+      // idem : la classe de tdAttrs arrive par le v-bind du tableau
+      return [{ "has-text-right": this.numeric, "has-text-centered": this.centered }];
     },
     cellStyle(row) {
       const attrs = this.tdAttrs(row, this) || {};

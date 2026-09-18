@@ -26,7 +26,7 @@
 
 <script>
 export default {
-  name: 'project'
+  name: 'ProjectSection'
 }
 </script>
 <style scoped lang="scss">

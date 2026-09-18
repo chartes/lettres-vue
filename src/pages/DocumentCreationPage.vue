@@ -97,7 +97,7 @@ export default {
 <style scoped lang="scss">
 @import "@/assets/sass/main.scss";
 
-::v-deep .label {
+:deep(.label) {
   padding-bottom: 10px;
 }
 

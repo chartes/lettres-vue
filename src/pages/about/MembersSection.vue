@@ -26,7 +26,7 @@
 
 <script>
 export default {
-  name: 'members'
+  name: 'MembersSection'
 }
 </script>
 <style scoped lang="scss">

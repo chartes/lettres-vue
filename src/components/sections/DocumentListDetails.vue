@@ -246,7 +246,7 @@ export default {
     font-size: $font-size-text-mobile;
   }
 
-  ::v-deep a {
+  :deep(a) {
     font-family: $family-secondary;
     color: #000000;
     background-color: transparent !important;
@@ -266,13 +266,13 @@ export default {
     }
   }
 }
-::v-deep em {
+:deep(em) {
   background-color: #ffec00;
   border-radius: 3px;
   font-style: normal;
   padding: 0px 5px 4px 5px;
 }
-::v-deep mark {
+:deep(mark) {
   background-color: #ffec00;
   border-radius: 3px;
   font-style: normal;

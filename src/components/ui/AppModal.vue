@@ -1,7 +1,12 @@
 <template>
-  <transition :name="animation">
+  <!-- aucune animation css n'est definie pour la modale : sans :css="false",
+       vue 3 attend une fin de transition qui n'arrive jamais et l'element reste -->
+  <transition
+    :name="animation"
+    :css="false"
+  >
     <div
-      v-if="!destroyed"
+      v-if="!removed"
       v-show="isActive"
       ref="modal"
       class="modal is-active"
@@ -64,7 +69,7 @@ export default {
     destroyOnHide: { type: Boolean, default: true },
   },
   data() {
-    return { isActive: this.active, destroyed: !this.active };
+    return { isActive: this.active, removed: !this.active };
   },
   computed: {
     cancelOptions() {
@@ -84,8 +89,8 @@ export default {
       this.isActive = value;
     },
     isActive(value) {
-      if (value) this.destroyed = false;
-      else if (this.destroyOnHide) this.$nextTick(() => { this.destroyed = true; });
+      if (value) this.removed = false;
+      else if (this.destroyOnHide) this.$nextTick(() => { this.removed = true; });
       this.clipScroll();
       this.$nextTick(() => {
         if (value && this.autoFocus && this.$refs.modal) this.$refs.modal.focus();

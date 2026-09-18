@@ -90,15 +90,10 @@
           >
             <span
               v-for="(phrase, index) in transcriptionContent"
-              class="highlighted"
               :key="index"
+              class="highlighted"
               v-html="phrase"
-            >
-              <!--<span
-                v-html="phrase"
-                class="highlighted"
-              />-->
-            </span>
+            />
           </div>
           <div
             v-else-if="!preview && searchTerm && highlight(transcriptionContent).includes('mark')"
@@ -511,13 +506,13 @@ export default {
 @import "@/assets/sass/main.scss";
 @import "@/assets/sass/components/_document.transcription.scss";
 
-::v-deep mark {
+:deep(mark) {
   background-color: #ffec00;
   border-radius: 3px;
   font-style: normal;
   padding: 0px 5px 4px 5px;
 }
-::v-deep .highlighted:after {
+:deep(.highlighted:after) {
   content: " [...] ";
   /*content: " [...]\A";
   white-space: pre-wrap;*/

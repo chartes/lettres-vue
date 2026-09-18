@@ -17,9 +17,7 @@
         </span>
       </div>
       <div class="result" v-if="result && enabled">
-        <pre>
-          <code v-html="highlightCode(result, format ? format : 'json')">
-  </code></pre>
+        <pre><code v-html="highlightCode(result, format ? format : 'json')" /></pre>
       </div>
     </div>
   </div>

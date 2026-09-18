@@ -233,21 +233,19 @@ export default {
 .source-selection-table {
   margin-top: 20px;
 
-  ::v-deep {
-    .table {
+  :deep(.table) {
 
-      tr {
+    tr {
 
-        &.is-selected {
-          background-color: #CB2158;
-        }
-
-        td {
-          padding-left: 10px !important;
-          padding-right: 10px !important;
-        }
-
+      &.is-selected {
+        background-color: #CB2158;
       }
+
+      td {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+      }
+
     }
   }
 }
@@ -261,10 +259,8 @@ export default {
     background-color: #CB2158;
   }
 
-  ::v-deep {
-    .is-success.input {
-      border-color: #CB2158;
-    }
+  :deep(.is-success.input) {
+    border-color: #CB2158;
   }
 }
 

@@ -23,13 +23,13 @@
           :to="{ name: 'document', params: {docId: docId - 1 } }"
           aria-label="Previous page"
           class="pagination-link pagination-previous"
-          :disabled="docId === 1"
+          :disabled="docId === 1 || null"
         />
         <router-link
           :to="{ name: 'document', params: {docId: docId + 1 } }"
           aria-label="Next page"
           class="pagination-link pagination-next"
-          :disabled="docId === lastDocId"
+          :disabled="docId === lastDocId || null"
         />
       </nav>
       <nav
@@ -40,13 +40,13 @@
           :to="{ name: 'document', params: {docId: previousDocId } }"
           aria-label="Previous page"
           class="pagination-link pagination-previous"
-          :disabled="docId === firstDocId"
+          :disabled="docId === firstDocId || null"
         />
         <router-link
           :to="{ name: 'document', params: {docId: nextDocId } }"
           aria-label="Next page"
           class="pagination-link pagination-next"
-          :disabled="docId === lastDocId"
+          :disabled="docId === lastDocId || null"
         />
       </nav>
       <div
@@ -735,7 +735,7 @@ import AppCollapse from "@/components/ui/AppCollapse.vue";
 import AppModal from "@/components/ui/AppModal.vue";
 
 export default {
-  name: "Document",
+  name: "DocumentSection",
   //emit: ["open-witness-modal"],
   components: { DocumentNotes,
     IconAdd,
@@ -1239,37 +1239,33 @@ export default {
         }
 
         & > .collapse {
-          ::v-deep {
-            .collapse-content {
-              padding: 0;
+          :deep(.collapse-content) {
+            padding: 0;
 
-              .column {
+            .column {
+              padding: 10px 0;
+
+              @include on-tablet {
                 padding: 10px 0;
-
-                @include on-tablet {
-                  padding: 10px 0;
-                }
               }
-
             }
+
           }
         }
       }
 
       & > .collapse {
-        ::v-deep {
-          .collapse-content {
-            display: block !important;
-            padding: 0 20px;
+        :deep(.collapse-content) {
+          display: block !important;
+          padding: 0 20px;
 
-            @include on-mobile {
-              padding: 0;
-            }
+          @include on-mobile {
+            padding: 0;
+          }
 
-            .panel-block {
-              padding-left: 0;
-              padding-right: 0;
-            }
+          .panel-block {
+            padding-left: 0;
+            padding-right: 0;
           }
         }
       }
@@ -1293,31 +1289,25 @@ export default {
       margin-top: 10px;
       margin-left: 0;
 
-      ::v-deep {
+      :deep(.edit-btn) {
+        display: none !important;
+      }
 
-        .edit-btn {
-          display: none !important;
+      :deep(.breadcrumb.is-small a) {
+        font-family: $family-primary !important;
+      }
+
+      :deep(.breadcrumb.is-small), :deep(.witness-list ul li span.columns), :deep(.tags.are-medium .tag:not(.is-normal):not(.is-large)), :deep(.control) {
+        font-size: $font-size-text !important;
+        line-height: 1.2;
+        font-weight: 400;
+
+        @include on-tablet {
+          font-size: $font-size-text-tablet !important;
         }
 
-        .breadcrumb.is-small a {
-          font-family: $family-primary !important;
-        }
-
-        .breadcrumb.is-small,
-        .witness-list ul li span.columns,
-        .tags.are-medium .tag:not(.is-normal):not(.is-large),
-        .control {
-          font-size: $font-size-text !important;
-          line-height: 1.2;
-          font-weight: 400;
-
-          @include on-tablet {
-            font-size: $font-size-text-tablet !important;
-          }
-
-          @include on-mobile {
-            font-size: $font-size-text-mobile !important;
-          }
+        @include on-mobile {
+          font-size: $font-size-text-mobile !important;
         }
       }
     }
@@ -1325,37 +1315,33 @@ export default {
   }
 
   &:not(.is-preview) {
-    ::v-deep {
+    :deep(.document__transcription--tr-content .document__transcription--content) {
+      padding-top: 0;
+      padding-left: 0;
+      background: none;
+    }
 
-      .document__transcription--tr-content .document__transcription--content {
-        padding-top: 0;
+    :deep(.witness-list) {
+      .list-group-item .column {
         padding-left: 0;
-        background: none;
+        padding-right: 0;
+      }
+    }
+
+    & > :deep(.document__display) {
+      gap: 20px;
+
+      @include on-mobile {
+        flex-direction: column-reverse;
       }
 
-      .witness-list {
-        .list-group-item .column {
-          padding-left: 0;
-          padding-right: 0;
-        }
-      }
-
-      & > .document__display {
-        gap: 20px;
+      & > .document__display > .document__content.text-and-images-mode {
+        width: calc( 50% - 10px ) !important;
 
         @include on-mobile {
-          flex-direction: column-reverse;
-        }
-
-        & > .document__display > .document__content.text-and-images-mode {
-          width: calc( 50% - 10px ) !important;
-
-          @include on-mobile {
-            width: 100% !important;
-          }
+          width: 100% !important;
         }
       }
-
     }
   }
 
@@ -1435,40 +1421,35 @@ export default {
           margin-left: 0 !important;
         }
 
-        ::v-deep {
+        :deep(.has-add-btn) {
+          display: flex !important;
+          align-items: center;
+          gap: 8px;
+          line-height: 20px;
 
-          .has-add-btn {
-            display: flex !important;
-            align-items: center;
-            gap: 8px;
-            line-height: 20px;
+          a.tag .icon {
+            width: 20px !important;
+            height: 20px !important;
+            margin: 0 !important;
+            padding: 0 !important;
 
-            a.tag .icon {
-              width: 20px !important;
-              height: 20px !important;
-              margin: 0 !important;
-              padding: 0 !important;
-
-              .icon__line {
-                stroke: #FFFFFF;
-              }
+            .icon__line {
+              stroke: #FFFFFF;
             }
+          }
 
-            a.tag:hover .icon circle {
-              fill: #C00055;
-            }
+          a.tag:hover .icon circle {
+            fill: #C00055;
           }
         }
       }
 
       &.document-section-for-title {
-        ::v-deep {
-          .editable-field .control {
-            align-items:center;
+        :deep(.editable-field .control) {
+          align-items:center;
 
-            @include on-mobile {
-              align-items:flex-start;
-            }
+          @include on-mobile {
+            align-items:flex-start;
           }
         }
       }
@@ -1477,30 +1458,23 @@ export default {
       &.document-section-for-dates .document-section-content,
       &.document-section-for-transcription .document-section-content,
       &.document-section-for-analyse .document-section-content {
-        ::v-deep {
-
-          .edit-btn,
-          .close-btn {
-            flex: 40px 0 0;
-            @include on-mobile {
-              flex: 30px 0 0;
-            }
+        :deep(.edit-btn), :deep(.close-btn) {
+          flex: 40px 0 0;
+          @include on-mobile {
+            flex: 30px 0 0;
           }
+        }
 
-          .edit-btn {
-            @include on-mobile {
-              background-position: left top 5px !important;
-            }
+        :deep(.edit-btn) {
+          @include on-mobile {
+            background-position: left top 5px !important;
           }
-
         }
       }
 
       &.document-section-for-analyse .document-section-content {
-        ::v-deep {
-          .panel-block {
-            align-items: flex-start;
-          }
+        :deep(.panel-block) {
+          align-items: flex-start;
         }
       }
 
@@ -1513,84 +1487,77 @@ export default {
       &.document-section-for-title,
       &.document-section-for-analyse .document-section-content,
       &.document-section-for-transcription .document-section-content {
-        ::v-deep {
-          h3 {
-            margin-left: 40px;
+        :deep(h3) {
+          margin-left: 40px;
+        }
+
+        :deep(.rich-text-editor) {
+          margin-left: 40px;
+        }
+
+        :deep(.ql-editor) {
+          background-color: #F8F8F8;
+          font-family: $family-primary;
+          font-size: $font-size-text;
+
+          @include on-tablet {
+            font-size: $font-size-text-tablet;
           }
 
-          .rich-text-editor {
-            margin-left: 40px;
+          @include on-mobile {
+            font-size: $font-size-text-mobile;
           }
 
-          .ql-editor {
-            background-color: #F8F8F8;
-            font-family: $family-primary;
-            font-size: $font-size-text;
+          p {
+            margin: 10px 0;
 
-            @include on-tablet {
-              font-size: $font-size-text-tablet;
+            &:first-child {
+              margin-top: 0;
             }
-
-            @include on-mobile {
-              font-size: $font-size-text-mobile;
-            }
-
-            p {
-              margin: 10px 0;
-
-              &:first-child {
-                margin-top: 0;
-              }
-              &:last-child {
-                margin-bottom: 0;
-              }
+            &:last-child {
+              margin-bottom: 0;
             }
           }
         }
       }
 
       &.document-section-for-title {
-        ::v-deep {
-          .rich-text-editor {
-            padding-right: 40px;
+        :deep(.rich-text-editor) {
+          padding-right: 40px;
 
-            @include on-tablet {
-              padding-right: 20px;
-            }
+          @include on-tablet {
+            padding-right: 20px;
+          }
 
-            @include on-mobile {
-              padding-right: 0;
-            }
+          @include on-mobile {
+            padding-right: 0;
           }
         }
       }
 
       &.collections-document-section .document-section-content {
-        ::v-deep {
+        & > :deep(div > ul) {
+          display: flex;
+          gap: 12px;
+          flex-wrap: wrap !important;
+          align-items: flex-start;
 
-          & > div > ul {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap !important;
-            align-items: flex-start;
-
-            & > li {
-              line-height: 1;
-            }
+          & > li {
+            line-height: 1;
           }
+        }
 
-          span.tag {
-            margin: 5px 10px 10px 0;
-            white-space: break-spaces;
-          }
+        :deep(span.tag) {
+          margin: 5px 10px 10px 0;
+          white-space: break-spaces;
+        }
 
-          .tags.has-addons {
-            padding: 5px 32px 7px 7px !important;
-            margin-bottom: 5px !important;
+        :deep(.tags.has-addons) {
+          padding: 5px 32px 7px 7px !important;
+          margin-bottom: 5px !important;
 
-            a.tag.is-delete {
-              top: 5px !important;
-            }
+          a.tag.is-delete {
+            top: 5px !important;
           }
         }
       }
@@ -1632,103 +1599,97 @@ export default {
         }
       }
 
-      ::v-deep {
+      :deep(.document-date__attributes) {
+        display: flex;
+        align-items: center;
 
-        .document-date__attributes {
-          display: flex;
-          align-items: center;
-
-          @include on-tablet {
-            align-items: flex-start;
-          }
-
-          .field {
-            margin-bottom: 0;
-
-            @include on-tablet {
-              margin-bottom: 15px;
-            }
-          }
-        }
-
-        .panel-block {
-          display: flex !important;
-        }
-
-        .document__transcription {
-          margin-left: 0;
-        }
-
-        .document__transcription .panel-block {
-          display: block !important;
-        }
-
-        .document-correspondents .panel-block {
-          flex-direction: column;
+        @include on-tablet {
           align-items: flex-start;
         }
 
-        /* Etiquettes */
-        .tags.has-addons {
-          position: relative;
-          margin: 0 0 5px !important;
-          padding: 5px 32px 7px 7px !important;
-          background-color: #F0F0F0 !important;
-          display: inline-block !important;
-          border-radius: 5px;
-          font-size: 16px !important;
-          line-height: 1 !important;
+        .field {
+          margin-bottom: 0;
 
-          span.tag {
-            display: inline-flex;
-            height: auto !important;
-            margin: 0;
-            vertical-align: top;
-            line-height: 1;
-
-            a {
-              padding: 0 3px;
-              font-size: 16px;
-              color: #6D7278;
-            }
-          }
-
-          a.tag.is-delete {
-            position: absolute;
-            right: 7px;
-            top: 7px;
-            display: inline-flex;
-            width: 18px;
-            height: 18px;
-            background-color: #8C8C8C;
-            border-radius: 50%;
-
-            &::before,
-            &::after {
-              background-color: #F0F0F0;
-            }
+          @include on-tablet {
+            margin-bottom: 15px;
           }
         }
-
-        /* Etiquettes témoins */
-        .witness-list {
-          .tags.has-addons {
-            padding: 5px 10px 4px !important;
-
-            @include on-mobile {
-              padding: 5px 7px 3px !important;
-            }
-
-            &:after {
-              content: "" !important;
-              margin-right: 0 !important;
-            }
-          }
-        }
-
-
       }
 
+      :deep(.panel-block) {
+        display: flex !important;
+      }
+
+      :deep(.document__transcription) {
+        margin-left: 0;
+      }
+
+      :deep(.document__transcription .panel-block) {
+        display: block !important;
+      }
+
+      :deep(.document-correspondents .panel-block) {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      /* Etiquettes */
+:deep(.tags.has-addons) {
+        position: relative;
+        margin: 0 0 5px !important;
+        padding: 5px 32px 7px 7px !important;
+        background-color: #F0F0F0 !important;
+        display: inline-block !important;
+        border-radius: 5px;
+        font-size: 16px !important;
+        line-height: 1 !important;
+
+        span.tag {
+          display: inline-flex;
+          height: auto !important;
+          margin: 0;
+          vertical-align: top;
+          line-height: 1;
+
+          a {
+            padding: 0 3px;
+            font-size: 16px;
+            color: #6D7278;
+          }
+        }
+
+        a.tag.is-delete {
+          position: absolute;
+          right: 7px;
+          top: 7px;
+          display: inline-flex;
+          width: 18px;
+          height: 18px;
+          background-color: #8C8C8C;
+          border-radius: 50%;
+
+          &::before,
+          &::after {
+            background-color: #F0F0F0;
+          }
+        }
+      }
+
+      /* Etiquettes témoins */
+:deep(.witness-list) {
+        .tags.has-addons {
+          padding: 5px 10px 4px !important;
+
+          @include on-mobile {
+            padding: 5px 7px 3px !important;
+          }
+
+          &:after {
+            content: "" !important;
+            margin-right: 0 !important;
+          }
+        }
+      }
     }
   }
 }
@@ -1865,28 +1826,25 @@ nav.previous-next-navigation {
   }
 
   .document-languages__component {
-    ::v-deep {
+    :deep(.field) {
+      gap: 10px;
+    }
 
-      .field {
-        gap: 10px;
-      }
+    :deep(.label) {
+      line-height: 40px;
+    }
 
-      .label {
-        line-height: 40px;
-      }
+    :deep(.tag:not(body).is-light) {
+      background: none;
+      padding-left: 0;
+      font-family: $family-primary;
+      font-size: 16px;
+      line-height: 1.2;
+      color: #6D7278;
+      font-weight: 400;
 
-      .tag:not(body).is-light {
-        background: none;
-        padding-left: 0;
-        font-family: $family-primary;
-        font-size: 16px;
-        line-height: 1.2;
-        color: #6D7278;
-        font-weight: 400;
-
-        @include on-mobile {
-          font-size: 14px;
-        }
+      @include on-mobile {
+        font-size: 14px;
       }
     }
   }
@@ -1941,91 +1899,67 @@ nav.previous-next-navigation {
       margin-bottom: 0;
     }
 
-    ::v-deep {
+    :deep(a) {
+      color: #000000;
 
-      a {
-        color: #000000;
+      &:hover {
+        color: #C00055;
+        text-decoration: underline;
+      }
+    }
 
-        &:hover {
-          color: #C00055;
-          text-decoration: underline;
-        }
+    :deep(.label), :deep(.heading) {
+      font-size: 16px;
+      color: #000000;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0;
+
+      @include on-mobile {
+        font-size: 13px;
+      }
+    }
+
+    :deep(.tags.are-medium .tag:not(.is-normal):not(.is-large)), :deep(.control) {
+      font-size: $font-size-text;
+      line-height: 1.2;
+      height: auto;
+
+      @include on-tablet {
+        font-size: $font-size-text-tablet;
       }
 
-      .label,
-      .heading {
-        font-size: 16px;
-        color: #000000;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0;
+      @include on-mobile {
+        font-size: $font-size-text-mobile;
+      }
+    }
 
-        @include on-mobile {
-          font-size: 13px;
-        }
+    :deep(.panel) {
+      -webkit-box-shadow: none;
+      box-shadow: none;
+
+      font-size: $font-size-text;
+      font-family: $family-primary;
+
+      @include on-tablet {
+        font-size: $font-size-text-tablet;
       }
 
-      .tags.are-medium .tag:not(.is-normal):not(.is-large),
-      .control {
-        font-size: $font-size-text;
-        line-height: 1.2;
-        height: auto;
-
-        @include on-tablet {
-          font-size: $font-size-text-tablet;
-        }
-
-        @include on-mobile {
-          font-size: $font-size-text-mobile;
-        }
+      @include on-mobile {
+        font-size: $font-size-text-mobile;
       }
 
-      .panel {
-        -webkit-box-shadow: none;
-        box-shadow: none;
-
-        font-size: $font-size-text;
-        font-family: $family-primary;
-
-        @include on-tablet {
-          font-size: $font-size-text-tablet;
-        }
-
-        @include on-mobile {
-          font-size: $font-size-text-mobile;
-        }
-
-        .panel-block {
-          border: none;
-          padding: 0;
-          margin-bottom: 20px;
-
-          & > .argument__content,
-          & > :nth-child(2) {
-            font-size: $font-size-text;
-            color: #585858;
-            font-weight: 400;
-            letter-spacing: 0;
-
-            @include on-tablet {
-              font-size: $font-size-text-tablet;
-            }
-
-            @include on-mobile {
-              font-size: $font-size-text-mobile;
-            }
-          }
-        }
-      }
-
-      .tag {
-        background: none;
+      .panel-block {
+        border: none;
         padding: 0;
-        margin:0;
+        margin-bottom: 20px;
 
-        .breadcrumb.is-small {
+        & > .argument__content,
+        & > :nth-child(2) {
           font-size: $font-size-text;
+          color: #585858;
           font-weight: 400;
+          letter-spacing: 0;
 
           @include on-tablet {
             font-size: $font-size-text-tablet;
@@ -2034,24 +1968,18 @@ nav.previous-next-navigation {
           @include on-mobile {
             font-size: $font-size-text-mobile;
           }
-
-          a {
-            color: #000000;
-
-            &:hover {
-              color: #C00055;
-              text-decoration: underline;
-            }
-          }
         }
       }
+    }
 
-      .document-placenames .columns {
-        flex-direction: column;
-      }
+    :deep(.tag) {
+      background: none;
+      padding: 0;
+      margin:0;
 
-      .document__transcription--tr-content .document__transcription--content {
+      .breadcrumb.is-small {
         font-size: $font-size-text;
+        font-weight: 400;
 
         @include on-tablet {
           font-size: $font-size-text-tablet;
@@ -2060,81 +1988,99 @@ nav.previous-next-navigation {
         @include on-mobile {
           font-size: $font-size-text-mobile;
         }
+
+        a {
+          color: #000000;
+
+          &:hover {
+            color: #C00055;
+            text-decoration: underline;
+          }
+        }
       }
-
-
     }
 
+    :deep(.document-placenames .columns) {
+      flex-direction: column;
+    }
+
+    :deep(.document__transcription--tr-content .document__transcription--content) {
+      font-size: $font-size-text;
+
+      @include on-tablet {
+        font-size: $font-size-text-tablet;
+      }
+
+      @include on-mobile {
+        font-size: $font-size-text-mobile;
+      }
+    }
   }
 
   &.collections-document-section {
 
-    ::v-deep {
+    :deep(.document-section-content) {
 
-      .document-section-content {
+      .control.autocomplete .control {
+        position: relative;
 
-        .control.autocomplete .control {
-          position: relative;
+        input {
+          padding-right: 40px;
+          box-shadow: none !important;
 
-          input {
-            padding-right: 40px;
-            box-shadow: none !important;
-
-            &:focus {
-              outline: none !important;
-              border-color: #6D7278 !important;
-            }
-          }
-
-          &::after {
-            content: "";
-
-            position: absolute;
-            top:0;
-            right: 0;
-
-            display: inline-block;
-            width: 40px !important;
-            height: 40px !important;
-            background: url(../../assets/images/icons/loupe_collec.svg) center / 25px auto no-repeat;
-
-            @include on-mobile {
-              width: 20px;
-              height: 20px;
-            }
+          &:focus {
+            outline: none !important;
+            border-color: #6D7278 !important;
           }
         }
 
-        .tags.has-addons {
-          position: relative;
-          margin: 0 !important;
-          padding: 0 30px 0 0;
+        &::after {
+          content: "";
 
-          span.tag {
-            display: inline-flex;
-            height: auto !important;
-            margin: 0;
-            vertical-align: top;
+          position: absolute;
+          top:0;
+          right: 0;
 
-            .breadcrumb li {
-              line-height: 1;
-            }
+          display: inline-block;
+          width: 40px !important;
+          height: 40px !important;
+          background: url(../../assets/images/icons/loupe_collec.svg) center / 25px auto no-repeat;
 
-            a {
-              padding: 0 3px;
-              font-size: 16px;
-              color: #6D7278;
-            }
-
-            nav > ul {
-              line-height: 1.25;
-            }
+          @include on-mobile {
+            width: 20px;
+            height: 20px;
           }
         }
-
       }
-    }
 
+      .tags.has-addons {
+        position: relative;
+        margin: 0 !important;
+        padding: 0 30px 0 0;
+
+        span.tag {
+          display: inline-flex;
+          height: auto !important;
+          margin: 0;
+          vertical-align: top;
+
+          .breadcrumb li {
+            line-height: 1;
+          }
+
+          a {
+            padding: 0 3px;
+            font-size: 16px;
+            color: #6D7278;
+          }
+
+          nav > ul {
+            line-height: 1.25;
+          }
+        }
+      }
+
+    }
   }
 }
 
@@ -2142,23 +2088,20 @@ nav.previous-next-navigation {
   flex: 38px 0 0;
   padding: 0;
 
-  ::v-deep {
+  & > :deep(a.tag) {
+    display: inline-block;
+    width: 38px;
+    max-width: unset;
+    max-height: unset;
+    height: 38px;
+    background: url(../../assets/images/icons/bouton_supprimer.svg) center / 38px auto no-repeat !important;
+    border-radius: 0!important;
+    border: none !important;
+    margin: 0;
+    text-indent: -9999px;
 
-    & > a.tag {
-      display: inline-block;
-      width: 38px;
-      max-width: unset;
-      max-height: unset;
-      height: 38px;
-      background: url(../../assets/images/icons/bouton_supprimer.svg) center / 38px auto no-repeat !important;
-      border-radius: 0!important;
-      border: none !important;
-      margin: 0;
-      text-indent: -9999px;
-
-      .icon {
-        display: none;
-      }
+    .icon {
+      display: none;
     }
   }
 }
@@ -2195,33 +2138,30 @@ nav.previous-next-navigation {
   gap: 5px;
 }
 
-::v-deep {
-  .modal.is-active {
-    .animation-content {
-      width: 90% !important;
-      max-width: 100% !important;
-      margin: 20px auto !important;
+:deep(.modal.is-active) {
+  .animation-content {
+    width: 90% !important;
+    max-width: 100% !important;
+    margin: 20px auto !important;
 
+    @include on-tablet {
+      width: 100% !important;
+      margin: 0 !important;
+    }
+
+    .modal-close {
       @include on-tablet {
-        width: 100% !important;
-        margin: 0 !important;
+        right: 30px !important;
+        top: 20px !important;
       }
 
-      .modal-close {
-        @include on-tablet {
-          right: 30px !important;
-          top: 20px !important;
-        }
-
-        @include on-mobile {
-          right: 10px !important;
-          top: 20px !important;
-        }
+      @include on-mobile {
+        right: 10px !important;
+        top: 20px !important;
       }
     }
   }
 }
-
 .button.open-modal-button {
   display: flex !important;
   align-items: center;
@@ -2232,31 +2172,25 @@ nav.previous-next-navigation {
   border: none;
   padding: 0;
 
-  ::v-deep {
+  :deep(span) {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
 
-    span {
-      display: inline-block;
-      width: 20px;
-      height: 20px;
+    .icon {
+      width: 20px !important;
+      height: 20px !important;
+      margin: 0 0 0 8px !important;
+      padding: 0 !important;
 
-      .icon {
-        width: 20px !important;
-        height: 20px !important;
-        margin: 0 0 0 8px !important;
-        padding: 0 !important;
-
-        .icon__line {
-          stroke: #FFFFFF;
-        }
+      .icon__line {
+        stroke: #FFFFFF;
       }
     }
   }
-
   &:hover {
-    ::v-deep {
-      .icon circle {
-        fill: #C00055;
-      }
+    :deep(.icon circle) {
+      fill: #C00055;
     }
   }
 

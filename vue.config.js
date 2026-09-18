@@ -13,6 +13,10 @@ module.exports = {
   ],
   configureWebpack: {
     resolve: {
+      alias: {
+        // couche de compatibilité vue 2 pendant la migration
+        vue: '@vue/compat',
+      },
       // node core modules only required outside the browser
       // (normalize-url via mirador, wikibase-sdk)
       fallback: {
@@ -37,6 +41,15 @@ module.exports = {
     }
   },
   chainWebpack: config => {
+    // les composants sont compilés en mode compatibilité vue 2
+    config.module
+      .rule('vue')
+      .use('vue-loader')
+      .tap(options => ({
+        ...options,
+        compilerOptions: { ...(options && options.compilerOptions), compatConfig: { MODE: 2 } },
+      }))
+
     // keep the default svg rule away from the icons handled above
     config.module
       .rule('svg')

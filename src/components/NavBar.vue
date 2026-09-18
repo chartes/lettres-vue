@@ -30,7 +30,7 @@
           <li class="navbar-start-item">
             <router-link
               :to="{ name: 'search' }"
-
+              :class="{ 'router-link-active': isSectionActive('/search') }"
             ><!--@click.native="clearState()"  @click.native.prevent="clearState($route.name)"-->
               Recherche
             </router-link>
@@ -38,6 +38,7 @@
           <li class="navbar-start-item">
             <router-link
               :to="{ name: 'collections' }"
+              :class="{ 'router-link-active': isSectionActive('/collections') }"
             >
               Collections
             </router-link>
@@ -45,6 +46,7 @@
           <li class="navbar-start-item">
             <router-link
               :to="{ name: 'documentation' }"
+              :class="{ 'router-link-active': isSectionActive('/documentation') }"
             >
               Documentation
             </router-link>
@@ -98,6 +100,7 @@
                   <router-link
                     :to="{ name: 'bookmarks' }"
                     active-class="is-active"
+                    :class="{ 'is-active': isSectionActive('/bookmarks') }"
                   >
                     Mes favoris
                   </router-link>
@@ -106,6 +109,7 @@
                   <router-link
                     :to="{ name: 'history' }"
                     active-class="is-active"
+                    :class="{ 'is-active': isSectionActive('/history') }"
                   >
                     Mon historique
                   </router-link>
@@ -114,6 +118,7 @@
                   <router-link
                     :to="{ name: 'locks' }"
                     active-class="is-active"
+                    :class="{ 'is-active': isSectionActive('/locks') }"
                   >
                     Mes verrous
                   </router-link>
@@ -133,6 +138,7 @@
                   <router-link
                     :to="{ name: 'places' }"
                     active-class="is-active"
+                    :class="{ 'is-active': isSectionActive('/places') }"
                   >
                     Gestion des Lieux
                   </router-link>
@@ -140,6 +146,7 @@
                   <router-link
                     :to="{ name: 'persons' }"
                     active-class="is-active"
+                    :class="{ 'is-active': isSectionActive('/persons') }"
                   >
                     Gestion des Personnes
                   </router-link>
@@ -164,6 +171,7 @@
                   <router-link
                     :to="{ name: 'document-creation' }"
                     active-class="is-active"
+                    :class="{ 'is-active': isSectionActive('/document-creation') }"
                   >
                     Créer un nouveau document
                   </router-link>
@@ -212,6 +220,10 @@ export default {
     };
   },
   methods: {
+    // vue-router 4 n'active plus un lien pour les chemins qui le prolongent
+    isSectionActive(prefix) {
+      return this.$route.path === prefix || this.$route.path.startsWith(`${prefix}/`);
+    },
     ...mapActions("document", ["resetDocumentState"]),
     ...mapActions("search", ["resetSearchState"]),
     clearState() {

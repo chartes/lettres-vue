@@ -268,7 +268,7 @@ import AppTable from "@/components/ui/AppTable.vue";
 import AppTableColumn from "@/components/ui/AppTableColumn.vue";
 
 export default {
-  name: "Changelog",
+  name: "ChangelogSection",
   components: { AppTable, AppTableColumn },
   props: {
     pageSize: { type: Number, default: 30 },

@@ -127,7 +127,7 @@ export default {
   }
 }
 
-::v-deep nav.tabs {
+:deep(nav.tabs) {
   position: fixed;
   max-width: 20vw !important;
   min-width: min-content;
@@ -153,7 +153,7 @@ export default {
 }
 
 .tab-tabs-parent.opened {
-  ::v-deep nav.tabs {
+  :deep(nav.tabs) {
     transform: translateX(0);
   }
 }
@@ -200,7 +200,7 @@ export default {
   }
 }
 
-::v-deep section.tab-content {
+:deep(section.tab-content) {
   margin-left: 25vw !important;
   padding: 25px 0 25px 40px;
 
@@ -235,7 +235,7 @@ export default {
     text-transform: uppercase;
   }
 }
-::v-deep li a {
+:deep(li a) {
   justify-content: right !important;
   background: transparent !important;
   border: none !important;
@@ -247,14 +247,14 @@ export default {
   text-align: right;
   text-transform: uppercase;
 }
-::v-deep li.is-active a {
+:deep(li.is-active a) {
   // background-color: rgb(127, 0, 56) !important;
   // border-color: rgb(127, 0, 56) !important;
   border-radius: 0 !important;
   border-left: solid 2px rgb(127, 0, 56) !important;
   color: rgb(127, 0, 56) !important;
 }
-::v-deep h2.subtitle {
+:deep(h2.subtitle) {
   color: #C00055 !important;
 }
 </style>

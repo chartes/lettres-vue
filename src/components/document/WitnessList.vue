@@ -5,20 +5,14 @@
         v-model="witnessTmpList"
         class="list-group"
         tag="ul"
+        item-key="id"
         handle=".handle"
         v-bind="dragOptions"
         @start="drag = true"
         @end="dragEnd"
       >
-        <transition-group
-          type="transition"
-          :name="!drag ? 'flip-list' : null"
-        >
-          <li
-            v-for="witness in witnessTmpList"
-            :key="witness.id"
-            class="list-group-item"
-          >
+        <template #item="{ element: witness }">
+          <li class="list-group-item">
             <span class="columns is-flex-direction-column">
               <div class="column">
                 <div v-html="witness.content" />
@@ -122,7 +116,7 @@
               </div>
             </span>
           </li>
-        </transition-group>
+        </template>
       </draggable>
 
       <app-modal
@@ -157,7 +151,11 @@
 <script>
 import { mapState, mapActions } from "vuex";
 import WitnessWizardForm from "@/components/forms/wizards/WitnessWizardForm";
-import draggable from "vuedraggable";
+import vuedraggable from "vuedraggable";
+
+// vuedraggable 4 est un composant vue 3 : il doit sortir du mode de compatibilite,
+// sinon ses emplacements lui reviennent au format vue 2
+const draggable = { ...vuedraggable, compatConfig: { MODE: 3 } };
 
 import AppField from "@/components/ui/AppField.vue";
 import AppTag from "@/components/ui/AppTag.vue";
@@ -377,128 +375,126 @@ export default {
   display: inline-flex;
   width: 100%;
 
-  ::v-deep {
-    & > .field {
-      width: 100%;
+  & > :deep(.field) {
+    width: 100%;
 
-      .field-body {
-        .field.is-grouped {
-          justify-content: space-between;
-          width: 100%;
+    .field-body {
+      .field.is-grouped {
+        justify-content: space-between;
+        width: 100%;
 
-          @include on-mobile {
-            flex-direction: column;
-            gap: 12px;
-            margin-bottom: 0;
-          }
+        @include on-mobile {
+          flex-direction: column;
+          gap: 12px;
+          margin-bottom: 0;
+        }
 
-          .controls {
-            display: flex;
-            gap: 5px;
+        .controls {
+          display: flex;
+          gap: 5px;
 
-            .control {
-              font-family: $family-primary;
-              font-weight: 400;
-              text-transform: uppercase;
+          .control {
+            font-family: $family-primary;
+            font-weight: 400;
+            text-transform: uppercase;
 
-              &:not(:last-child) .tags:after {
-                content: "|";
-                margin: 0 5px 0 8px;
-              }
-
-              .tags {
-                gap: 2px;
-
-                & > .tag:first-child > span {
-                  font-size: 16px;
-                  color: #71757B;
-
-                  @include on-tablet {
-                    font-size: 13px;
-                  }
-
-                  @include on-mobile {
-                    font-size: 12px;
-                  }
-
-                  &:after {
-                    content: ":";
-                    margin: 0 3px;
-                  }
-                }
-                & > .tag:not(body).is-success.is-light {
-                  background: none;
-                  font-size: 16px;
-                  color: #363636;
-
-                  @include on-tablet {
-                    font-size: 13px;
-                  }
-
-                  @include on-mobile {
-                    font-size: 12px;
-                  }
-                }
-              }
-            }
-          }
-
-          .buttons {
-            display: flex;
-
-            @include on-mobile {
-              flex: 100% 0 0;
-              justify-content: flex-end;
+            &:not(:last-child) .tags:after {
+              content: "|";
+              margin: 0 5px 0 8px;
             }
 
-            .field {
-              margin-right: 0;
+            .tags {
+              gap: 2px;
 
-              .control {
-                width: 29px;
-                margin-left: 20px;
+              & > .tag:first-child > span {
+                font-size: 16px;
+                color: #71757B;
+
+                @include on-tablet {
+                  font-size: 13px;
+                }
 
                 @include on-mobile {
-                  margin-left: 0;
-                  margin-right: 20px;
+                  font-size: 12px;
+                }
+
+                &:after {
+                  content: ":";
+                  margin: 0 3px;
+                }
+              }
+              & > .tag:not(body).is-success.is-light {
+                background: none;
+                font-size: 16px;
+                color: #363636;
+
+                @include on-tablet {
+                  font-size: 13px;
+                }
+
+                @include on-mobile {
+                  font-size: 12px;
+                }
+              }
+            }
+          }
+        }
+
+        .buttons {
+          display: flex;
+
+          @include on-mobile {
+            flex: 100% 0 0;
+            justify-content: flex-end;
+          }
+
+          .field {
+            margin-right: 0;
+
+            .control {
+              width: 29px;
+              margin-left: 20px;
+
+              @include on-mobile {
+                margin-left: 0;
+                margin-right: 20px;
+              }
+            }
+
+            .button {
+              width: 100%;
+              padding: 0;
+              background-color: transparent;
+
+              span.icon {
+                display: inline-block;
+                width: 25px;
+                height: 25px;
+                margin: 0;
+                padding: 0;
+                background-repeat: no-repeat;
+                background-position: center;
+
+                & > i {
+                  display: none;
                 }
               }
 
-              .button {
-                width: 100%;
-                padding: 0;
-                background-color: transparent;
+              &.arrows-btn span.icon {
+                background-image: url(../../assets/images/icons/bouton_bouge.svg);
+              }
 
-                span.icon {
-                  display: inline-block;
-                  width: 25px;
-                  height: 25px;
-                  margin: 0;
-                  padding: 0;
-                  background-repeat: no-repeat;
-                  background-position: center;
+              &.trash-btn span.icon {
+                background-image: url(../../assets/images/icons/bouton_supprimer_sans_bord.svg);
+              }
 
-                  & > i {
-                    display: none;
-                  }
-                }
+              &.edit-btn span.icon {
+                background-image: url(../../assets/images/icons/bouton_edit.svg);
+              }
 
-                &.arrows-btn span.icon {
-                  background-image: url(../../assets/images/icons/bouton_bouge.svg);
-                }
-
-                &.trash-btn span.icon {
-                  background-image: url(../../assets/images/icons/bouton_supprimer_sans_bord.svg);
-                }
-
-                &.edit-btn span.icon {
-                  background-image: url(../../assets/images/icons/bouton_edit.svg);
-                }
-
-                &.eye-btn span.icon {
-                  width: 29px;
-                  background-image: url(../../assets/images/icons/bouton_voir.svg);
-                }
+              &.eye-btn span.icon {
+                width: 29px;
+                background-image: url(../../assets/images/icons/bouton_voir.svg);
               }
             }
           }

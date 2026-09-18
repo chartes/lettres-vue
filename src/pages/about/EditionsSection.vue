@@ -17,7 +17,7 @@
 
 <script>
 export default {
-  name: 'editions'
+  name: 'EditionsSection'
 }
 </script>
 <style scoped lang="scss">

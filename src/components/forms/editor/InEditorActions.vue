@@ -22,7 +22,7 @@
           <span class="icon is-small">
             <i class="fas fa-eraser" />
           </span>
-          <span v-text="deleteText">Supprimer</span>
+          <span v-text="deleteText" />
         </a>
       </p>
     </div>

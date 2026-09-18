@@ -476,37 +476,30 @@ export default {
       padding: 10px 20px;
     }
 
-    ::v-deep {
-      .table tr.is-selected,
-      .expanded-select dt.expanded-selection {
-        background-color: #CB2158;
-      }
-
-      .table tr.is-selected > * {
-        color: #FFF;
-      }
+    :deep(.table tr.is-selected), :deep(.expanded-select dt.expanded-selection) {
+      background-color: #CB2158;
     }
-  }
 
-  ::v-deep {
-    select option:checked {
-      background-color: #CB2158CC;
+    :deep(.table tr.is-selected > *) {
       color: #FFF;
     }
-
-    /* Inputs clear button */
-    .control.has-icons-left .icon,
-    .control.has-icons-right .icon {
-      height: 18px;
-      top: 50% !important;
-      transform: translateY(-50%) !important;
-    }
-
-    .input-form {
-      margin-bottom: 40px;
-    }
   }
 
+  :deep(select option:checked) {
+    background-color: #CB2158CC;
+    color: #FFF;
+  }
+
+  /* Inputs clear button */
+:deep(.control.has-icons-left .icon), :deep(.control.has-icons-right .icon) {
+    height: 18px;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+  }
+
+  :deep(.input-form) {
+    margin-bottom: 40px;
+  }
   .previous-button {
     margin-left: 40px;
   }
@@ -606,26 +599,23 @@ export default {
     }
 
     .b-tabs {
-      ::v-deep {
+      :deep(.tab-content) {
+        background-color: #CB2158;
+        color: #FFF;
 
-        .tab-content {
-          background-color: #CB2158;
-          color: #FFF;
-
-          .heading {
-            text-transform: none !important;
-          }
-
-          .labels {
-            padding: 0;
-            border: none;
-
-            .is-size-5 {
-              font-size: 16px !important;
-            }
-          }
-
+        .heading {
+          text-transform: none !important;
         }
+
+        .labels {
+          padding: 0;
+          border: none;
+
+          .is-size-5 {
+            font-size: 16px !important;
+          }
+        }
+
       }
     }
   }
@@ -659,66 +649,60 @@ export default {
     & > .b-tabs {
       height: 100%;
 
-      ::v-deep {
-        .tabs li > a {
-          font-family: $family-primary;
-          font-size: 18px;
-          color: #7F0038;
-          font-weight: 500;
-          text-transform: uppercase;
+      :deep(.tabs li > a) {
+        font-family: $family-primary;
+        font-size: 18px;
+        color: #7F0038;
+        font-weight: 500;
+        text-transform: uppercase;
 
-          @include on-tablet {
-            padding: 5px 8px 5px 5px;
-            font-size: 13px;
-          }
-
-          @include on-small-mobile {
-            font-size: 11px;
-          }
+        @include on-tablet {
+          padding: 5px 8px 5px 5px;
+          font-size: 13px;
         }
 
-        .tab-content {
-          padding: 10px 0;
+        @include on-small-mobile {
+          font-size: 11px;
+        }
+      }
+
+      :deep(.tab-content) {
+        padding: 10px 0;
+      }
+
+      :deep(.tab-content), :deep(.tab-item) {
+        height: 100%;
+      }
+
+      :deep(.manage-manifest-buttons) {
+        margin-left: 0 !important;
+        margin-bottom: 20px !important;
+      }
+
+      :deep(.control.plus button), :deep(.control.minus button) {
+        background-color: #CB2158 !important;
+      }
+
+      @include on-mobile {
+
+        :deep(.input-form) {
+          width: 100%;
+          padding-right: 40px;
         }
 
-        .tab-content,
-        .tab-item {
-          height: 100%;
-        }
+        :deep(.gallica-form) {
+          width: 100%;
+          margin-right: 0 !important;
 
-        .manage-manifest-buttons {
-          margin-left: 0 !important;
-          margin-bottom: 20px !important;
-        }
-
-        .control.plus button,
-        .control.minus button {
-          background-color: #CB2158 !important;
-        }
-
-        @include on-mobile {
-
-          .input-form {
-            width: 100%;
-            padding-right: 40px;
-          }
-
-          .gallica-form {
+          .field.has-addons {
             width: 100%;
             margin-right: 0 !important;
 
-            .field.has-addons {
-              width: 100%;
-              margin-right: 0 !important;
-
-              .control:not(:last-child) {
-                flex: calc(100% - 64px) 0 0;
-              }
+            .control:not(:last-child) {
+              flex: calc(100% - 64px) 0 0;
             }
           }
-
-        }
-      }
+        }}
     }
   }
 
@@ -790,7 +774,7 @@ export default {
   }
 }
 
-.root-container::v-deep .b-tabs .tabs:first-of-type {
+.root-container :deep(.b-tabs .tabs:first-of-type) {
   display: none !important;
 }
 </style>

@@ -138,7 +138,7 @@ export default {
 .control, .search_input {
   width: 100% !important;
 
-  ::v-deep input[type="search"] {
+  :deep(input[type="search"]) {
     border-color: #FFFFFF !important;
     height: 100%;
     padding-top: 2px;
@@ -159,7 +159,7 @@ export default {
       box-shadow: none !important;
     }
   }
-  ::v-deep select {
+  :deep(select) {
     border-color: #FFFFFF !important;
     border-bottom-right-radius: 0px !important;
     border-top-right-radius: 0px !important;
@@ -170,7 +170,7 @@ export default {
       box-shadow: none !important;
     }
   }
-  ::v-deep .select::after {
+  :deep(.select::after) {
       border-color: rgba(127, 0, 56) !important;
   }
 }

@@ -1,7 +1,7 @@
 <template>
   <document
     class="document-page"
-    :doc-id="parseInt($route.params.docId)"
+    :doc-id="parseInt(docId)"
   />
 </template>
 
@@ -13,6 +13,11 @@ export default {
     name: "DocumentPage",
     components: {
         Document
+    },
+    // la route passe ses parametres en propriete : on la declare pour qu'elle ne
+    // retombe pas telle quelle sur le composant enfant
+    props: {
+        docId: { type: [String, Number], required: true }
     },
     methods: {
     }

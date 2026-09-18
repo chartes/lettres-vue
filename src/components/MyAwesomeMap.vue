@@ -19,7 +19,7 @@
 </template>
 
 <script>
-import { LMap, LMarker, LTileLayer } from "vue2-leaflet";
+import { LMap, LMarker, LTileLayer } from "@vue-leaflet/vue-leaflet";
 import L from "leaflet";
 
 import "leaflet/dist/leaflet.css";
@@ -82,20 +82,15 @@ export default {
   height: 320px;
   background-color: lightgrey;
 
-  ::v-deep {
+  :deep(.leaflet-pane), :deep(.leaflet-container > div) {
+    width: 100%;
+    height: 100%;
+  }
 
-    .leaflet-pane,
-    .leaflet-container > div {
-      width: 100%;
-      height: 100%;
-    }
-
-    .leaflet-control-container {
-      position: absolute;
-      top: 0;
-      left: 0;
-    }
-
+  :deep(.leaflet-control-container) {
+    position: absolute;
+    top: 0;
+    left: 0;
   }
 }
 </style>

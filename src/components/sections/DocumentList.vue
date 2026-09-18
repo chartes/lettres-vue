@@ -1581,7 +1581,7 @@ input::-webkit-inner-spin-button {
 input[type=number] {
   -moz-appearance: textfield;
 }
-::v-deep .b-table tr {
+:deep(.b-table tr) {
     &:not(.hide-arrow-icon-detail) {
       td.chevron-cell a {
         width: 15px;
@@ -1607,7 +1607,7 @@ input[type=number] {
       }
     }
 }
-::v-deep .b-table .hide-arrow-icon-detail td.chevron-cell a {
+:deep(.b-table .hide-arrow-icon-detail td.chevron-cell a) {
   pointer-events: none;
   span.icon:after {
     display: none !important;
@@ -1617,41 +1617,37 @@ input[type=number] {
 
 /*
 .is-active {
-  ::v-deep {
+  :deep(.b-table.collection-results.no-search-term), :deep(.b-table.search-results.no-search-term) {
 
-    .b-table.collection-results.no-search-term,
-    .b-table.search-results.no-search-term {
-
-      thead {
-        tr {
-          // Flèche
-          th:nth-child(1) {
-            width: 0 !important;
-            display: none !important;
-          }
-
-          // Lettre
-          th:nth-child(2) .th-wrap {
-            transform: none !important;
-          }
-        }
-      }
-
-      tbody {
+    thead {
+      tr {
         // Flèche
-        td.chevron-cell {
+        th:nth-child(1) {
           width: 0 !important;
           display: none !important;
         }
 
-        @include on-small-tablet {
-          tr:not(.detail) {
-            grid-template-columns: 0 50px 100px auto;
-          }
+        // Lettre
+        th:nth-child(2) .th-wrap {
+          transform: none !important;
         }
       }
-
     }
+
+    tbody {
+      // Flèche
+      td.chevron-cell {
+        width: 0 !important;
+        display: none !important;
+      }
+
+      @include on-small-tablet {
+        tr:not(.detail) {
+          grid-template-columns: 0 50px 100px auto;
+        }
+      }
+    }
+
   }
 }*/
 

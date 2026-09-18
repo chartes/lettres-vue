@@ -351,7 +351,7 @@ export default {
     display: none;
   }
 }
-::v-deep mark {
+:deep(mark) {
   background-color: #ffec00;
   border-radius: 3px;
   font-style: normal;

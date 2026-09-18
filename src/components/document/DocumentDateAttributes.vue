@@ -469,14 +469,12 @@ export default {
     margin-right: 30px;
     width: 200px;
 
-    ::v-deep {
-      input[type="text"] {
-        padding: 22px 30px 5px 14px !important;
-      }
-      input[disabled] {pointer-events:none}
+    :deep(input[type="text"]) {
+      padding: 22px 30px 5px 14px !important;
     }
+    :deep(input[disabled]) {pointer-events:none}
   }
-  &::v-deep > div > p {
+  & > :deep(div > p) {
       margin-right: 30px;
       text-align: center;
   }
@@ -488,11 +486,9 @@ export default {
 
 .document-date__attributes.read-mode {
   .creation-date-input {
-    ::v-deep {
-      ::placeholder {
-        color: transparent;
-        text-indent: -9999px;
-      }
+    :deep(::placeholder) {
+      color: transparent;
+      text-indent: -9999px;
     }
   }
 }

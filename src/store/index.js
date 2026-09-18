@@ -1,5 +1,4 @@
-import Vue from 'vue';
-import Vuex from 'vuex';
+import { createStore } from 'vuex';
 
 import collections from './modules/collections';
 import persons from './modules/persons';
@@ -15,14 +14,8 @@ import bookmarks from './modules/bookmarks';
 import notes from './modules/notes';
 import search from './modules/search';
 import layout from './modules/layout';
-import VueInputMask from '@/plugins/vue-Inputmask';
 
-Vue.use(Vuex);
-
-Vue.use(VueInputMask)
-
-
-export default new Vuex.Store({
+export default createStore({
     modules: {
       collections,
       persons,

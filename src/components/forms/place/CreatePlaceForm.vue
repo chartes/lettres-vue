@@ -384,11 +384,11 @@ export default {
   width: 100% !important;
   margin-right: 1px !important;
 
-  ::v-deep .icon {
+  :deep(.icon) {
     padding: 0px !important;
   }
 
-  ::v-deep input {
+  :deep(input) {
     //border-right-color: #FFFFFF !important;
     border-bottom-right-radius: 4px !important;
     border-top-right-radius: 4px !important;

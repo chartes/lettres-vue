@@ -153,7 +153,7 @@ export default {
   font-family: Helvetica, Arial, sans-serif;
   color: #4a4a4a;
 }
-::v-deep .label {
+:deep(.label) {
   padding-bottom: 10px;
 }
 
@@ -161,7 +161,7 @@ export default {
   margin-top: 30px;
 }
 
-::v-deep .input {
+:deep(.input) {
   &:hover,
   &:focus {
     border-color: rgb(219, 219, 219) !important;
@@ -170,14 +170,14 @@ export default {
 }
 
 .control, .search_input {
-  ::v-deep select {
+  :deep(select) {
     &:hover,
     &:focus {
       border-color: rgb(219, 219, 219) !important;
       box-shadow: none !important;
     }
   }
-  ::v-deep .select::after {
+  :deep(.select::after) {
       border-color: rgba(127, 0, 56) !important;
   }
 }

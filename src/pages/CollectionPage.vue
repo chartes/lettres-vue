@@ -119,7 +119,7 @@ export default {
 @import "@/assets/sass/components/_search_results_table.scss";
 @import "@/assets/sass/components/_search_results_pagination.scss";
 
-::v-deep .sidebar-content {
+:deep(.sidebar-content) {
   width: 500px;
 }
 
@@ -142,7 +142,7 @@ export default {
 
 }
 
-::v-deep .card-footer {
+:deep(.card-footer) {
   border: none !important;
 }
 
@@ -242,7 +242,7 @@ progress {
 
 
 
-::v-deep .lettre span {
+:deep(.lettre span) {
     background-color: red;
 }
 .collection-documents {

@@ -22,8 +22,9 @@
         <router-link
           :to="{ name: 'collection', params: { collectionId: collection.id } }"
           class="collection-title"
-          v-html="title"
-        />
+        >
+          <span v-html="title" />
+        </router-link>
       </div>
       <div class="collection-infos is-flex is-flex-direction-column">
         <div class="collection-dates is-flex">

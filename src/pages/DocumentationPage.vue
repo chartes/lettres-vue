@@ -790,7 +790,7 @@ article.documentation {
     }
   }
 }
-::v-deep section.toc {
+:deep(section.toc) {
   position: fixed;
   //height: 100%;
   max-width: 40vw !important;
@@ -819,7 +819,7 @@ article.documentation {
 }
 
 div.toc-parent.opened {
-  ::v-deep section.toc {
+  :deep(section.toc) {
     transform: translateX(0);
   }
 }*/
@@ -902,13 +902,13 @@ div.toc-parent.opened {
     font-size: 18px;
     line-height: 24px;
   }
-  ::v-deep .method {
+  :deep(.method) {
     width: 45px;
     font-size: 10px !important;
     margin-right: 10px !important;
     padding: 0 !important;
   }
-  ::v-deep .grid-container {
+  :deep(.grid-container) {
     grid-template-columns: 70px auto 35px;
     font-size: 12px;
     line-height: 21px;

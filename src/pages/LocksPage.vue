@@ -893,42 +893,39 @@ export default {
   }
 
   // Smaller tags :
-  ::v-deep {
-    .tags.document-tag-bar {
-      margin-right: 10px !important;
+  :deep(.tags.document-tag-bar) {
+    margin-right: 10px !important;
 
-      @include on-tablet {
-        margin-right: 0 !important;
+    @include on-tablet {
+      margin-right: 0 !important;
 
-        & > span.badge.tag {
-          margin-left: 15px !important;
-        }
-      }
-
-      @include on-small-tablet {
-        .tag.document-status-card__doc-tag {
-          position: unset !important;
-          text-align: center !important;
-        }
-
-        & > span.badge.tag {
-          margin-left: 0 !important;
-        }
-      }
-
-      .publish-tag a {
-        min-width: 30px !important;
-        background-size: 15px auto !important;
-      }
-
-      .bookmark-tag a,
-      .lock-tag a {
-        min-width: 30px !important;
-        background-size: 12px auto !important;
+      & > span.badge.tag {
+        margin-left: 15px !important;
       }
     }
-  }
 
+    @include on-small-tablet {
+      .tag.document-status-card__doc-tag {
+        position: unset !important;
+        text-align: center !important;
+      }
+
+      & > span.badge.tag {
+        margin-left: 0 !important;
+      }
+    }
+
+    .publish-tag a {
+      min-width: 30px !important;
+      background-size: 15px auto !important;
+    }
+
+    .bookmark-tag a,
+    .lock-tag a {
+      min-width: 30px !important;
+      background-size: 12px auto !important;
+    }
+  }
   /* Chrome, Safari, Edge, Opera */
   input::-webkit-outer-spin-button,
   input::-webkit-inner-spin-button {
@@ -937,13 +934,10 @@ export default {
   }
 
   /* Firefox */
-  ::v-deep {
-    input[type=number] {
-      -moz-appearance: textfield;
-    }
+  :deep(input[type=number]) {
+    -moz-appearance: textfield;
   }
-
-  ::v-deep .b-table tr {
+  :deep(.b-table tr) {
       &:not(.hide-arrow-icon-detail) {
         td.chevron-cell a {
           width: 15px;
@@ -969,7 +963,7 @@ export default {
         }
       }
   }
-  ::v-deep .b-table .hide-arrow-icon-detail td.chevron-cell a {
+  :deep(.b-table .hide-arrow-icon-detail td.chevron-cell a) {
     pointer-events: none;
     span.icon:after {
       display: none !important;

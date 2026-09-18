@@ -106,9 +106,9 @@
         </thead>
 
         <tbody>
-          <template v-for="(row, index) in visibleData">
+          <!-- eslint-disable-next-line vue/no-v-for-template-key -- la clé va sur le template en vue 3 -->
+          <template v-for="(row, index) in visibleData" :key="rowKey(row, index)">
             <tr
-              :key="rowKey(row, index)"
               draggable="false"
               :class="[rowClass(row, index), { 'is-selected': isRowSelected(row), 'is-checked': isRowChecked(row) }]"
               @click="selectRow(row, index)"
@@ -163,7 +163,6 @@
 
             <tr
               v-if="isActiveDetailRow(row)"
-              :key="`detail-${rowKey(row, index)}`"
               class="detail"
             >
               <td :colspan="columnCount">

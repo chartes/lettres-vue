@@ -36,7 +36,7 @@
         <button
           v-if="showExpandButton"
           class="suggestions-show-more"
-          @click="function() {expanded = !expanded; sortSuggestions()}"
+          @click="() => { expanded = !expanded; sortSuggestions(); }"
         >
           {{ expanded ? "VOIR MOINS" :"VOIR PLUS" }}
         </button>

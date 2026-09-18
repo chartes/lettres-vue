@@ -294,7 +294,7 @@ export default {
   z-index: 10;
 }
 
-::v-deep .narrow-container {
+:deep(.narrow-container) {
   margin-left: $container-narrow-margin;
   margin-right: $container-narrow-margin;
 
@@ -726,14 +726,12 @@ a.portail_button:hover {
       position: absolute;
       z-index: 100;
 
-      ::v-deep {
-        .advanced-search-form {
-          background-color: rgba(255, 255, 255, 0.9);
-          padding-right: 10px;
-          padding-bottom: 50px;
-          border-radius: 10px;
-          transform: translateX(-100%);
-        }
+      :deep(.advanced-search-form) {
+        background-color: rgba(255, 255, 255, 0.9);
+        padding-right: 10px;
+        padding-bottom: 50px;
+        border-radius: 10px;
+        transform: translateX(-100%);
       }
     }
 
@@ -758,17 +756,16 @@ a.portail_button:hover {
     .main-column-content {
       width: 100%;
 
-      .container {
+      // la page est passee en emplacement : vue 3 exige :slotted pour l'atteindre
+      :slotted(.container) {
         max-width: 100%;
       }
     }
   }
 
   &.with-side-bar > .filters-column {
-    ::v-deep {
-      .advanced-search-form {
-        transform: translateX(0);
-      }
+    :deep(.advanced-search-form) {
+      transform: translateX(0);
     }
   }
 
@@ -803,7 +800,7 @@ a.portail_button:hover {
     margin: 0 !important;
   }
 
-  ::v-deep .icon {
+  :deep(.icon) {
     height: 40px !important;
     padding: 0;
   }

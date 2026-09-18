@@ -1,5 +1,4 @@
-import Vue from 'vue'
-import VueRouter from 'vue-router'
+import { createRouter, createWebHistory } from 'vue-router'
 
 const HomePage = () => import('@/pages/HomePage.vue')
 
@@ -32,13 +31,10 @@ import store from '@/store/index';
 import { getCurrentUser, getUsers } from '@/modules/http-common';
 
 
-Vue.use(VueRouter)
-
 const rootUrl = `${process.env.VUE_APP_APP_ROOT_URL}`
 
-const router = new VueRouter({
-  base: rootUrl,
-  mode: 'history',
+const router = createRouter({
+  history: createWebHistory(rootUrl),
   routes: [
     {
       path: '/',

@@ -3,16 +3,14 @@
     class="b-image-wrapper"
     :class="{ image: responsive }"
   >
-    <transition name="fade">
-      <img
-        :src="src"
-        :alt="alt"
-        :class="{ 'is-rounded': rounded }"
-        :loading="lazy ? 'lazy' : undefined"
-        @load="onLoad"
-        @error="onError"
-      >
-    </transition>
+    <img
+      :src="src"
+      :alt="alt"
+      :class="{ 'is-rounded': rounded }"
+      :loading="lazy ? 'lazy' : undefined"
+      @load="onLoad"
+      @error="onError"
+    >
   </figure>
 </template>
 

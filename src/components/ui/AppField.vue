@@ -78,8 +78,10 @@ export default {
     hasAddons() {
       // like buefy: a field wrapping more than one element groups them as addons
       if (!this.addons) return false;
-      const children = (this.$slots.default || []).filter((node) => node.tag);
-      return children.length > 1;
+      const slot = this.$slots.default;
+      // vue 3 exposes slots as functions, vue 2 as arrays of nodes
+      const children = typeof slot === "function" ? slot() : (slot || []);
+      return children.filter((node) => node && (node.tag || (node.type && typeof node.type !== "symbol"))).length > 1;
     },
     hasInnerField() {
       return this.grouped || this.groupMultiline || this.hasAddons;

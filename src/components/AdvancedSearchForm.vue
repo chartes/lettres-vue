@@ -678,50 +678,43 @@ export default {
     background: url('../assets/images/icons/picto-dates.svg') center left no-repeat;
   }
 
-  .search-section::v-deep {
-
-    .row:first-of-type {
-      margin-bottom: 20px;
-    }
-
-    .advanced_search_header {
-      font-weight: 500;
-    }
-
-    a.advanced_search_router {
-      font-size: 14px;
-      color: #6D7278;
-      text-transform: uppercase;
-    }
-
-    .taginput .taginput-container .autocomplete input {
-      height: auto;
-      margin-bottom: 0;
-      padding-top: 8px;
-      padding-bottom: 8px;
-      border-radius: 5px;
-    }
+  .search-section :deep(.row:first-of-type) {
+    margin-bottom: 20px;
   }
 
-  .search-section.search-section-dates .autocomplete.year-search::v-deep {
-    input {
-      height: auto;
-      padding-top: 0 !important;
-      padding-bottom: 0 !important;
-      border: #BAB9B6 solid 1px;
-
-      font-family: $family-primary;
-      font-size: 14px;
-      font-weight: 500;
-      color: #8B8A7E;
-    }
-
-    .control.has-icons-right .icon {
-      height: 24px;
-      padding: 0;
-    }
+  .search-section :deep(.advanced_search_header) {
+    font-weight: 500;
   }
 
+  .search-section :deep(a.advanced_search_router) {
+    font-size: 14px;
+    color: #6D7278;
+    text-transform: uppercase;
+  }
+
+  .search-section :deep(.taginput .taginput-container .autocomplete input) {
+    height: auto;
+    margin-bottom: 0;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    border-radius: 5px;
+  }
+  .search-section.search-section-dates .autocomplete.year-search :deep(input) {
+    height: auto;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    border: #BAB9B6 solid 1px;
+
+    font-family: $family-primary;
+    font-size: 14px;
+    font-weight: 500;
+    color: #8B8A7E;
+  }
+
+  .search-section.search-section-dates .autocomplete.year-search :deep(.control.has-icons-right .icon) {
+    height: 24px;
+    padding: 0;
+  }
   .search-section:first-of-type {
     margin-top: 0;
     padding-bottom: 60px;
@@ -795,47 +788,39 @@ input[type="number"]::-webkit-inner-spin-button {
   height: 6px !important;
 }
 
-.vue-slider-parent::v-deep {
+.vue-slider-parent :deep(.vue-slider-rail) {
+  background-color: #CECECE;
+}
 
-  .vue-slider-rail {
-    background-color: #CECECE;
-  }
+.vue-slider-parent :deep(.vue-slider-process) {
+  background-color: #CB2158;
+}
 
-  .vue-slider-process {
-    background-color: #CB2158;
-  }
+.vue-slider-parent :deep(.vue-slider-dot) {
+  width: 23px !important;
+  height: 23px !important;
+}
 
-  .vue-slider-dot {
-    width: 23px !important;
-    height: 23px !important;
-  }
+.vue-slider-parent :deep(.vue-slider-mark), .vue-slider-parent :deep(.vue-slider-dot-handle) {
+  border-width: 5px;
+  border-color: #CB2158;
+}
 
-  .vue-slider-mark,
-  .vue-slider-dot-handle {
-    border-width: 5px;
-    border-color: #CB2158;
-  }
+.vue-slider-parent :deep(.vue-slider-dot-handle:hover) {
+  border-color: #CB2158;
+  box-shadow: 0 0 0 1px #CB2158;
+}
 
-  .vue-slider-dot-handle:hover {
-    border-color: #CB2158;
-    box-shadow: 0 0 0 1px #CB2158;
-  }
+.vue-slider-parent :deep(.vue-slider-mark), .vue-slider-parent :deep(.vue-slider-mark.vue-slider-mark-active) {
+  width: 6px !important;
+  height: 6px !important;
+}
 
-  .vue-slider-mark,
-  .vue-slider-mark.vue-slider-mark-active {
-    width: 6px !important;
-    height: 6px !important;
-  }
+.vue-slider-parent :deep(.vue-slider-mark-step-active), .vue-slider-parent :deep(.vue-slider-mark:hover), .vue-slider-parent :deep(.vue-slider:hover .vue-slider-mark-step-active), .vue-slider-parent :deep(.vue-slider-mark.vue-slider-mark-active:hover) {
+  box-shadow: 0 0 0 1px #CB2158 !important;
+}
 
-  .vue-slider-mark-step-active,
-  .vue-slider-mark:hover,
-  .vue-slider:hover .vue-slider-mark-step-active,
-  .vue-slider-mark.vue-slider-mark-active:hover {
-    box-shadow: 0 0 0 1px #CB2158 !important;
-  }
-
-  .vue-slider-dot-handle-focus {
-    box-shadow: 0 0 0 5px rgba(185, 25, 47, 0.2);
-  }
+.vue-slider-parent :deep(.vue-slider-dot-handle-focus) {
+  box-shadow: 0 0 0 5px rgba(185, 25, 47, 0.2);
 }
 </style>

@@ -72,9 +72,10 @@
               alt="Card image cap"
             >
           </div>
-          <div class="collection-thumbnail-caption" v-html="collection.legende_img">
-            <!--Légende (TEST)-->
-          </div>
+          <div
+            class="collection-thumbnail-caption"
+            v-html="collection.legende_img"
+          />
         </div>
 
         <!-- Colonne 2 : metadonnées de la collections -->
@@ -830,7 +831,7 @@ export default {
     border-bottom: 1px solid #C00055;
     margin-bottom: 30px;
 
-    ::v-deep li  a {
+    :deep(li  a) {
       padding: 0 10px;
     }
   }

@@ -23,7 +23,7 @@
 
 <script>
 export default {
-  name: "Badge",
+  name: "StatusBadge",
   props: {
     classesActive: { type: String, default: "" },
     classesInactive: { type: String, default: "" },
