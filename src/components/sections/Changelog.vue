@@ -55,7 +55,7 @@
 
         :total="totalCount"
         :per-page="pageSize"
-        :current-page.sync="currentPage"
+        v-model:current-page="currentPage"
         :backend-sorting="true"
         :sort-multiple="true"
         :sort-multiple-data="sortingPriority"

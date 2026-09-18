@@ -76,7 +76,7 @@
         :data="notesList"
         :narrowed="true"
         :mobile-cards="true"
-        :selected.sync="selected"
+        v-model:selected="selected"
         class="note-table"
       >
         <!-- for admins debugging  : show NoteID
@@ -106,7 +106,7 @@
         :data="[existingNote]"
         :narrowed="true"
         :mobile-cards="true"
-        :selected.sync="selected"
+        v-model:selected="selected"
         class="note-table"
       >
         <!-- for admins debugging  : show NoteID
@@ -131,7 +131,7 @@
         :data="notesList.filter(n => n.id !== existingNote.id)"
         :narrowed="true"
         :mobile-cards="true"
-        :selected.sync="selected"
+        v-model:selected="selected"
         class="note-table"
       >
         <!-- for admins debugging  : show NoteID

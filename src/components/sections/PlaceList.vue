@@ -177,7 +177,7 @@
           backend-pagination
           :total="totalCount"
           :per-page="pageSize"
-          :current-page.sync="currentPage"
+          v-model:current-page="currentPage"
 
           :detailed="!popupMode"
           :backend-sorting="true"
@@ -187,7 +187,7 @@
           show-detail-icon
           :narrowed="true"
           :mobile-cards="true"
-          :selected.sync="selected"
+          v-model:selected="selected"
           @sort="sortPressed"
           @sorting-priority-removed="sortingPriorityRemoved"
         >

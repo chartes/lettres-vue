@@ -38,7 +38,7 @@
         show-detail-icon
         :narrowed="true"
         :mobile-cards="true"
-        :selected.sync="selected"
+        v-model:selected="selected"
         class="person-table"
       >
         <app-table-column v-slot="props" field="label" label="Nom">

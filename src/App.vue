@@ -1,6 +1,6 @@
 <template>
   <component :is="layout">
-    <router-view :layout.sync="layout" />
+    <router-view v-model:layout="layout" />
   </component>
 </template>
 

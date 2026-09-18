@@ -57,7 +57,7 @@
         backend-pagination
         :total="totalCount"
         :per-page="pageSize"
-        :current-page.sync="currentPage"
+        v-model:current-page="currentPage"
 
 
         aria-next-label="Page suivante"
@@ -81,7 +81,7 @@
 
         checkable
         checkbox-position="right"
-        :checked-rows.sync="checkedRows"
+        v-model:checked-rows="checkedRows"
         :custom-is-checked="(a, b) => { return a.id === b.id }"
 
         backend-filtering

@@ -4,7 +4,7 @@
       <app-table
         :data="data"
         :show-header="false"
-        :selected.sync="selected"
+        v-model:selected="selected"
         hoverable
         striped
       >

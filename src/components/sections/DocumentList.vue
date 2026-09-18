@@ -392,7 +392,7 @@
         backend-pagination
         :total="totalCount"
         :per-page="pageSize"
-        :current-page.sync="currentPage"
+        v-model:current-page="currentPage"
         pagination-position="both"
 
         aria-next-label="Page suivante"
