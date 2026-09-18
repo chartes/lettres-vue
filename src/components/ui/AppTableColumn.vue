@@ -3,8 +3,6 @@
 // slots with the parent table, like buefy's b-table-column did.
 export default {
   name: "AppTableColumn",
-  // sans cela, la compatibilite enveloppe render() et $slots repasse au format vue 2
-  compatConfig: { RENDER_FUNCTION: false },
   inject: ["appTable"],
   props: {
     label: { type: String, default: null },

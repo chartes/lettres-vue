@@ -48,7 +48,7 @@
 </template>
 
 <script>
-import Vue from "vue";
+import { nextTick } from "vue";
 import FieldLabel from "./FieldLabel";
 import IconPenEdit from "../../ui/icons/IconPenEdit";
 export default {
@@ -80,7 +80,7 @@ export default {
     enterEditMode() {
       this.editMode = true;
       this.enterEditModeValue = this.value;
-      Vue.nextTick(() => this.$refs.input.focus());
+      nextTick(() => this.$refs.input.focus());
     },
     exitEditMode(preventEmit = false) {
       this.editMode = false;

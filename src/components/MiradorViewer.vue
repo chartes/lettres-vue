@@ -73,9 +73,6 @@ export default {
     }
     this.reactRoot.unmount()
   },
-  async created() {
-    this.$parent.$on("refresh-viewer", await this.updateCurrentWindow);
-  },
   methods: {
     ...mapActions("layout", ["setViewerMode", "setCanvasIndex"]),
     async initialize() {

@@ -1,11 +1,12 @@
 <script>
 // Same markup and classes as buefy's b-menu-list: the label and the list are siblings, so the
 // component renders an array of nodes rather than a wrapper element.
+import { h } from "vue";
+
 import AppIcon from "./AppIcon.vue";
 
 export default {
   name: "AppMenuList",
-  functional: true,
   props: {
     label: { type: String, default: null },
     icon: { type: String, default: null },
@@ -13,28 +14,28 @@ export default {
     ariaRole: { type: String, default: "" },
     size: { type: String, default: "is-small" },
   },
-  render(createElement, context) {
-    const { label, icon, iconPack, ariaRole, size } = context.props;
-    const slots = context.slots();
+  render() {
+    const { label, icon, iconPack, ariaRole, size } = this;
+    const slots = this.$slots;
     let labelNode = null;
     if (label || slots.label) {
       let content;
       if (label) {
         content = icon
           ? [
-            createElement(AppIcon, { props: { icon, pack: iconPack, size } }),
-            createElement("span", {}, label),
+            h(AppIcon, { icon, pack: iconPack, size }),
+            h("span", {}, label),
           ]
           : label;
       } else {
-        content = slots.label;
+        content = slots.label();
       }
-      labelNode = createElement("p", { attrs: { class: "menu-label" } }, content);
+      labelNode = h("p", { class: "menu-label" }, content);
     }
-    const list = createElement(
+    const list = h(
       "ul",
-      { attrs: { class: "menu-list", role: ariaRole === "menu" ? ariaRole : null } },
-      slots.default
+      { class: "menu-list", role: ariaRole === "menu" ? ariaRole : null },
+      slots.default ? slots.default() : []
     );
     return labelNode ? [labelNode, list] : list;
   },

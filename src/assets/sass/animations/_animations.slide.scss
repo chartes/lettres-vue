@@ -2,7 +2,7 @@
 .slide-enter-active {
   transition: 1s;
 }
-.slide-enter {
+.slide-enter-from {
   transform: translate(100%, 0);
 }
 .slide-leave-to {

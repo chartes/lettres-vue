@@ -2930,16 +2930,6 @@
     semver "^7.3.4"
     strip-ansi "^6.0.0"
 
-"@vue/compat@^3.5.43":
-  version "3.5.43"
-  resolved "https://registry.yarnpkg.com/@vue/compat/-/compat-3.5.43.tgz#6ea073b84c3a11719793546af7f01ce73ec3a717"
-  integrity sha512-8oE2y/cZ89wZgezhGjnViEu6XgY2G7uRGuyyHwPNs9Gheov3Dn0oQRb03KL3eMctnpNbhqepwnLUEPo+T/pEVA==
-  dependencies:
-    "@babel/parser" "^7.29.8"
-    entities "^7.0.1"
-    estree-walker "^2.0.2"
-    source-map-js "^1.2.1"
-
 "@vue/compiler-core@3.5.43":
   version "3.5.43"
   resolved "https://registry.yarnpkg.com/@vue/compiler-core/-/compiler-core-3.5.43.tgz#ff792a8bb20d29fe2a9f013d5735d39c7808c9a5"

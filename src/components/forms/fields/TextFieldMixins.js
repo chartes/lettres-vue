@@ -1,4 +1,4 @@
-import Vue from 'vue';
+import { nextTick } from 'vue';
 
 import IconPenEdit from '../../ui/icons/IconPenEdit';
 import IconSuccess from '../../ui/icons/IconSuccess';
@@ -29,7 +29,7 @@ const TextFieldMixins = {
     enterEditMode () {
       this.editMode = true
       this.enterEditModeValue = this.value;
-      if (this.$refs.input && this.$refs.input.focus) Vue.nextTick(()=>this.$refs.input.focus())
+      if (this.$refs.input && this.$refs.input.focus) nextTick(()=>this.$refs.input.focus())
     },
     exitEditMode (preventEmit = false) {
       if (!this.editMode) return;

@@ -184,7 +184,6 @@ import AppButton from "@/components/ui/AppButton.vue";
 export default {
   name: "LayoutDefault",
   emits: ["refresh-viewer"],
-  emit: ["refresh-viewer"],
   components: { NavBar,
     /*SideBar,*/
     SearchBox,

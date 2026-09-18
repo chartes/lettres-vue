@@ -63,7 +63,7 @@
 </template>
 
 <script>
-import Vue from "vue";
+import { nextTick } from "vue";
 import EditorButton from "./EditorButton.vue";
 import TextfieldForm from "../TextfieldForm";
 import FieldLabel from "./FieldLabel";
@@ -182,7 +182,7 @@ export default {
         this.$emit("save");
         this.requireSave = false;
       }
-      Vue.nextTick(() => {
+      nextTick(() => {
         if (range) {
           //console.log('setSelection', range.index)
           this.editor.setSelection(range.index, range.length, Quill.sources.SILENT);

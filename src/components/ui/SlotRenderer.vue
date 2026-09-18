@@ -5,8 +5,6 @@ import { h } from "vue";
 
 export default {
   name: "SlotRenderer",
-  // render() est deja ecrit pour vue 3 : pas d'enveloppe de compatibilite
-  compatConfig: { RENDER_FUNCTION: false },
   props: {
     tag: { type: String, default: "div" },
     vnodes: { type: Array, default: () => [] },

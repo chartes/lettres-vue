@@ -151,11 +151,7 @@
 <script>
 import { mapState, mapActions } from "vuex";
 import WitnessWizardForm from "@/components/forms/wizards/WitnessWizardForm";
-import vuedraggable from "vuedraggable";
-
-// vuedraggable 4 est un composant vue 3 : il doit sortir du mode de compatibilite,
-// sinon ses emplacements lui reviennent au format vue 2
-const draggable = { ...vuedraggable, compatConfig: { MODE: 3 } };
+import draggable from "vuedraggable";
 
 import AppField from "@/components/ui/AppField.vue";
 import AppTag from "@/components/ui/AppTag.vue";
