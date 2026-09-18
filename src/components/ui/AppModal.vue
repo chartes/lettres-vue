@@ -103,7 +103,7 @@ export default {
   mounted() {
     if (this.isActive) this.clipScroll();
   },
-  beforeDestroy() {
+  beforeUnmount() {
     if (typeof window !== "undefined") {
       document.removeEventListener("keyup", this.onEscape);
       document.documentElement.classList.remove("is-clipped");

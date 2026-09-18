@@ -28,7 +28,7 @@
                 :value="isAllChecked"
                 :type="checkboxType"
                 :disabled="isAllUncheckable"
-                @change.native="checkAll"
+                @change="checkAll"
               />
             </th>
             <th
@@ -64,7 +64,7 @@
                 :value="isAllChecked"
                 :type="checkboxType"
                 :disabled="isAllUncheckable"
-                @change.native="checkAll"
+                @change="checkAll"
               />
             </th>
           </tr>
@@ -135,7 +135,7 @@
                   autocomplete="off"
                   :value="isRowChecked(row)"
                   :type="checkboxType"
-                  @click.native.prevent.stop="checkRow(row)"
+                  @click.prevent.stop="checkRow(row)"
                 />
               </td>
               <slot-renderer
@@ -156,7 +156,7 @@
                   autocomplete="off"
                   :value="isRowChecked(row)"
                   :type="checkboxType"
-                  @click.native.prevent.stop="checkRow(row)"
+                  @click.prevent.stop="checkRow(row)"
                 />
               </td>
             </tr>
@@ -317,7 +317,7 @@ export default {
       },
     },
   },
-  beforeDestroy() {
+  beforeUnmount() {
     clearTimeout(this.filtersTimeout);
   },
   methods: {

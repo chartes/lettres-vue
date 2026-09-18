@@ -23,7 +23,7 @@
         type="search"
         @icon-right-click="inputTerm = ''"
         @focus="$event.target.select()"
-        @keyup.native.enter="search"
+        @keyup.enter="search"
       /><!-- :lazy="true" -->
       <div>
         <a

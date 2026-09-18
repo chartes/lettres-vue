@@ -13,7 +13,7 @@
             icon-right-clickable
             @icon-right-click="placeNameWikidataInput = ''"
             @focus="$event.target.select()"
-            @keyup.native.enter="fetchWikidataItems"
+            @keyup.enter="fetchWikidataItems"
           />
           <div>
             <a

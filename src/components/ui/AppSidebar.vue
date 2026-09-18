@@ -67,7 +67,7 @@ export default {
   created() {
     if (typeof window !== "undefined") document.addEventListener("keyup", this.onEscape);
   },
-  beforeDestroy() {
+  beforeUnmount() {
     if (typeof window !== "undefined") document.removeEventListener("keyup", this.onEscape);
   },
   methods: {

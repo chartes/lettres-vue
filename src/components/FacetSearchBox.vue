@@ -62,7 +62,7 @@
               :title="tag.label"
               :class="{selected: tag.isSelected === true}"
               closable
-              @click.native="removeTag(tag)"
+              @click="removeTag(tag)"
             >
               {{ tag.label }}
             </app-tag>
@@ -79,7 +79,7 @@
               :title="tag.label"
               :class="{selected: tag.isSelected === true}"
               closable
-              @click.native="removeTag(tag)"
+              @click="removeTag(tag)"
             >
               {{ tag.label }}
             </app-tag>
@@ -96,7 +96,7 @@
               :title="tag.label"
               :class="{selected: tag.isSelected === true}"
               closable
-              @click.native="removeTag(tag)"
+              @click="removeTag(tag)"
             >
               {{ tag.label }}
             </app-tag>

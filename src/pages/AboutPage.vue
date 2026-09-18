@@ -18,7 +18,7 @@
             type="is-toggle"
             size="is-medium"
             vertical
-            @click.native="scrollToTop"
+            @click="scrollToTop"
           >
             <app-tab-item
               key="contents"
@@ -101,7 +101,7 @@ export default {
   mounted () {
     document.body.addEventListener('click', this.closeMenu)
   },
-  beforeDestroy () {
+  beforeUnmount () {
     document.body.removeEventListener('click', this.closeMenu)
   }
 }

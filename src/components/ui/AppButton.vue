@@ -5,7 +5,6 @@
     :class="[size, type, { 'is-loading': loading, 'is-fullwidth': expanded, 'is-rounded': rounded }]"
     :type="isNativeButton ? nativeType : undefined"
     v-bind="$attrs"
-    v-on="$listeners"
   >
     <app-icon
       v-if="iconLeft"

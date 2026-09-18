@@ -73,7 +73,7 @@ export default {
   mounted() {
     document.addEventListener("keyup", this.onKeyUp);
   },
-  beforeDestroy() {
+  beforeUnmount() {
     document.removeEventListener("keyup", this.onKeyUp);
   },
   methods: {

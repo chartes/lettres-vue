@@ -163,7 +163,7 @@ export default {
   mounted() {
     this.initEditor(this.$refs.editor, this.$props.initialContent);
   },
-  beforeDestroy() {
+  beforeUnmount() {
     this.deactivateEvents();
   },
   methods: {

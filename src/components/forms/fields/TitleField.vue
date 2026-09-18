@@ -74,7 +74,7 @@ export default {
   mounted() {
     this.value = this.$props.initialValue;
   },
-  beforeDestroy() {},
+  beforeUnmount() {},
   methods: {
     enterEditMode() {
       this.editMode = true;

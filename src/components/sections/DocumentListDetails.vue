@@ -104,7 +104,7 @@ export default {
   created() {
     console.log("this.witnesses ", this.$props.witnesses)
   },
-  beforeDestroy() {
+  beforeUnmount() {
     this.setViewerMode("text-mode");
   },
   computed: {

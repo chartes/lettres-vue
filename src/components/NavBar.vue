@@ -31,7 +31,7 @@
             <router-link
               :to="{ name: 'search' }"
               :class="{ 'router-link-active': isSectionActive('/search') }"
-            ><!--@click.native="clearState()"  @click.native.prevent="clearState($route.name)"-->
+            ><!--@click="clearState()"  @click.prevent="clearState($route.name)"-->
               Recherche
             </router-link>
           </li>

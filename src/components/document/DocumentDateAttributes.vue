@@ -25,7 +25,7 @@
         label-position="inside"
         :type="creationTmpIsValid !== true ? 'is-danger' : null"
         :message="creationTmpIsValid !== true ? creationTmpIsValid !== false ? creationTmpIsValid : 'Format incorrect (AAAA-MM-JJ)' : null"
-        @dblclick.native="enterEditMode"
+        @dblclick="enterEditMode"
       >
         <app-input
           v-model="creation"
@@ -34,13 +34,13 @@
           :placeholder="editMode ? '1574-12-09' : ''"
           expanded
           :disabled="!editMode"
-          @keyup.esc.native="cancelInput($event)"
+          @keyup.esc="cancelInput($event)"
         />
       </app-field>
       <app-field
         label="Étiquette"
         label-position="inside"
-        @dblclick.native="enterEditMode"
+        @dblclick="enterEditMode"
       >
         <app-input
           v-model="creationLabel"
@@ -49,7 +49,7 @@
           :placeholder="editMode ? '1574, 9 Décembre' : ''"
           expanded
           :disabled="!editMode"
-          @keyup.esc.native="cancelInput($event)"
+          @keyup.esc="cancelInput($event)"
         />
       </app-field>
       <app-field
@@ -57,7 +57,7 @@
         label-position="inside"
         :type="notAfterTmpIsValid !== true ? 'is-danger' : null"
         :message="notAfterTmpIsValid !== true ? notAfterTmpIsValid !== false ? notAfterTmpIsValid : 'Format incorrect (AAAA-MM-JJ)' : null"
-        @dblclick.native="enterEditMode"
+        @dblclick="enterEditMode"
       >
         <app-input
           v-model="creationNotAfter"
@@ -66,7 +66,7 @@
           :placeholder="editMode ? '1575-01-01' : ''"
           expanded
           :disabled="!editMode"
-          @keyup.esc.native="cancelInput($event)"
+          @keyup.esc="cancelInput($event)"
         />
       </app-field>
       <div

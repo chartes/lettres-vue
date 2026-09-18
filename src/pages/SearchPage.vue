@@ -33,7 +33,7 @@ export default {
   async created() {
     await this.performSearch();
   },
-  beforeDestroy() {
+  beforeUnmount() {
     this.$store.state.layout.showLeftSideBar = false;
   },
   methods: {

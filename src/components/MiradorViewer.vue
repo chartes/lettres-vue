@@ -66,7 +66,7 @@ export default {
   async mounted() {
     await this.initialize();
   },
-  beforeDestroy() {
+  beforeUnmount() {
     if (this.unsubscribeFitHeight) {
       this.unsubscribeFitHeight();
       window.removeEventListener("resize", this.fitHeight);

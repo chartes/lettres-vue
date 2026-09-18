@@ -22,9 +22,9 @@
         autocomplete
         field="label"
         open-on-focus
-        @click.native="getFilteredTags"
+        @click="getFilteredTags"
         @typing="getFilteredTags"
-        @keyup.esc.native="cancelInput($event)"
+        @keyup.esc="cancelInput($event)"
       />
       <div v-else>
         <app-tag-list>

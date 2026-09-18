@@ -193,7 +193,7 @@ export default {
       this.buttons[format] = false;
     });
   },
-  beforeDestroy() {
+  beforeUnmount() {
     this.deactivateEvents();
   },
   methods: {

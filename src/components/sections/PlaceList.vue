@@ -17,7 +17,7 @@
                 @icon-right-click="inputTerm=''"
                 placeholder="Paris"
                 @focus="$event.target.select()"
-                @keyup.native.enter="search"
+                @keyup.enter="search"
               />
               <div>
                 <a

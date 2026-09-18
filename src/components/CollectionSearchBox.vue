@@ -51,7 +51,7 @@
               :title="tag.title"
               :class="{selected: tag.isSelected === true}"
               closable
-              @click.native="removeTag(tag)"
+              @click="removeTag(tag)"
             >
               {{ tag.title }}
             </app-tag>

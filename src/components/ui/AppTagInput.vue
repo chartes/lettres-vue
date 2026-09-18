@@ -59,7 +59,7 @@
         @typing="onTyping"
         @focus="onFocus"
         @blur="onBlur"
-        @keydown.native="onKeydown"
+        @keydown="onKeydown"
         @select="onSelect"
       >
         <template

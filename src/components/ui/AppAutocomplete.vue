@@ -19,7 +19,7 @@
       @input="onInput"
       @focus="onFocus"
       @blur="onBlur"
-      @keydown.native="onKeydown"
+      @keydown="onKeydown"
       @icon-right-click="onRightIconClick"
     />
 
@@ -161,7 +161,7 @@ export default {
   created() {
     if (typeof window !== "undefined") document.addEventListener("click", this.onClickOutside);
   },
-  beforeDestroy() {
+  beforeUnmount() {
     if (typeof window !== "undefined") document.removeEventListener("click", this.onClickOutside);
   },
   methods: {

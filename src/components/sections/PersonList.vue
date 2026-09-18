@@ -17,7 +17,7 @@
                 @icon-right-click="inputTerm=''"
                 placeholder="Catherine de Médicis"
                 @focus="$event.target.select()"
-                @keyup.native.enter="search"
+                @keyup.enter="search"
               />
               <div>
                 <a

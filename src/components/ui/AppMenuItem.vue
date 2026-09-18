@@ -9,7 +9,6 @@
         'is-disabled': disabled,
         'icon-text': icon,
       }"
-      v-on="$listeners"
       @click="onClick"
     >
       <app-icon

@@ -12,7 +12,7 @@
       :maxlength="maxlength"
       :autocomplete="autocomplete"
       :value="value"
-      v-bind="$attrs"
+      v-bind="inputAttrs"
       v-on="inputListeners"
     >
     <textarea
@@ -22,7 +22,7 @@
       :class="[statusType, size, { 'is-rounded': rounded }]"
       :maxlength="maxlength"
       :value="value"
-      v-bind="$attrs"
+      v-bind="inputAttrs"
       v-on="inputListeners"
     />
 
@@ -32,7 +32,7 @@
       :class="{ 'is-clickable': iconClickable }"
       :icon="icon"
       :size="iconSize"
-      @click.native="iconClickable && $emit('icon-click', $event)"
+      @click="iconClickable && $emit('icon-click', $event)"
     />
     <app-icon
       v-if="iconRight"
@@ -40,7 +40,7 @@
       :class="{ 'is-clickable': iconRightClickable }"
       :icon="iconRight"
       :size="iconSize"
-      @click.native="iconRightClickable && $emit('icon-right-click', $event)"
+      @click="iconRightClickable && $emit('icon-right-click', $event)"
     />
 
     <small
@@ -102,9 +102,16 @@ export default {
         ? String(this.value).length
         : 0;
     },
+    inputAttrs() {
+      // vue 3 fait passer les ecouteurs du parent par $attrs : on enleve ceux qu'on reemet
+      const attrs = { ...this.$attrs };
+      delete attrs.onInput;
+      delete attrs.onFocus;
+      delete attrs.onBlur;
+      return attrs;
+    },
     inputListeners() {
       return {
-        ...this.$listeners,
         input: (event) => {
           this.$emit("input", event.target.value);
         },

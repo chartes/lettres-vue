@@ -193,7 +193,7 @@ export default {
     ...mapState("document", ["document", "witnesses"]),
     ...mapState("search", ["searchTerm", "documents"]),
   },
-  beforeDestroy() {
+  beforeUnmount() {
     if (this.pageBreaksElements) {
       for (let pb_element of this.pageBreaksElements) {
         pb_element.removeEventListener('click', this.showCanvas)

@@ -3,7 +3,6 @@
     <component
       :is="tag"
       v-bind="$attrs"
-      v-on="$listeners"
     >
       <slot />
     </component>

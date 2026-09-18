@@ -43,7 +43,7 @@ export default {
   created() {
     this.appTable.registerColumn(this);
   },
-  beforeDestroy() {
+  beforeUnmount() {
     this.appTable.unregisterColumn(this);
   },
   methods: {

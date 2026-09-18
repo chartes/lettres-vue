@@ -57,7 +57,7 @@ export default {
   created() {
     this.appTabs.register(this);
   },
-  beforeDestroy() {
+  beforeUnmount() {
     this.appTabs.unregister(this);
   },
   methods: {

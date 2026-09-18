@@ -7,8 +7,10 @@ import VueInputMask from './plugins/vue-Inputmask';
 import './assets/sass/main.scss'
 import './assets/css/ui-components.css'
 
-// mode de compatibilité vue 2 pendant la migration ; les options seront retirées une à une
-configureCompat({ MODE: 2 })
+// mode de compatibilité vue 2 pendant la migration ; les options sont retirées une à une
+// INSTANCE_LISTENERS : les écouteurs posés sur un composant retombent sur son élément racine,
+// comme en vue 3, et `.native` n'est plus nécessaire
+configureCompat({ MODE: 2, INSTANCE_LISTENERS: false })
 
 const app = createApp(App)
 app.use(store)

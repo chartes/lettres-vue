@@ -943,7 +943,7 @@ export default {
       console.log("watch canEdit", this.canEdit)
     },
   },
-  beforeDestroy() {
+  beforeUnmount() {
     this.setViewerMode(null);
     this.setDisplayedManifestUrl(null);
     window.removeEventListener('scroll', this.updateMiradorTopPosition);

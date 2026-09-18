@@ -12,7 +12,7 @@
         icon-right="close-circle"
         icon-right-clickable
         @icon-right-click="updatedLabel = updatedLabel ? updatedLabel === initialLabel ? '' : initialLabel : ''"
-        @keydown.ctrl.native="controlLabel($event)"
+        @keydown.ctrl="controlLabel($event)"
       />
     </app-field>
     <app-field
@@ -49,7 +49,7 @@
         icon-right="close-circle"
         icon-right-clickable
         @icon-right-click="updatedFunction = updatedFunction === initialFunction ? '' : initialFunction"
-        @keydown.ctrl.native="controlFunction($event)"
+        @keydown.ctrl="controlFunction($event)"
       />
     </app-field>
     <expanded-select
