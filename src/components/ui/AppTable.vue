@@ -257,6 +257,20 @@ export default {
     ariaPageLabel: { type: String, default: null },
     ariaCurrentLabel: { type: String, default: null },
   },
+  emits: [
+    "check",
+    "check-all",
+    "click",
+    "details-close",
+    "details-open",
+    "filters-change",
+    "select",
+    "sort",
+    "sorting-priority-removed",
+    "update:checkedRows",
+    "update:openedDetailed",
+    "update:selected",
+  ],
   data() {
     // same array as the caller's, and mutated in place: buefy did the same, and the applications
     // read it back to style the rows whose detail is open

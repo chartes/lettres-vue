@@ -67,6 +67,7 @@ export default {
     closeButtonAriaLabel: { type: String, default: null },
     destroyOnHide: { type: Boolean, default: true },
   },
+  emits: ["cancel", "close", "update:modelValue"],
   data() {
     return { isActive: this.modelValue, removed: !this.modelValue };
   },

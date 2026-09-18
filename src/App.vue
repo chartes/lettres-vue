@@ -5,6 +5,7 @@
 </template>
 
 <script>
+import { markRaw } from "vue";
 import {mapActions} from "vuex";
 import LayoutDefault from "./layouts/LayoutDefault";
 
@@ -12,7 +13,8 @@ export default {
   name: "App",
   data() {
     return {
-      layout: LayoutDefault,
+      // markRaw : une définition de composant n'a pas à devenir réactive
+      layout: markRaw(LayoutDefault),
     };
   },
   async created() {

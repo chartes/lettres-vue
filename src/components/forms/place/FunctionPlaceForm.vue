@@ -73,6 +73,7 @@ import AppInput from "@/components/ui/AppInput.vue";
 
 export default {
   name: "FunctionPlaceForm",
+  emits: ["manage-place-data"],
   emit: ["manage-place-data"],
   components: { ExpandedSelect, AppField, AppInput },
   data() {

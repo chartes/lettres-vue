@@ -122,6 +122,7 @@ export default {
     nativeAutocomplete: { type: String, default: "off" },
     removeOnKeys: { type: Array, default: () => ["Backspace"] },
   },
+  emits: ["add", "blur", "focus", "input", "remove", "typing", "update:modelValue"],
   data() {
     return { tags: Array.isArray(this.modelValue) ? this.modelValue : [], newTag: "", isFocused: false };
   },

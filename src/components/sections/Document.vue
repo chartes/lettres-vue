@@ -761,6 +761,7 @@ export default {
     docId: { required: true, type: Number },
     preview: { type: Boolean, default: false },
   },
+  emits: ["refresh-viewer"],
   data() {
     return {
       isTitleOpen: true,

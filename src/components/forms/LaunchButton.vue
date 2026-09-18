@@ -11,6 +11,7 @@
   export default {
     name: 'LaunchButton',
     props: {label: { type:String,  required: true, default: 'button'}},
+    emits: ['click'],
     methods: {
       clickHandler () {
         this.$el.blur()

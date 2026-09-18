@@ -27,6 +27,7 @@ export default {
     rounded: { type: Boolean, default: false },
     lazy: { type: Boolean, default: false },
   },
+  emits: ["error", "load"],
   methods: {
     onLoad(event) {
       this.$emit("load", event);

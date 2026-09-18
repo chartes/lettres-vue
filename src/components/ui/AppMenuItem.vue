@@ -57,6 +57,7 @@ export default {
     ariaRole: { type: String, default: "" },
     size: { type: String, default: "is-small" },
   },
+  emits: ["update:expanded"],
   data() {
     return { isActive: this.active, isExpanded: this.expanded };
   },

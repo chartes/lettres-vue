@@ -62,6 +62,7 @@ export default {
     tabulationIndex: { type: Number, default: null },
     initialValue: { type: String, default: null },
   },
+  emits: ["changed"],
   data() {
     return {
       editMode: false,

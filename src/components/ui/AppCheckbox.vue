@@ -46,6 +46,7 @@ export default {
     trueValue: { type: [String, Number, Boolean, Function, Object, Array], default: true },
     falseValue: { type: [String, Number, Boolean, Function, Object, Array], default: false },
   },
+  emits: ["input", "update:modelValue"],
   data() {
     return { checked: this.modelValue };
   },

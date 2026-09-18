@@ -134,6 +134,7 @@ import AppNumberInput from "@/components/ui/AppNumberInput.vue";
 
 export default {
   name: "ManifestCreationForm",
+  emits: ["manage-manifest-data"],
   components: { SimpleManifestCarousel, AppButton, AppField, AppSkeleton, AppImage, AppNumberInput },
   emit: ["manage-manifest-data"],
   data() {

@@ -79,6 +79,7 @@ export default {
     loading: { type: Boolean, default: false },
     rounded: { type: Boolean, default: false },
   },
+  emits: ["blur", "focus", "icon-click", "icon-right-click", "input", "update:modelValue"],
   data() {
     return { isFocused: false };
   },

@@ -73,6 +73,7 @@ import AppInput from "@/components/ui/AppInput.vue";
 
 export default {
   name: "FunctionPersonForm",
+  emits: ["manage-person-data"],
   emit: ["manage-person-data"],
   components: { ExpandedSelect, AppField, AppInput },
   data() {

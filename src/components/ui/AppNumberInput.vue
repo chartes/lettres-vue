@@ -93,6 +93,7 @@ export default {
     expanded: { type: Boolean, default: false },
     placeholder: { type: [Number, String], default: null },
   },
+  emits: ["blur", "focus", "input", "update:modelValue"],
   data() {
     return { currentValue: this.modelValue };
   },

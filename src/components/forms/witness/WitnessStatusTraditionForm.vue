@@ -44,6 +44,7 @@ import AppSelect from "@/components/ui/AppSelect.vue";
 
 export default {
   name: "WitnessStatusTraditionForm",
+  emits: ["manage-witness-data"],
   components: { AppField, AppSelect },
   emit: ["manage-witness-data"],
   data() {

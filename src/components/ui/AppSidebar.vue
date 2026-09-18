@@ -48,6 +48,7 @@ export default {
     canCancel: { type: [Array, Boolean], default: () => ["escape", "outside"] },
     onCancel: { type: Function, default: () => {} },
   },
+  emits: ["close", "update:open"],
   data() {
     return { isOpen: this.open, transitionName: this.open ? "slide-next" : "slide-prev" };
   },

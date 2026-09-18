@@ -18,6 +18,7 @@ export default {
     label: {type: String, required: true},
     loading: {type: Boolean, required: false},
   },
+  emits: ["click"],
   methods: {
     click(evt) {
       this.$emit('click', evt);

@@ -103,6 +103,7 @@ export default {
     startIndex: { type: Number, default: 0 },
     displayPreview: { type: Boolean, default: false },
   },
+  emits: ["manage-manifest-data"],
   data() {
     return {
       index: this.startIndex,

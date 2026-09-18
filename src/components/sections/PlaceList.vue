@@ -525,6 +525,7 @@ export default {
   props: {
     popupMode: { type: Boolean, default: true },
   },
+  emits: ["manage-place-data"],
   emit: ["manage-place-data"],
   data() {
     let inputTerm = null;

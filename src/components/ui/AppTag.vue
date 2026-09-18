@@ -62,6 +62,7 @@ export default {
     tabstop: { type: Boolean, default: true },
     ariaCloseLabel: { type: String, default: null },
   },
+  emits: ["click", "close"],
   methods: {
     close(event) {
       if (this.disabled) return;

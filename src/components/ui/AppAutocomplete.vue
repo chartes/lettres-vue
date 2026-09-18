@@ -115,6 +115,7 @@ export default {
     groupField: { type: String, default: null },
     groupOptions: { type: String, default: null },
   },
+  emits: ["blur", "focus", "icon-right-click", "input", "select", "typing", "update:modelValue"],
   data() {
     return { inputValue: this.modelValue, isActive: false, hovered: null, isListInViewport: true };
   },

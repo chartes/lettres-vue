@@ -83,6 +83,7 @@
         default: 'normal'
       }
     },
+    emits: ['changed'],
     computed: {
       saveButtonClass () {
         switch (this.status) {

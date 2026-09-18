@@ -53,6 +53,7 @@ export default {
     loading: { type: Boolean, default: false },
     rounded: { type: Boolean, default: false },
   },
+  emits: ["blur", "focus", "input", "update:modelValue"],
   data() {
     return { selected: this.modelValue };
   },

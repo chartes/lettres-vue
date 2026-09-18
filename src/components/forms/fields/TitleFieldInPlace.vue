@@ -107,7 +107,7 @@ export default {
       type: String,
     }
   },
-  emits: ["refresh-title", "save-title"],
+  emits: ["refresh-title", "save-title", "add-note", "changed"],
   mounted() {
     console.log("TitleFieldInPlace mounted this.$props.initialValue", this.$props.initialValue)
     this.value = this.$props.initialValue

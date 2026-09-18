@@ -520,6 +520,7 @@ export default {
   props: {
     popupMode: { type: Boolean, default: true },
   },
+  emits: ["manage-person-data"],
   emit: ["manage-person-data"],
   data() {
     let inputTerm = null;

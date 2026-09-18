@@ -46,6 +46,7 @@ export default {
     tabindex: { type: Number, default: null },
     disabled: { type: Boolean, default: false },
   },
+  emits: ["input"],
   methods: {
     updateField() {
       this.$emit("input", this.$refs.field.value);

@@ -98,7 +98,20 @@ export default {
     },
     options: { type: Object, default: () => {} },
   },
-  emits: ["add-place", "add-person", "add-note", "on-keyup-escape", "refresh-title", "refresh-transcription", "refresh-address", "refresh-argument", "save"],
+  emits: [
+    "add-place",
+    "add-person",
+    "add-note",
+    "on-keyup-escape",
+    "refresh-title",
+    "refresh-transcription",
+    "refresh-address",
+    "refresh-argument",
+    "save",
+    "input",
+    "on-keyup-enter",
+    "update:modelValue",
+  ],
   data() {
     return {
       debug: false,

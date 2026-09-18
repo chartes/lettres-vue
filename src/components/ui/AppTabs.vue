@@ -66,6 +66,7 @@ export default {
     expanded: { type: Boolean, default: false },
     destroyOnHide: { type: Boolean, default: false },
   },
+  emits: ["input", "update:modelValue"],
   data() {
     return { items: [], activeId: this.modelValue };
   },

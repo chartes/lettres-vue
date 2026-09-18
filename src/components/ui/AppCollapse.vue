@@ -48,6 +48,7 @@ export default {
     ariaId: { type: String, default: "" },
     position: { type: String, default: "is-top" },
   },
+  emits: ["close", "open", "update:open"],
   data() {
     return { isOpen: this.open };
   },
