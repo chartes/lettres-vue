@@ -20,6 +20,18 @@
               width="40px"
             />
             <th
+              v-if="checkable && checkboxPosition === 'left'"
+              class="checkbox-cell"
+            >
+              <app-checkbox
+                autocomplete="off"
+                :value="isAllChecked"
+                :type="checkboxType"
+                :disabled="isAllUncheckable"
+                @change.native="checkAll"
+              />
+            </th>
+            <th
               v-for="(column, index) in visibleColumns"
               :key="`header-${index}`"
               draggable="false"
@@ -43,15 +55,62 @@
                 </template>
               </div>
             </th>
+            <th
+              v-if="checkable && checkboxPosition === 'right'"
+              class="checkbox-cell"
+            >
+              <app-checkbox
+                autocomplete="off"
+                :value="isAllChecked"
+                :type="checkboxType"
+                :disabled="isAllUncheckable"
+                @change.native="checkAll"
+              />
+            </th>
+          </tr>
+
+          <tr v-if="hasSearchableColumns">
+            <th
+              v-if="showDetailRowIcon"
+              width="40px"
+            />
+            <th
+              v-if="checkable && checkboxPosition === 'left'"
+            />
+            <th
+              v-for="(column, index) in visibleColumns"
+              :key="`searchable-${index}`"
+              v-bind="column.thAttrs(column)"
+              :style="column.thStyle"
+            >
+              <div
+                class="th-wrap"
+                :style="column.thWrapStyle"
+              >
+                <slot-renderer
+                  v-if="column.searchable && column.$scopedSlots.searchable"
+                  tag="span"
+                  :vnodes="column.$scopedSlots.searchable({ column, filters })"
+                />
+                <app-input
+                  v-else-if="column.searchable"
+                  v-model="filters[column.field]"
+                  :type="column.numeric ? 'number' : 'text'"
+                />
+              </div>
+            </th>
+            <th
+              v-if="checkable && checkboxPosition === 'right'"
+            />
           </tr>
         </thead>
 
         <tbody>
-          <template v-for="(row, index) in data">
+          <template v-for="(row, index) in visibleData">
             <tr
               :key="rowKey(row, index)"
               draggable="false"
-              :class="[rowClass(row, index), { 'is-selected': isRowSelected(row) }]"
+              :class="[rowClass(row, index), { 'is-selected': isRowSelected(row), 'is-checked': isRowChecked(row) }]"
               @click="selectRow(row, index)"
             >
               <td
@@ -68,6 +127,17 @@
                   />
                 </a>
               </td>
+              <td
+                v-if="checkable && checkboxPosition === 'left'"
+                class="checkbox-cell"
+              >
+                <app-checkbox
+                  autocomplete="off"
+                  :value="isRowChecked(row)"
+                  :type="checkboxType"
+                  @click.native.prevent.stop="checkRow(row)"
+                />
+              </td>
               <slot-renderer
                 v-for="(column, colindex) in visibleColumns"
                 :key="`cell-${index}-${colindex}`"
@@ -78,6 +148,17 @@
                 :data-label="column.label"
                 :vnodes="cellVNodes(column, row, index, colindex)"
               />
+              <td
+                v-if="checkable && checkboxPosition === 'right'"
+                class="checkbox-cell"
+              >
+                <app-checkbox
+                  autocomplete="off"
+                  :value="isRowChecked(row)"
+                  :type="checkboxType"
+                  @click.native.prevent.stop="checkRow(row)"
+                />
+              </td>
             </tr>
 
             <tr
@@ -98,7 +179,7 @@
           </template>
 
           <tr
-            v-if="!data.length"
+            v-if="!visibleData.length"
             class="is-empty"
           >
             <td :colspan="columnCount">
@@ -108,6 +189,16 @@
         </tbody>
       </table>
     </div>
+
+    <div
+      v-if="checkable && $slots['bottom-left']"
+      class="top level"
+    >
+      <div class="level-left">
+        <slot name="bottom-left" />
+      </div>
+      <div class="level-right" />
+    </div>
   </div>
 </template>
 
@@ -116,12 +207,14 @@
 // app-table-column, detail rows, row selection, sorting handled by the caller (backend sorting).
 // Buefy's pagination, checkable rows, searchable columns, column dragging and built-in sorting
 // are left out: the application draws its own pagination and sort controls.
+import AppCheckbox from "./AppCheckbox.vue";
 import AppIcon from "./AppIcon.vue";
+import AppInput from "./AppInput.vue";
 import SlotRenderer from "./SlotRenderer.vue";
 
 export default {
   name: "AppTable",
-  components: { AppIcon, SlotRenderer },
+  components: { AppCheckbox, AppIcon, AppInput, SlotRenderer },
   provide() {
     return { appTable: this };
   },
@@ -145,6 +238,13 @@ export default {
     sortMultipleData: { type: Array, default: () => [] },
     defaultSortDirection: { type: String, default: "asc" },
     mobileCards: { type: Boolean, default: true },
+    checkable: { type: Boolean, default: false },
+    checkboxPosition: { type: String, default: "left" },
+    checkboxType: { type: String, default: "is-primary" },
+    checkedRows: { type: Array, default: () => [] },
+    customIsChecked: { type: Function, default: null },
+    backendFiltering: { type: Boolean, default: false },
+    debounceSearch: { type: Number, default: null },
     // pagination is drawn by the application itself; these are accepted so that they do not end up
     // as attributes on the root element
     paginated: { type: Boolean, default: false },
@@ -161,7 +261,15 @@ export default {
   data() {
     // same array as the caller's, and mutated in place: buefy did the same, and the applications
     // read it back to style the rows whose detail is open
-    return { columns: [], visibleDetails: this.openedDetailed, currentSortColumn: null, isAsc: true };
+    return {
+      columns: [],
+      visibleDetails: this.openedDetailed,
+      currentSortColumn: null,
+      isAsc: true,
+      filters: {},
+      filtersTimeout: null,
+      rowsChecked: this.checkedRows,
+    };
   },
   computed: {
     visibleColumns() {
@@ -171,13 +279,47 @@ export default {
       return this.detailed && this.showDetailIcon;
     },
     columnCount() {
-      return this.visibleColumns.length + (this.showDetailRowIcon ? 1 : 0);
+      return this.visibleColumns.length + (this.showDetailRowIcon ? 1 : 0) + (this.checkable ? 1 : 0);
+    },
+    hasSearchableColumns() {
+      return this.columns.some((column) => column.searchable);
+    },
+    visibleData() {
+      // the filter row narrows the rows down, unless filtering is left to the api
+      if (!this.hasSearchableColumns || this.backendFiltering) return this.data;
+      return this.data.filter((row) => this.matchesFilters(row));
+    },
+    isAllChecked() {
+      const checkable = this.visibleData;
+      if (!checkable.length) return false;
+      return checkable.every((row) => this.isRowChecked(row));
+    },
+    isAllUncheckable() {
+      return this.visibleData.length === 0;
     },
   },
   watch: {
     openedDetailed(value) {
       this.visibleDetails = value;
     },
+    checkedRows(value) {
+      this.rowsChecked = value;
+    },
+    filters: {
+      deep: true,
+      handler(value) {
+        if (!this.backendFiltering) return;
+        if (!this.debounceSearch) {
+          this.$emit("filters-change", value);
+          return;
+        }
+        clearTimeout(this.filtersTimeout);
+        this.filtersTimeout = setTimeout(() => this.$emit("filters-change", value), this.debounceSearch);
+      },
+    },
+  },
+  beforeDestroy() {
+    clearTimeout(this.filtersTimeout);
   },
   methods: {
     registerColumn(column) {
@@ -220,6 +362,51 @@ export default {
       if (this.selected === row) return;
       this.$emit("select", row, this.selected);
       this.$emit("update:selected", row);
+    },
+    matchesFilters(row) {
+      return Object.keys(this.filters).every((field) => {
+        const input = this.filters[field];
+        if (!input) return true;
+        const value = row[field];
+        if (value === null || value === undefined) return false;
+        if (Number.isInteger(value)) return value === Number(input);
+        const pattern = new RegExp(String(input).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i");
+        if (Array.isArray(value)) return value.some((item) => pattern.test(item));
+        return pattern.test(value);
+      });
+    },
+    isRowChecked(row) {
+      if (this.customIsChecked) return this.rowsChecked.some((checked) => this.customIsChecked(checked, row));
+      return this.rowsChecked.includes(row);
+    },
+    checkRow(row) {
+      if (this.isRowChecked(row)) {
+        const index = this.rowsChecked.findIndex((checked) => (this.customIsChecked
+          ? this.customIsChecked(checked, row)
+          : checked === row));
+        this.rowsChecked.splice(index, 1);
+      } else {
+        this.rowsChecked.push(row);
+      }
+      this.$emit("check", this.rowsChecked, row);
+      this.$emit("update:checkedRows", this.rowsChecked);
+    },
+    checkAll() {
+      const allChecked = this.isAllChecked;
+      this.visibleData.forEach((row) => {
+        if (this.isRowChecked(row)) this.checkRowSilently(row, false);
+        if (!allChecked) this.checkRowSilently(row, true);
+      });
+      this.$emit("check", this.rowsChecked);
+      this.$emit("check-all", this.rowsChecked);
+      this.$emit("update:checkedRows", this.rowsChecked);
+    },
+    checkRowSilently(row, checked) {
+      const index = this.rowsChecked.findIndex((item) => (this.customIsChecked
+        ? this.customIsChecked(item, row)
+        : item === row));
+      if (checked && index < 0) this.rowsChecked.push(row);
+      if (!checked && index >= 0) this.rowsChecked.splice(index, 1);
     },
     sort(column, event) {
       if (!column || !column.sortable) return;

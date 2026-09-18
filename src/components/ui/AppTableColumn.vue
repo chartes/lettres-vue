@@ -11,6 +11,7 @@ export default {
     numeric: { type: Boolean, default: false },
     centered: { type: Boolean, default: false },
     sortable: { type: Boolean, default: false },
+    searchable: { type: Boolean, default: false },
     visible: { type: Boolean, default: true },
     headerClass: { type: String, default: null },
     headerSelectable: { type: Boolean, default: false },

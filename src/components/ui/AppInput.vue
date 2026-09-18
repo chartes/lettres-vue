@@ -61,8 +61,8 @@ import AppIcon from "./AppIcon.vue";
 export default {
   name: "AppInput",
   components: { AppIcon },
-  inheritAttrs: false,
   inject: { appField: { default: null } },
+  inheritAttrs: false,
   model: { prop: "value", event: "input" },
   props: {
     value: { type: [Number, String], default: null },

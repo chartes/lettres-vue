@@ -40,8 +40,8 @@
 // Same markup and classes as buefy's b-select, without the left icon, which is unused here.
 export default {
   name: "AppSelect",
-  inheritAttrs: false,
   inject: { appField: { default: null } },
+  inheritAttrs: false,
   model: { prop: "value", event: "input" },
   props: {
     value: { type: [String, Number, Boolean, Object, Array, Function], default: null },

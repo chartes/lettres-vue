@@ -3,7 +3,7 @@
     <div class="collection-interactive-card">
       <div class="collection-card-header row is-flex">
         <div class="parent-collection-title">
-          <!--<span v-if="!editMode">-->
+          
           <router-link
             :to="{ name: 'collection', params: { collectionId: findRoot(collectionId).id } }"
           >
@@ -11,137 +11,6 @@
             {{ findRoot(collectionId).title }}
           </router-link>
         </div>
-
-        <!--</span>
-        <span v-else>
-          <div class="field has-addons">
-            <div class="control">
-              <input
-                v-model="collection.title"
-                class="input collection-card__title-input"
-                type="text"
-                placeholder="Titre de la collection"
-              >
-            </div>
-            <div class="control">
-              <a
-                class="button is-primary"
-                :class="saving === 'loading' ? 'is-loading' : ''"
-                @click.stop="save"
-              >
-                <save-button-icon />
-              </a>
-            </div>
-            <router-link
-              tag="button"
-              class="button control ml-2 is-primary"
-              :to="{ name: 'collection', params: { collectionId: collection.id } }"
-            ><i class="fas fa-arrow-right" /></router-link>
-=======
-  <div class="collection-card card">
-    <div class="card-content">
-      <div class="container">
-        <div class="row is-flex is-justify-content-space-between mb-4">
-          <div class="col-5">
-            <span class="title">
-              <router-link
-                :to="{ name: 'collection', params: { collectionId: findRoot(collectionId).id } }"
-                class="collection_title mt-3 mb-5"
-              >
-<<<<<<< HEAD
-                {{ findRoot(collectionId).title }}
-              </router-link>
-            </span>
-          </div>
-          <div class="col-5">
-            <app-button
-              class="TOC-button ml-auto is-small"
-              @click="showHierarchy = !showHierarchy"
-            >
-              SOMMAIRE
-            </app-button>
-            <b-sidebar
-              v-model="showHierarchy"
-              position="fixed"
-              :right="true"
-              :fullheight="true"
-              class="m-3"
-              style="width: 500px"
-            >
-              <div class="m-3">
-                <p class="menu-label">
-                  SOMMAIRE
-                </p>
-                <collection-hierarchy
-                  :collection-id="collectionId"
-=======
-                <router-link
-                  :to="{ name: 'collection', params: { collectionId: collection.id } }"
-                  class="mt-3 mb-5 collection_title"
-                >
-                  {{ collection.title }}
-                </router-link>
-              </span>
-              <span v-else>
-                <div class="field has-addons">
-                  <div class="control">
-                    <input
-                      v-model="collection.title"
-                      class="input collection-card__title-input"
-                      :class="{'input--error':!collection.title}"
-                      type="text"
-                      :initial-value="collection.title"
-                      required
-                    >
-                  </div>
-                  <div class="control">
-                    <a
-                      type="submit"
-                      :disabled="!collection.title"
-                      class="button is-primary"
-                      :class="saving === 'loading' ? 'is-loading' : ''"
-                      @click.stop="save"
-                    >
-                      <save-button-icon />
-                    </a>
-                  </div>
-                  <div>
-                    <collection-deletion
-                      v-if="current_user && current_user.isAdmin"
-                      :collection-id="collectionId"
-                    />
-                  </div>
-                </div>
-              </span>
-              <p
-                v-if="!editMode || collection.title === 'Non triées'"
-                class="mt-3"
-              >
-                <span
-                  v-html="collection.description"
-                />
-                <span>({{ collection.documentCount }} documents)</span>
-              </p>
-              <p
-                v-else
-                class="mt-3"
-              >
-                <title-field-in-place
-                  :tabulation-index="0"
-                  label="Titre"
-                  name="title"
-                  not-set="Non renseigné"
-                  :initial-value="collection.description"
-                  :editable="true"
-                  :formats="descriptionFormats"
-                  @changed="saveDescription"
->>>>>>> upstream/dev
-                />
-              </div>
-            </b-sidebar>
->>>>>>> upstream/dev
-          </div>
-        </span>-->
 
         <div class="collection-actions central-column is-flex">
           <!-- Nouvelle sous-collection -->
@@ -157,16 +26,7 @@
               @click="navigate"
             />
           </router-link>
-          <!-- RTE-type save button
-          <button
-            v-if="editModeEnabled"
-            class="argument__save button is-small"
-            :class="saveButtonClass"
-            :disabled="status === 'disabled'"
-            @click="save"
-          >
-            <component :is="saveButtonIcon" />
-          </button>-->
+          
           <div class="is-flex">
             <div
               v-if="editModeEnabled"
@@ -231,11 +91,7 @@
             </router-link>
           </span>
           <div v-else>
-            <!-- Button left to title
-            <span
-              :class="editModeEnabled ? 'edit-btn-closed' : 'edit-btn'"
-              @click="enterEditMode"
-            />-->
+            
             <div
               v-if="!editModeEnabled"
             >
@@ -259,18 +115,7 @@
                 :initial-value="collection.title"
                 @keyup.esc="enterEditMode"
               >
-              <!-- original save button next to title
-              <div class="control">
-                <a
-                  type="submit"
-                  :disabled="!collection.title"
-                  class="button is-primary"
-                  :class="saving === 'loading' ? 'is-loading' : ''"
-                  @click.stop="save"
-                >
-                  <save-button-icon />
-                </a>
-              </div>-->
+              
             </div>
           </div>
 
@@ -282,10 +127,7 @@
 
           <!-- Description de la collection -->
           <div class="collection-description">
-            <!--<span
-              :class="editModeEnabled ? 'edit-btn-closed' : 'edit-btn'"
-              @click="enterEditMode"
-            />-->
+            
             <p v-if="!editMode || !editModeEnabled || collection.title === 'Non triées' ">
               <span v-html="collection.description" />
             </p>
@@ -298,26 +140,9 @@
                 @changed="saveDescription"
                 @on-keyup-escape="cancelInput($event)"
               >
-                <!--<button
-                  class="button is-small"
-                  :class="saveButtonClass"
-                  :disabled="status === 'disabled'"
-                  @click="saveDescription"
-                >
-                  <component :is="saveButtonIcon" />
-                </button>-->
+                
               </rich-text-editor>
-              <!-- original TitleFieldInPlace for description
-              <title-field-in-place
-                :tabulation-index="0"
-                label="Titre"
-                name="title"
-                not-set="Non renseigné"
-                :initial-value="collection.description"
-                :editable="true"
-                :formats="descriptionFormats"
-                @changed="saveDescription"
-              />-->
+              
             </p>
           </div>
           <!-- Responsables scientifiques de la collection (collection racine seulement) -->
@@ -365,27 +190,7 @@
           </div>
         </div>
 
-        <!-- not in Carine code {{ error.title }}
-        <router-link
-          tag="button"
-          class="button control ml-2 is-primary"
-          :to="{ name: 'collection', params: { collectionId: collection.id } }"
-        ><i class="fas fa-arrow-right" /></router-link>
-      </div>-->
-        <!--<div class="control">
-          <app-field label="Curator">
-            <select @change="updateCuratorId">
-              <option :value="collection.admin.id">{{ collection.admin.username }}</option>
-              <option
-                v-for="option in users.filter((u) => u.isAdmin === true && u.id !== collection.admin.id)"
-                :key="option.id"
-                :value="option.id"
-              >
-                {{ option.username }}
-              </option>
-            </select>
-          </app-field>
-        </div>-->
+        
 
         <!-- Colonne 3 : Sommaire -->
         <div class="column toc-column">
@@ -405,115 +210,7 @@
         </div>
       </div>
 
-      <!--Carine code <div class="control">
-        <a
-          @click.stop="save"
-          class="button is-primary"
-          :class="saving === 'loading' ? 'is-loading' : ''"
-        >
-          <save-button-icon />
-        </a>
-      </div>
-      <div class="control">
-        <a
-          @click.stop="deleteCollectionUI"
-          class="button is-primary"
-          :class="deleting === 'loading' ? 'is-loading' : ''"
-        >
-          <delete-button-icon :status="deleting === 'error' ? 'error' : deleting === 'normal' ? 'normal' : ''" />
-        </a>
-      </div>
-    </div>
-  </span>
-  </span>-->
-      <!--<div class="columns is-vcentered">
-        <img
-          id="card_image"
-          class="card-img-left m-6 is-inline-block is-rounded"
-          :src="getImgUrl(collectionId)"
-          alt="Card image cap"
-        >
-        <div class="column">
-          <div class="card-content">
-            <div class="is-flex is-justify-content-space-between mb-4">
-              <span class="title is-flex is-justify-content-space-between">
-                <span v-if="!editMode">
-                  <router-link
-                    :to="{ name: 'collection', params: { collectionId: collection.id } }"
-                    class="mt-3 mb-5"
-                  >
-                    {{ collection.title }}
-                  </router-link>
-                </span>
-                <span v-else>
-                  <div class="field has-addons">
-                    <div class="control">
-                      <input
-                        v-model="collection.title"
-                        class="input collection-card__title-input"
-                        type="text"
-                        placeholder="Titre de la collection"
-                      >
-                    </div>
-                    <div class="control">
-                      <a
-                        class="button is-primary"
-                        :class="saving === 'loading' ? 'is-loading' : ''"
-                        @click.stop="save"
-                      >
-                        <save-button-icon />
-                      </a>
-                    </div>
-                    <router-link
-                      tag="button"
-                      class="button control ml-2 is-primary"
-                      :to="{ name: 'collection', params: { collectionId: collection.id } }"
-                    ><i class="fas fa-arrow-right" /></router-link>
-                  </div>
-                  <div class="control">
-                    <app-field label="Curator">
-                      <select @change="updateCuratorId">
-                        <option :value="collection.admin.id">{{ collection.admin.username }}</option>
-                        <option
-                          v-for="option in users.filter((u) => u.isAdmin === true && u.id !== collection.admin.id)"
-                          :key="option.id"
-                          :value="option.id"
-                        >
-                          {{ option.username }}
-                        </option>
-                      </select>
-                    </app-field>
-                  </div>
-                </span>
-              </span>
-            </div>
-
-            <div class="collection-dates">
-              <u>Dates :</u> {{ collection.dateMin || "..." }} -
-              {{ collection.dateMax || "..." }}
-            </div>
-
-            <p v-if="!editMode">
-              <span v-html="collection.description" /> ({{
-                collection.documentCount
-              }}
-              documents)
-            </p>
-            <p v-else>
-              <title-field-in-place
-                :tabulation-index="0"
-                label="Titre"
-                name="title"
-                not-set="Non renseigné"
-                :initial-value="collection.description"
-                :editable="true"
-                :formats="descriptionFormats"
-                @changed="saveDescription"
-              />
-            </p>
-          </div>
-        </div>
-      </div>-->
+      
 
       <footer class="card-footer is-flex is-justify-content-end" />
     </div>

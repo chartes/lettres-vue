@@ -48,7 +48,7 @@
       </div>
     </div>
     <div class="result-container">
-      <b-table
+      <app-table
         ref="multiSortTable"
         class="locks-table"
         :data="data"
@@ -111,7 +111,7 @@
             :preview="true"
           />-->
         </template>
-        <b-table-column
+        <app-table-column
           field="id"
           label="Lettre"
           sortable
@@ -119,7 +119,7 @@
           searchable
         >
           <!--<template #searchable>
-            <b-taginput
+            <app-tag-input
               v-model="tags"
               :data="filteredTags"
               autocomplete
@@ -132,7 +132,7 @@
               <template #selected="props">
                 {{ props.tags }}
               </template>
-            </b-taginput>
+            </app-tag-input>
          </template>-->
 
           <template #header="{ column }">
@@ -168,8 +168,8 @@
               :preview="true"
             />
           </template>
-        </b-table-column>
-        <b-table-column
+        </app-table-column>
+        <app-table-column
           field="collections"
           label="Collection(s)"
           sortable
@@ -208,8 +208,8 @@
               v-html="collection.title"
             />
           </template>
-        </b-table-column>
-        <b-table-column
+        </app-table-column>
+        <app-table-column
           field="username"
           label="User name"
           :sortable="current_user.isAdmin"
@@ -243,8 +243,8 @@
           <template #default="props">
             <span v-html="props.row.username" />
           </template>
-        </b-table-column>
-        <b-table-column
+        </app-table-column>
+        <app-table-column
           field="description"
           label="Description"
           sortable
@@ -278,8 +278,8 @@
           <template #default="props">
             <span v-html="props.row.description" />
           </template>
-        </b-table-column>
-        <b-table-column
+        </app-table-column>
+        <app-table-column
           field="event_date"
           label="Date"
           sortable
@@ -316,8 +316,8 @@
               v-html="new Date(props.row.event_date).toLocaleDateString()"
             />
           </template>
-        </b-table-column>
-        <b-table-column
+        </app-table-column>
+        <app-table-column
           field="expiration_date"
           label="Expire"
           sortable
@@ -360,8 +360,8 @@
               v-html="new Date(props.row.expiration_date).toLocaleDateString()"
             />
           </template>
-        </b-table-column>
-      </b-table>
+        </app-table-column>
+      </app-table>
       <lock-form
         v-if="withStatus && lockEditMode && status"
         :doc-id="checkedRows[0].docId"
@@ -427,15 +427,16 @@ import Document from "@/components/sections/Document.vue";
 import DocumentListDetails from "@/components/sections/DocumentListDetails.vue";
 import PageTitle from "@/components/ui/PageTitle";
 
+import AppTable from "@/components/ui/AppTable.vue";
+import AppTableColumn from "@/components/ui/AppTableColumn.vue";
+
 export default {
   name: "LocksPage",
-  components: {
-    DocumentListDetails,
+  components: { DocumentListDetails,
 
     DocumentTagBar,
     LockForm,
-    PageTitle,
-  },//Document,
+    PageTitle, AppTable, AppTableColumn },//Document,
   data() {
     return {
       lockEditMode: false,

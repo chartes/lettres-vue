@@ -8,9 +8,11 @@
     @keydown.prevent.space="$refs.label.click()"
   >
     <input
+      :id="inputId"
       ref="input"
       v-model="checked"
       type="checkbox"
+      :autocomplete="autocomplete"
       :disabled="disabled"
       :required="required"
       :name="name"
@@ -34,10 +36,12 @@ export default {
   model: { prop: "value", event: "input" },
   props: {
     value: { type: [String, Number, Boolean, Function, Object, Array], default: null },
-    nativeValue: { type: [String, Number, Boolean, Function, Object, Array], default: null },
+    nativeValue: { type: [String, Number, Boolean, Function, Object, Array], default: undefined },
     type: { type: String, default: null },
     size: { type: String, default: null },
     name: { type: String, default: null },
+    inputId: { type: String, default: "" },
+    autocomplete: { type: String, default: "on" },
     disabled: { type: Boolean, default: false },
     required: { type: Boolean, default: false },
     trueValue: { type: [String, Number, Boolean, Function, Object, Array], default: true },

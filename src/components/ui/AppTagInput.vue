@@ -47,6 +47,7 @@
         :icon="icon"
         :maxlength="maxlength"
         :has-counter="false"
+        :autocomplete="nativeAutocomplete"
         :size="size"
         :disabled="disabled"
         :loading="loading"
@@ -118,6 +119,7 @@ export default {
     groupField: { type: String, default: null },
     groupOptions: { type: String, default: null },
     confirmKeys: { type: Array, default: () => [",", "Tab", "Enter"] },
+    nativeAutocomplete: { type: String, default: "off" },
     removeOnKeys: { type: Array, default: () => ["Backspace"] },
   },
   data() {

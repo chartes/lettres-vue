@@ -13,6 +13,8 @@
       :icon-right="rightIcon"
       :icon-right-clickable="clearable || iconRightClickable"
       :maxlength="maxlength"
+      :autocomplete="autocomplete || 'off'"
+      :aria-autocomplete="keepFirst ? 'both' : 'list'"
       v-bind="$attrs"
       @input="onInput"
       @focus="onFocus"
@@ -108,6 +110,8 @@ export default {
     keepOpen: { type: Boolean, default: false },
     maxHeight: { type: [String, Number], default: null },
     dropdownPosition: { type: String, default: "auto" },
+    autocomplete: { type: String, default: null },
+    confirmKeys: { type: Array, default: () => ["Tab", "Enter"] },
     groupField: { type: String, default: null },
     groupOptions: { type: String, default: null },
   },
@@ -193,16 +197,18 @@ export default {
       this.$emit("icon-right-click", event);
     },
     onKeydown(event) {
-      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      const key = event.key;
+      if (key === "ArrowDown" || key === "ArrowUp") {
         event.preventDefault();
-        this.moveHovered(event.key === "ArrowDown" ? 1 : -1);
-      } else if (event.key === "Enter") {
-        if (this.hovered) {
-          event.preventDefault();
-          this.select(this.hovered);
-        }
-      } else if (event.key === "Escape" || event.key === "Tab") {
-        this.isActive = false;
+        this.moveHovered(key === "ArrowDown" ? 1 : -1);
+        return;
+      }
+      // same keys as buefy: Enter never submits the form, Escape and Tab close the list
+      if (key === "Enter") event.preventDefault();
+      if (key === "Escape" || key === "Tab") this.isActive = false;
+      if (this.confirmKeys.includes(key)) {
+        if (key === ",") event.preventDefault();
+        if (this.hovered) this.select(this.hovered);
       }
     },
     moveHovered(step) {
