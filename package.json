@@ -23,6 +23,7 @@
     "axios": "^0.21.1",
     "axios-auth-refresh": "^3.1.0",
     "core-js": "^3.1.2",
+    "highlight.js": "^10.7.3",
     "inputmask": "~3.3.11",
     "leaflet": "^1.7.1",
     "lodash": "^4.17.15",
