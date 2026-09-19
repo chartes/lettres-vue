@@ -70,8 +70,8 @@
 .b-tabs.is-vertical > .tabs.is-toggle li:first-child a { border-radius: 4px 4px 0px 0px; }
 .b-tabs.is-vertical > .tabs.is-toggle li:last-child a { border-radius: 0px 0px 4px 4px; }
 .b-tabs.is-vertical > .tab-content { flex-grow: 1; }
-.select select, .taginput .taginput-container.is-focusable, .input, .button { appearance: none; align-items: center; border: 1px solid transparent; border-radius: 4px; box-shadow: none; display: inline-flex; font-size: 1rem; height: 2.5em; justify-content: flex-start; line-height: 1.5; padding: calc(0.5em - 1px) calc(0.75em - 1px); position: relative; vertical-align: top; }
-.select select:focus, .taginput .taginput-container.is-focusable:focus, .input:focus, .button:focus, .select select:active, .taginput .taginput-container.is-focusable:active, .input:active, .button:active { outline: none; }
+.pagination-previous, .pagination-next, .pagination-link, .select select, .taginput .taginput-container.is-focusable, .input, .button { appearance: none; align-items: center; border: 1px solid transparent; border-radius: 4px; box-shadow: none; display: inline-flex; font-size: 1rem; height: 2.5em; justify-content: flex-start; line-height: 1.5; padding: calc(0.5em - 1px) calc(0.75em - 1px); position: relative; vertical-align: top; }
+.pagination-previous:focus, .pagination-next:focus, .pagination-link:focus, .select select:focus, .taginput .taginput-container.is-focusable:focus, .input:focus, .button:focus, .pagination-previous:active, .pagination-next:active, .pagination-link:active, .select select:active, .taginput .taginput-container.is-focusable:active, .input:active, .button:active { outline: none; }
 .b-checkbox.checkbox, .is-unselectable, .button { user-select: none; }
 .select select, .taginput .taginput-container.is-focusable, .input { background-color: rgb(255, 255, 255); border-color: rgb(219, 219, 219); border-radius: 4px; color: rgb(54, 54, 54); }
 .select select:hover, .taginput .taginput-container.is-focusable:hover, .input:hover { border-color: rgb(181, 181, 181); }
@@ -100,9 +100,10 @@ a.dropdown-item:hover { background-color: rgb(245, 245, 245); color: rgb(10, 10,
 .taginput .taginput-container .autocomplete input { height: calc(2em - 1px); margin-bottom: calc(0.275em - 1px); padding-top: 0px; padding-bottom: 0px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; box-shadow: none; min-width: 8em; }
 .taginput .taginput-container .autocomplete input:focus { box-shadow: none !important; }
 .taginput .taginput-container .autocomplete .icon { height: calc(2em - 1px); }
-.pagination-previous, .pagination-next, .pagination-link, .select select, .taginput .taginput-container.is-focusable, .input, .button { appearance: none; align-items: center; border: 1px solid transparent; border-radius: 4px; box-shadow: none; display: inline-flex; font-size: 1rem; height: 2.5em; justify-content: flex-start; line-height: 1.5; padding: calc(0.5em - 1px) calc(0.75em - 1px); position: relative; vertical-align: top; }
-.pagination-previous:focus, .pagination-next:focus, .pagination-link:focus, .select select:focus, .taginput .taginput-container.is-focusable:focus, .input:focus, .button:focus, .pagination-previous:active, .pagination-next:active, .pagination-link:active, .select select:active, .taginput .taginput-container.is-focusable:active, .input:active, .button:active { outline: none; }
 .field.has-addons.b-numberinput .control { margin-right: unset; }
+.field.is-floating-in-label { position: relative; }
+.field.is-floating-in-label .label { position: absolute; left: 1em; font-size: calc(1rem * 0.75); background-color: transparent; z-index: 5; white-space: nowrap; text-overflow: ellipsis; max-width: calc(100% - 2em); overflow: hidden; }
+.field.is-floating-in-label > .label { top: 0.25em; }
 .field.is-floating-in-label > .label + .control:not(.datepicker):not(.timepicker):not(.taginput) .input { padding-top: calc(1.625em - 0.5625rem); padding-bottom: 1px; height: 3.25em; }
 .b-image-wrapper > img { object-fit: cover; }
 .b-numberinput.field { margin-bottom: 0px; }

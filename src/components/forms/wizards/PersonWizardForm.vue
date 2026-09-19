@@ -159,6 +159,7 @@ export default {
       },
     },
   },
+  emits: ["close"],
   data() {
     return {
       activeTab: 0,
@@ -393,9 +394,8 @@ export default {
 
       this.loading = false;
       this.unlink = false;
-      if (this.$parent.close) {
-        this.$parent.close();
-      }
+      // vue 3 : le parent du contenu d'un emplacement n'est plus la modale, on remonte l'événement
+      this.$emit("close");
     },
     async savePerson() {
       this.loading = true;

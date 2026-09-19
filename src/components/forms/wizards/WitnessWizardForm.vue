@@ -161,7 +161,7 @@ export default {
       },
     },
   },
-  emits: ['add-note'],
+  emits: ['add-note', 'close'],
   data() {
     return {
       activeTab: 0,
@@ -370,9 +370,8 @@ export default {
       }
     },
     closeWizard() {
-      if (this.$parent.close) {
-        this.$parent.close();
-      }
+      // vue 3 : le parent du contenu d'un emplacement n'est plus la modale, on remonte l'événement
+      this.$emit("close");
     },
     async saveWitness() {
       if (this.witness && !!this.witness.content) {

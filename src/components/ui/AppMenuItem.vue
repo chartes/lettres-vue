@@ -1,8 +1,12 @@
 <template>
-  <li :role="ariaRole === 'menuitem' ? ariaRole : null">
+  <li
+    :role="ariaRole === 'menuitem' ? ariaRole : null"
+    :class="$attrs.class"
+    :style="$attrs.style"
+  >
     <component
       :is="tag"
-      v-bind="$attrs"
+      v-bind="innerAttrs"
       :class="{
         'is-active': isActive,
         'is-expanded': isExpanded,
@@ -58,6 +62,15 @@ export default {
     size: { type: String, default: "is-small" },
   },
   emits: ["update:expanded"],
+  computed: {
+    innerAttrs() {
+      // vue 2 posait toujours class et style sur la racine : on les y garde
+      const attrs = { ...this.$attrs };
+      delete attrs.class;
+      delete attrs.style;
+      return attrs;
+    },
+  },
   data() {
     return { isActive: this.active, isExpanded: this.expanded };
   },
