@@ -806,8 +806,10 @@ export default {
       margin-bottom: 10px;
     }
 
-    :focus {
+    // le & manquait : la règle visait les enfants du bouton, pas le bouton
+    &:focus {
       border: none;
+      border-bottom: solid 1px #C00055;
       box-shadow: none !important;
     }
 
