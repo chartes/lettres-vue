@@ -1,6 +1,6 @@
 # Migration de lettres-vue vers Vue 3
 
-État au 18 septembre 2026, branche `chore/vue3-migration` (issue de `dev`). Étapes 0 à 3 faites : le front tourne sur Vue 3 sans couche de compatibilité.
+État au 18 septembre 2026, branche `chore/vue3-migration` (issue de `dev`). Étapes 0 à 4 faites : le front tourne sur Vue 3 sans couche de compatibilité, construit par Vite.
 
 ## Où en est le projet
 
@@ -178,9 +178,37 @@ Deux points ont demandé plus qu'un renommage :
 
 **Ce qui reste.** `yarn lint` signale encore deux erreurs, toutes deux dans `CollectionCard.vue` et `CollectionCardList.vue` : ces fichiers ne sont importés nulle part et utilisent `<router-link tag="…">`, supprimé par vue-router 4. Le plus simple est de les supprimer. Les autres avertissements sont des règles de mise en forme (`max-attributes-per-line`, `html-self-closing`…), sans effet sur le rendu.
 
-**Étape 4 – Outillage** *(facultatif, à décider)*
-- Passer de Vue CLI à Vite, comme encpos-vue, ce qui accélérerait beaucoup le développement.
-- Remplacer Jest par Vitest.
+**Étape 4 – Outillage** *(faite)*
+
+Vue CLI et webpack sont remplacés par **Vite 5**, Jest par **Vitest 2**. La configuration tient dans
+`vite.config.mjs` : chemin de base, alias `@`, variables `VUE_APP_*` lues dans les fichiers `.env`
+(elles gardent leur nom et restent visibles sous la forme `process.env.VUE_APP_…`), port 9090 du
+serveur de développement, et la section `test` de Vitest.
+
+Ce que webpack faisait implicitement et qu'il a fallu écrire :
+
+| Construction webpack | Remplacement |
+|---|---|
+| `public/index.html` comme gabarit | `index.html` à la racine, avec `<script type="module" src="/src/main.js">` |
+| `@import '~bulma/bulma'` | `@import 'bulma/bulma'`, avec `node_modules` dans les chemins de sass |
+| `$image-path: '~@/assets/images'` | `'@/assets/images'`, résolu par l'alias |
+| `require('…/collection' + id + '.jpg')` | `import.meta.glob` dans `src/modules/collection-images.js` |
+| `require('@/assets/images/head_logo.png')` | un `import` en tête de composant |
+| `svg-inline-loader` pour les icônes de Quill | `import … from "…svg?raw"` |
+| `require("./fields/RichTextEditor")` dans `beforeCreate` | `defineAsyncComponent(() => import(…))` |
+| `require('wikidata-sdk')` | `import wdk from 'wikidata-sdk'`, paquet ajouté aux dépendances |
+| `vue-cli-service lint` | `eslint --ext .js,.vue src` (eslint 8, mêmes règles) |
+| `jest` + `babel-jest` + `vue-jest` | `vitest` avec l'environnement jsdom |
+
+Vingt paquets d'outillage disparaissent (`@vue/cli-*`, `webpack` et ses chargeurs, `babel-*`, `jest*`,
+`puppeteer`, `faker`…). La compilation de staging passe de 122 s à 85 s, le serveur de développement
+démarre en 0,3 s au lieu de 40 s, et le découpage en morceaux isole Mirador, Quill et Leaflet.
+
+**Vérification.** Les 14 pages et les 7 scénarios ont été comparés à la version Vue 2 avec les mêmes
+scripts, d'abord sur le serveur de développement, puis sur **le résultat de la compilation** servi par
+`vite preview` : rendu identique au pixel près, hors les deux tableaux d'administration déjà décrits.
+`yarn test` donne le même résultat qu'avant (un test en échec, `getPersons`, dont les attentes sont
+périmées depuis longtemps : il échoue aussi sur `dev`).
 
 ## Comment chaque remplacement est vérifié
 
