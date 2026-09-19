@@ -176,6 +176,7 @@
 </template>
 
 <script>
+import { defineAsyncComponent } from "vue";
 import { mapState } from "vuex";
 import ModalConfirmNoteDelete from "@/components/forms/ModalConfirmNoteDelete.vue";
 //import IconPenEdit from "@/components/ui/icons/IconPenEdit.vue";
@@ -187,7 +188,14 @@ import AppTableColumn from "@/components/ui/AppTableColumn.vue";
 
 export default {
   name: "NoteForm",
-  components: { ModalConfirmNoteDelete, AppButton, AppTable, AppTableColumn },
+  components: {
+    ModalConfirmNoteDelete,
+    AppButton,
+    AppTable,
+    AppTableColumn,
+    // chargé à la demande : l'éditeur et ce formulaire s'importent mutuellement
+    RichTextEditor: defineAsyncComponent(() => import("./fields/RichTextEditor.vue")),
+  },
   props: {
       inputData: {
         type: Object,
@@ -218,9 +226,6 @@ export default {
       console.log("isValid", !!this.form && !!this.form.content && this.form.content.length > 1)
       return !!this.form && !!this.form.content && this.form.content.length > 1;
     },
-  },
-  beforeCreate: function () {
-    this.$options.components.RichTextEditor = require("./fields/RichTextEditor").default;
   },
   mounted() {
     // check if triggered from notes list (this.inputData.note) or existing note in editor (this.inputData.formats.note) :

@@ -219,6 +219,7 @@
 </template>
 
 <script>
+import { collectionImageUrl, defaultCollectionImageUrl } from "@/modules/collection-images";
 import {mapState, mapActions, mapGetters} from "vuex";
 import CollectionHierarchy from "@/components/CollectionHierarchy.vue";
 import TitleFieldInPlace from "@/components/forms/fields/TitleFieldInPlace";
@@ -398,15 +399,10 @@ export default {
       this.save();
     },
     getImgUrl: function (img) {
-      try {
-        return require('@/assets/images/collections/collection' + img + '.jpg')
-      } catch (e) {
-        try {
-          return require('@/assets/images/collections/collection' + this.findRoot(img).id + '.jpg')
-        } catch (e) {
-          return require('@/assets/images/collections/default.jpg')
-        }
-      }
+      const racine = this.findRoot(img);
+      return collectionImageUrl(img)
+        || (racine && collectionImageUrl(racine.id))
+        || defaultCollectionImageUrl();
     },
     updateCuratorId(evt) {
       this.curatorId = evt.target.value;

@@ -107,6 +107,7 @@
 
 <script>
 
+import { collectionImageUrl } from "@/modules/collection-images";
 import {mapState, mapGetters} from "vuex";
 
 export default {
@@ -147,12 +148,7 @@ export default {
       return collection.parent === null || this.expandedById[collection.parent]
     },
     getImgUrl: function (img) {
-      try {
-        return require('@/assets/images/collections/collection' + img + '.jpg')
-      }   catch (e) {
-        //console.log('mon erreur : ',e)
-        return
-      }
+      return collectionImageUrl(img);
     },
   },
 };

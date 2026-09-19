@@ -1,18 +1,18 @@
 
 
 /* Uncomment to import the entire Bulma framework */
-@import '~bulma/bulma';
+@import 'bulma/bulma';
 
 /* Import selected Bulma Sass
 /* Remove these if you import the entire Bulma framework above */
 /*
-@import "~bulma/sass/base/_all.sass";
-@import "~bulma/sass/grid/_all.sass";
-@import "~bulma/sass/elements/button.sass";
-@import "~bulma/sass/elements/container.sass";
-@import "~bulma/sass/elements/title.sass";
-@import "~bulma/sass/layout/section.sass";
-@import "~bulma/sass/components/card.sass";
+@import "bulma/sass/base/_all.sass";
+@import "bulma/sass/grid/_all.sass";
+@import "bulma/sass/elements/button.sass";
+@import "bulma/sass/elements/container.sass";
+@import "bulma/sass/elements/title.sass";
+@import "bulma/sass/layout/section.sass";
+@import "bulma/sass/components/card.sass";
 */
 
 @import 'settings/colors';
@@ -84,7 +84,7 @@
 @import "components/collection.collection-list";
 @import "components/lock";
 
-@import "~@creativebulma/bulma-divider";
+@import "@creativebulma/bulma-divider";
 
 
 // Utilities / trumps – utilities and helper classes

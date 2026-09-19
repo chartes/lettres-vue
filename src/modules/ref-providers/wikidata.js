@@ -1,5 +1,7 @@
 'use strict';
 
+import wdk from 'wikidata-sdk'
+
 /*
      config is passed through to fetch, so could include things like:
      {
@@ -7,7 +9,6 @@
          credentials: 'same-origin'
     }
 */
-const wdk = require('wikidata-sdk')
 
 function fetchWithTimeout(url, config = {}, timeout = 30000) {
 

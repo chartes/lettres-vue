@@ -1,15 +1,31 @@
-module.exports = {
-  'bold'        : require('../../assets/icons/bold.svg'),
-  'cite'        : require('../../assets/icons/book.svg'),
-  'del'         : require('../../assets/icons/del.svg'),
-  'italic'      : require('../../assets/icons/italic.svg'),
-  'link'        : require('../../assets/icons/link.svg'),
-  'location'    : require('../../assets/icons/location.svg'),
-  'note'        : require('../../assets/icons/note.svg'),
-  'page'        : require('../../assets/icons/page.svg'),
-  'paragraph'   : require('../../assets/icons/paragraph.svg'),
-  'person'      : require('../../assets/icons/person.svg'),
-  'superscript' : require('../../assets/icons/superscript.svg'),
-  'underline'   : require('../../assets/icons/underline.svg'),
-  'close'   : require('../../assets/images/icons/close_text.svg'),
+// Les icônes de la barre d'outils de Quill sont insérées telles quelles dans le HTML :
+// ?raw donne le contenu du fichier, comme le faisait svg-inline-loader.
+import bold from "../../assets/icons/bold.svg?raw";
+import cite from "../../assets/icons/book.svg?raw";
+import del from "../../assets/icons/del.svg?raw";
+import italic from "../../assets/icons/italic.svg?raw";
+import link from "../../assets/icons/link.svg?raw";
+import location from "../../assets/icons/location.svg?raw";
+import note from "../../assets/icons/note.svg?raw";
+import page from "../../assets/icons/page.svg?raw";
+import paragraph from "../../assets/icons/paragraph.svg?raw";
+import person from "../../assets/icons/person.svg?raw";
+import superscript from "../../assets/icons/superscript.svg?raw";
+import underline from "../../assets/icons/underline.svg?raw";
+import close from "../../assets/images/icons/close_text.svg?raw";
+
+export default {
+  bold,
+  cite,
+  del,
+  italic,
+  link,
+  location,
+  note,
+  page,
+  paragraph,
+  person,
+  superscript,
+  underline,
+  close,
 };

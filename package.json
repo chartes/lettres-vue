@@ -3,12 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "serve": "vue-cli-service serve --port 9090 --mode development",
-    "build:staging": "vue-cli-service build --mode staging --no-module",
-    "build:prod": "vue-cli-service build --mode production --no-module",
-    "lint": "vue-cli-service lint",
-    "eslint-fix": "npm run lint -- --fix",
-    "test": "jest --no-cache"
+    "serve": "vite --mode development",
+    "build:staging": "vite build --mode staging",
+    "build:prod": "vite build --mode production",
+    "preview": "vite preview",
+    "lint": "eslint --ext .js,.vue src",
+    "eslint-fix": "eslint --ext .js,.vue --fix src",
+    "test": "vitest run"
   },
   "dependencies": {
     "@blueprintjs/core": "^3.28.2",
@@ -27,7 +28,6 @@
     "lodash": "^4.17.15",
     "mirador": "^3.2.0",
     "mirador-image-tools": "^0.11.0",
-    "mutationobserver-shim": "^0.3.3",
     "quill": "^1.3.7",
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
@@ -36,46 +36,31 @@
     "vue-slider-component": "^4.1.0-beta.7",
     "vuedraggable": "^4.1.0",
     "vuex": "^4.1.0",
-    "wikidata-entity-lookup": "^2.1.0"
+    "wikidata-entity-lookup": "^2.1.0",
+    "wikidata-sdk": "^7"
   },
   "devDependencies": {
-    "@babel/core": "^7.26.0",
-    "@babel/preset-env": "^7.6.3",
-    "@vue/cli-plugin-babel": "~5.0.8",
-    "@vue/cli-plugin-eslint": "~5.0.8",
-    "@vue/cli-service": "~5.0.8",
+    "@vitejs/plugin-vue": "^5",
     "@vue/compiler-sfc": "^3.5.43",
     "@vue/test-utils": "^2.5.1",
-    "@vue/vue3-jest": "^29.2.6",
-    "babel-core": "^7.0.0-bridge.0",
-    "babel-eslint": "^10.0.1",
-    "babel-jest": "^24.9.0",
+    "autoprefixer": "^10.6.1",
     "bulma": "^0.9.3",
-    "eslint": "^7.0.0",
-    "eslint-plugin-jest": "^22.20.0",
+    "eslint": "^8",
     "eslint-plugin-prettier": "^4.0.0",
     "eslint-plugin-vue": "^9.33.0",
-    "faker": "^4.1.0",
-    "jest": "^24.9.0",
-    "jest-environment-jsdom-thirteen": "^1.0.1",
-    "jest-environment-puppeteer": "^4.3.0",
+    "jsdom": "^25",
     "material-design-icons-iconfont": "^6.1.1",
-    "puppeteer": "^1.20.0",
-    "regenerator-runtime": "^0.13.3",
     "sass": "^1.44.0",
-    "sass-loader": "^10.1.1",
-    "svg-inline-loader": "^0.8.2",
-    "vue-loader": "^17.4.2"
+    "vite": "^5",
+    "vitest": "^2"
   },
   "eslintConfig": {
     "root": true,
     "env": {
       "node": true,
-      "jest/globals": true
+      "browser": true,
+      "es2022": true
     },
-    "plugins": [
-      "jest"
-    ],
     "extends": [
       "plugin:vue/vue3-recommended",
       "eslint:recommended"
@@ -92,26 +77,25 @@
       ],
       "no-unused-vars": 0,
       "vue/multi-word-component-names": "off",
-      "vue/no-deprecated-destroyed-lifecycle": "warn",
-      "vue/no-deprecated-dollar-listeners-api": "warn",
-      "vue/no-deprecated-dollar-scopedslots-api": "warn",
-      "vue/no-deprecated-events-api": "warn",
-      "vue/no-deprecated-filter": "warn",
-      "vue/no-deprecated-functional-template": "warn",
-      "vue/no-deprecated-inline-template": "warn",
-      "vue/no-deprecated-props-default-this": "warn",
-      "vue/no-deprecated-slot-attribute": "warn",
-      "vue/no-deprecated-slot-scope-attribute": "warn",
-      "vue/no-deprecated-v-bind-sync": "warn",
-      "vue/no-deprecated-v-on-native-modifier": "warn",
-      "vue/no-deprecated-v-on-number-modifiers": "warn",
       "vue/no-v-for-template-key-on-child": "warn",
       "vue/no-v-html": "off",
       "vue/no-v-text-v-html-on-component": "off",
       "vue/require-explicit-emits": "warn"
     },
     "parserOptions": {
-      "parser": "babel-eslint"
+      "ecmaVersion": 2022,
+      "sourceType": "module"
+    },
+    "globals": {
+      "describe": "readonly",
+      "it": "readonly",
+      "test": "readonly",
+      "expect": "readonly",
+      "beforeEach": "readonly",
+      "afterEach": "readonly",
+      "beforeAll": "readonly",
+      "afterAll": "readonly",
+      "vi": "readonly"
     }
   },
   "postcss": {

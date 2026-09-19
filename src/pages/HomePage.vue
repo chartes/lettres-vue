@@ -254,6 +254,7 @@
 </template>
 
 <script>
+import { collectionImageUrl, defaultCollectionImageUrl } from "@/modules/collection-images";
 import { mapState, mapActions } from "vuex";
 export default {
   name: "HomePage",
@@ -298,16 +299,8 @@ export default {
       this.collectionsCount = response["collections"];
     },
     getImgUrl: function (img) {
-      try {
-        return require('@/assets/images/collections/collection' + img + '.jpg')
-      } catch (e) {
-        //console.log('erreur image de collection : ',e)
-        try {
-          return require('@/assets/images/collections/collection' + this.findRoot(img).id + '.jpg')
-        } catch (e) {
-          return require('@/assets/images/collections/default.jpg')
-        }
-      }
+      // findRoot n'existe pas ici : l'ancien code tombait dans le catch et prenait l'image par défaut
+      return collectionImageUrl(img) || defaultCollectionImageUrl();
     }
   },
 };

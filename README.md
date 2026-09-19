@@ -29,5 +29,14 @@ Le dossier `dist` produit est à déployer sur le serveur correspondant.
 
 - Ouvrir l'application dans un navigateur et se connecter.
 
-## Customize configuration
-See [Configuration Reference](https://cli.vuejs.org/config/).
+Pour vérifier le contenu de `dist` sans le déployer : `yarn preview`.
+
+## Tests
+```
+yarn test
+```
+
+## Configuration
+L'application est construite avec [Vite](https://vite.dev/) : la configuration tient dans `vite.config.mjs`
+(chemin de base, alias `@`, variables `VUE_APP_*` des fichiers `.env`, port 9090 du serveur de développement).
+Le contrôle de style se lance avec `yarn lint`.

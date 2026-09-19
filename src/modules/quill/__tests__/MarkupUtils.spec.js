@@ -13,8 +13,6 @@ import {
 const dom = new jsdom.JSDOM();
 global.window = dom.window;
 global.document = dom.window.document;
-console.log("getselection",  global.document)
-require('mutationobserver-shim');
 // spec/javascripts/helpers/jest-env.js
 // window.getSelection isn't in jsdom
 // https://github.com/tmpvar/jsdom/issues/937

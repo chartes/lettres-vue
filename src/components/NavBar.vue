@@ -11,7 +11,7 @@
           target="_blank"
         >
           <img
-            :src="require('@/assets/images/head_logo.png')"
+            :src="headLogo"
         
             alt="Card image cap"
           >
@@ -202,6 +202,7 @@
 </template>
 
 <script>
+import headLogo from "@/assets/images/head_logo.png";
 import {mapState, mapGetters, mapActions} from "vuex";
 
 export default {
@@ -216,6 +217,7 @@ export default {
   },
   data() {
     return {
+      headLogo,
       menuOpened: false
     };
   },

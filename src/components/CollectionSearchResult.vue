@@ -89,6 +89,7 @@
 
 <script>
 
+import { collectionImageUrl, defaultCollectionImageUrl } from "@/modules/collection-images";
 import escapeRegExp from "lodash/escapeRegExp"
 import {mapState, mapGetters} from "vuex";
 import CollectionBreadcrumb from "./CollectionBreadcrumb.vue";
@@ -144,12 +145,7 @@ export default {
       return text.replace(new RegExp(re, 'gi'), (match => `<mark>${match}</mark>`))
     },
     getImgUrl: function (img) {
-      try {
-        return require('@/assets/images/collections/collection' + img + '.jpg')
-      }   catch (e) {
-        //console.log('mon erreur : ',e)
-        return require('@/assets/images/collections/default.jpg')
-      }
+      return collectionImageUrl(img) || defaultCollectionImageUrl();
     },
   },
 };

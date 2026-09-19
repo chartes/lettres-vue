@@ -28,7 +28,7 @@ const WitnessesPage = () => import('@/pages/WitnessesPage.vue')
 const CollectionCreationPage = () => import('@/pages/CollectionCreationPage.vue')
 
 import store from '@/store/index';
-import { getCurrentUser, getUsers } from '@/modules/http-common';
+import { getCurrentUser } from '@/modules/http-common';
 
 
 const rootUrl = `${process.env.VUE_APP_APP_ROOT_URL}`
