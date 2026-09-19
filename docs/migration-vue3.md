@@ -169,6 +169,13 @@ Deux points ont demandé plus qu'un renommage :
 
 `vuedraggable` 4 et la liste des témoins sont passés à l'API `#item` à l'étape 2 ; la surcouche de compatibilité qui l'entourait a disparu avec le reste.
 
+**Corrections signalées après coup.** Quatre écarts que les comparaisons automatiques n'avaient pas vus, parce qu'ils ne se montrent que dans des états non capturés (sommaire déplié, champ à étiquettes des filtres, fenêtre d'un assistant) :
+
+1. **Étiquette des dates au-dessus du champ.** L'extraction de `buefy.css` n'avait gardé qu'une des règles de `is-floating-in-label` : celle du rembourrage, pas celles qui placent l'étiquette dans le champ. Les trois règles manquantes sont réintroduites.
+2. **Champ à étiquettes des filtres débordant.** La règle Bulma commune (`.input, .button, .taginput-container.is-focusable…`, hauteur 2,5 em) se retrouvait **après** la règle du champ à étiquettes dans le fichier extrait, et l'écrasait. Les deux copies de cette règle sont fusionnées en une seule, remise à sa place d'origine.
+3. **Sommaire d'une collection sans couleur ni indentation.** `AppMenuItem` reposait `$attrs` sur le lien interne : en Vue 2, `class` et `style` allaient toujours sur la racine, donc sur le `<li>`. Ils y sont remis, comme pour les champs de saisie.
+4. **Bouton « Annuler » des assistants sans effet.** Les trois assistants appelaient `this.$parent.close()` : en Vue 3, le parent du contenu d'un emplacement n'est plus la modale. Ils émettent maintenant `close`, que la modale écoute déjà.
+
 **Ce qui reste.** `yarn lint` signale encore deux erreurs, toutes deux dans `CollectionCard.vue` et `CollectionCardList.vue` : ces fichiers ne sont importés nulle part et utilisent `<router-link tag="…">`, supprimé par vue-router 4. Le plus simple est de les supprimer. Les autres avertissements sont des règles de mise en forme (`max-attributes-per-line`, `html-self-closing`…), sans effet sur le rendu.
 
 **Étape 4 – Outillage** *(facultatif, à décider)*
