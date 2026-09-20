@@ -1,5 +1,5 @@
 <template>
-  <div class="narrow-container">
+  <div class="narrow-container collection-list-page">
     <div class="m-5">
       <!--<p class="has-text-justified mb-2">
         Les collections constituent des ensembles de taille variable constitués autour de logiques décidées par leurs responsables scientifiques. La plus répandue est celle qui consiste à éditer la correspondance active d’un individu. D’autres choix sont également recevables, comme les lettres reçues par un individu (correspondance passive) ou les lettres écrites par des groupes de personnes ayant entre elles un lien familial ou professionnel.
@@ -236,123 +236,127 @@ export default {
 @import "@/assets/sass/main.scss";
 @import "@/assets/sass/objects/collection.scss";
 
-.collection-list-header {
-  margin-bottom: 15px;
-  gap: 20px;
+// Ces règles ne valent que pour cette page. Sans la classe, le bloc n'étant pas porté
+// (`scoped`), elles débordaient sur toute l'application dès qu'on était passé par ici.
+.collection-list-page {
+  .collection-list-header {
+    margin-bottom: 15px;
+    gap: 20px;
 
-  @include on-mobile {
-    flex-direction: column;
-    align-items: flex-end !important;
+    @include on-mobile {
+      flex-direction: column;
+      align-items: flex-end !important;
 
-    .search-container {
-      width: 100%;
-    }
+      .search-container {
+        width: 100%;
+      }
 
-    .column {
-      padding: 5px 0;
-    }
-  }
-}
-
-.collection-list-item {
-  margin-bottom: 50px;
-}
-
-input[type=text],
-input[type=search] {
-  height: auto;
-  padding: 4px 30px 5px 10px !important;
-  background-color: #FFFFFF;
-  border: solid 1px #C5C5C5;
-  border-radius: 5px;
-  box-shadow: none;
-}
-
-
-
-.pagination-controls {
-  display: flex;
-  align-items: center;
-  /*visibility: hidden;*/
-
-  & > * {
-    display: inline-block;
-    width: 38px;
-    height: 38px;
-    margin-right: 4px;
-  }
-  & > a {
-    display: inline-block;
-    width: 38px;
-    height: 38px;
-    background-color: #C3C3C3;
-    border-radius: 3.2px;
-  }
-  & > a.disabled {
-    cursor: not-allowed !important;
-  }
-  & > a.first-page {
-    background: #C3C3C3 url(../assets/images/icons/page_debut.svg)  center / 28px auto no-repeat;
-  }
-  & > a.previous-page {
-    background: #C3C3C3 url(../assets/images/icons/page_precedent.svg) center / 28px auto no-repeat;
-  }
-  & > a.next-page {
-    background: #C3C3C3 url(../assets/images/icons/page_suivant.svg) center / 28px auto no-repeat;
-  }
-  & > a.last-page {
-    background: #C3C3C3 url(../assets/images/icons/page_fin.svg) center / 28px auto no-repeat;
-  }
-  & > input.current-page {
-    height: 38px !important;
-    padding: 0 !important;
-    border: 1px solid #C00055;
-    border-radius: 3.2px;
-
-    font-family: $family-primary;
-    font-size: 18px;
-    color: #CB2158;
-    font-weight: 800;
-    text-align: center;
-    text-decoration: none;
-
-    &:focus {
-      outline: 1px solid #C00055;
+      .column {
+        padding: 5px 0;
+      }
     }
   }
 
-  & > span.label-sur-page {
-    font-family: $family-primary;
-    font-size: 11px;
-    line-height: 38px;
-    color: #979797;
-    font-weight: 500;
-    text-align: center;
-    text-transform: uppercase;
+  .collection-list-item {
+    margin-bottom: 50px;
   }
 
-  & > span.total-pages {
-    background-color: #DFDFDF;
-    border-radius: 3.2px;
-
-    font-family: $family-primary;
-    font-size: 18px;
-    line-height: 38px;
-    color: #818181;
-    text-align: center;
-    font-weight: 600;
-    text-transform: uppercase;
+  input[type=text],
+  input[type=search] {
+    height: auto;
+    padding: 4px 30px 5px 10px !important;
+    background-color: #FFFFFF;
+    border: solid 1px #C5C5C5;
+    border-radius: 5px;
+    box-shadow: none;
   }
-}
-/* Chrome, Safari, Edge, Opera */
-input::-webkit-outer-spin-button,
-input::-webkit-inner-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
-}
 
-/* Firefox */
-input[type=number] {
-  -moz-appearance: textfield;
+
+
+  .pagination-controls {
+    display: flex;
+    align-items: center;
+    /*visibility: hidden;*/
+
+    & > * {
+      display: inline-block;
+      width: 38px;
+      height: 38px;
+      margin-right: 4px;
+    }
+    & > a {
+      display: inline-block;
+      width: 38px;
+      height: 38px;
+      background-color: #C3C3C3;
+      border-radius: 3.2px;
+    }
+    & > a.disabled {
+      cursor: not-allowed !important;
+    }
+    & > a.first-page {
+      background: #C3C3C3 url(../assets/images/icons/page_debut.svg)  center / 28px auto no-repeat;
+    }
+    & > a.previous-page {
+      background: #C3C3C3 url(../assets/images/icons/page_precedent.svg) center / 28px auto no-repeat;
+    }
+    & > a.next-page {
+      background: #C3C3C3 url(../assets/images/icons/page_suivant.svg) center / 28px auto no-repeat;
+    }
+    & > a.last-page {
+      background: #C3C3C3 url(../assets/images/icons/page_fin.svg) center / 28px auto no-repeat;
+    }
+    & > input.current-page {
+      height: 38px !important;
+      padding: 0 !important;
+      border: 1px solid #C00055;
+      border-radius: 3.2px;
+
+      font-family: $family-primary;
+      font-size: 18px;
+      color: #CB2158;
+      font-weight: 800;
+      text-align: center;
+      text-decoration: none;
+
+      &:focus {
+        outline: 1px solid #C00055;
+      }
+    }
+
+    & > span.label-sur-page {
+      font-family: $family-primary;
+      font-size: 11px;
+      line-height: 38px;
+      color: #979797;
+      font-weight: 500;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    & > span.total-pages {
+      background-color: #DFDFDF;
+      border-radius: 3.2px;
+
+      font-family: $family-primary;
+      font-size: 18px;
+      line-height: 38px;
+      color: #818181;
+      text-align: center;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+  }
+  /* Chrome, Safari, Edge, Opera */
+  input::-webkit-outer-spin-button,
+  input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  /* Firefox */
+  input[type=number] {
+    -moz-appearance: textfield;
+  }
 }
 </style>

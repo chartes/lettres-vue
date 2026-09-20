@@ -23,3 +23,11 @@
   border-color: #6D7278 !important;
   box-shadow: none !important;
 }
+
+// Champs de facettes (personnes, lieux, collections) : même espacement que les champs
+// d'années, le texte n'est plus décalé pour laisser place à l'icône.
+.taginput .control.has-icons-left .input,
+.taginput .control.has-icons-right .input {
+  padding-left: calc(0.75em - 1px);
+  padding-right: calc(0.75em - 1px);
+}
