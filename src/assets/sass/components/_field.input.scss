@@ -1,0 +1,25 @@
+// Mise en forme commune des champs de saisie, qui l'emporte sur les styles repris de buefy.
+// L'éditeur quill n'est pas concerné : son contenu n'utilise pas ces classes.
+
+// L'icône d'un champ (loupe, croix) occupe une gouttière étroite et toute la hauteur.
+.control.has-icons-left .icon,
+.control.has-icons-right .icon {
+  width: 30px !important;
+  height: 100% !important;
+  padding: 0;
+}
+
+// Au focus, un simple liseré gris, sans halo violet ni contour du navigateur.
+.input:focus,
+.input.is-focused,
+.input:active,
+.textarea:focus,
+.textarea.is-focused,
+.select select:focus,
+.select select.is-focused,
+.taginput .taginput-container.is-focusable:focus,
+.taginput .is-focused.taginput-container.is-focusable {
+  outline: none !important;
+  border-color: #6D7278 !important;
+  box-shadow: none !important;
+}

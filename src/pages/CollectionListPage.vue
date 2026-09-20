@@ -268,12 +268,6 @@ input[type=search] {
   box-shadow: none;
 }
 
-.control.has-icons-left .icon,
-.control.has-icons-right .icon {
-  width: 30px !important;
-  height: 100% !important;
-  padding: 0;
-}
 
 
 .pagination-controls {
