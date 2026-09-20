@@ -157,6 +157,12 @@ export default {
     modelValue(value) {
       this.inputValue = value;
     },
+    // comme buefy : toute modification de la valeur est réémise, y compris quand elle
+    // vient du parent, ce dont dépendent les champs de dates de la recherche avancée
+    inputValue(value) {
+      this.$emit("update:modelValue", value);
+      this.$emit("input", value);
+    },
     data: {
       deep: true,
       handler() {
@@ -181,8 +187,6 @@ export default {
     },
     onInput(value) {
       this.inputValue = value;
-      this.$emit("update:modelValue", value);
-      this.$emit("input", value);
       this.$emit("typing", value);
       this.isActive = true;
     },
@@ -202,8 +206,6 @@ export default {
     onRightIconClick(event) {
       if (this.clearable && this.inputValue) {
         this.inputValue = "";
-        this.$emit("update:modelValue", "");
-        this.$emit("input", "");
         this.$emit("typing", "");
       }
       this.$emit("icon-right-click", event);
@@ -235,8 +237,6 @@ export default {
       if (!option) return;
       const label = this.optionLabel(option);
       this.inputValue = this.clearOnSelect ? "" : label;
-      this.$emit("update:modelValue", this.inputValue);
-      this.$emit("input", this.inputValue);
       this.$emit("select", option);
       if (!this.keepOpen) this.isActive = false;
       this.hovered = null;

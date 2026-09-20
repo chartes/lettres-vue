@@ -2,15 +2,13 @@
   <div
     v-if="attached && closable"
     class="tags has-addons inline-tags"
+    @click="$emit('click', $event)"
   >
     <span
       class="tag"
       :class="[type, size, { 'is-rounded': rounded }]"
     >
-      <span
-        :class="{ 'has-ellipsis': ellipsis }"
-        @click="$emit('click', $event)"
-      ><slot /></span>
+      <span :class="{ 'has-ellipsis': ellipsis }"><slot /></span>
     </span>
     <a
       class="tag"
@@ -27,11 +25,9 @@
     v-else
     class="tag"
     :class="[type, size, { 'is-rounded': rounded }]"
+    @click="$emit('click', $event)"
   >
-    <span
-      :class="{ 'has-ellipsis': ellipsis }"
-      @click="$emit('click', $event)"
-    ><slot /></span>
+    <span :class="{ 'has-ellipsis': ellipsis }"><slot /></span>
     <a
       v-if="closable"
       role="button"

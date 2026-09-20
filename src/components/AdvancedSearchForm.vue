@@ -531,13 +531,19 @@ export default {
     },*/
   },
   watch: {
-    creationDateFrom() {
-      console.log("AdvanceSearch watch creationDateFrom this.performSearch")
-      this.performSearch();
+    creationDateFrom: {
+      deep: true,
+      handler() {
+        console.log("AdvanceSearch watch creationDateFrom this.performSearch")
+        this.performSearch();
+      },
     },
-    creationDateTo() {
-      console.log("AdvanceSearch watch creationDateTo this.performSearch")
-      this.performSearch();
+    creationDateTo: {
+      deep: true,
+      handler() {
+        console.log("AdvanceSearch watch creationDateTo this.performSearch")
+        this.performSearch();
+      },
     },
     /*persons_roles(newValue, oldValue) {
       console.log(`Updating persons from to`, oldValue, newValue);
