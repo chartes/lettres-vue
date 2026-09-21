@@ -1,0 +1,14 @@
+// Entités balisées dans les textes (personnes, lieux).
+// Au repos, une entité alignée sur Wikidata et une entité qui ne l'est pas se ressemblent ;
+// c'est au survol que la seconde se signale, par un soulignement pointillé, la couleur
+// restant celle des entités liées.
+.persName:not([href]),
+.placeName:not([href]) {
+  &:hover,
+  &:focus {
+    // !important : les sections de lettre soulignent déjà leurs liens au survol,
+    // avec une règle plus spécifique
+    text-decoration: underline dotted !important;
+    text-underline-offset: 4px;
+  }
+}
