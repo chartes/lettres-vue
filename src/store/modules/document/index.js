@@ -18,8 +18,10 @@ const TRANSLATION_MAPPING = {
   'creation-not-after' : 'Date de création (borne supérieure)',
   'creation-label' : 'Date de création (étiquette)',*/
 
-const placenameRegexp = /(?:class="placeName" (?:target="_blank" href="[^>]*".)?id=")(\d+)/gmi;
-const personRegexp = /(?:class="persName" (?:target="_blank" href="[^>]*".)?id=")(\d+)/gmi;
+// l'ordre des attributs varie (lien, titre, identifiant) : on repère l'ancre par sa classe,
+// puis on prend son identifiant où qu'il soit dans la balise
+const placenameRegexp = /<a\b(?=[^>]*class="[^"]*placeName)[^>]*\bid="(\d+)"/gmi;
+const personRegexp = /<a\b(?=[^>]*class="[^"]*persName)[^>]*\bid="(\d+)"/gmi;
 const noteRegexp = /(?:class="note" href="#(\d+)")/gmi;
 
 const state = {

@@ -9,6 +9,12 @@ import Quill from 'quill';
 
 let Inline = Quill.import('blots/inline');
 
+// Une entité sans référence wikidata ne reçoit pas de lien : la chaîne "null",
+// qui traîne dans d'anciennes annotations, ne doit pas être prise pour une adresse.
+function lienUtile(ref) {
+  return typeof ref === 'string' && ref.trim() !== '' && ref.trim() !== 'null';
+}
+
 class PersonBlot extends Inline {
 
   static create(data) {
@@ -16,7 +22,7 @@ class PersonBlot extends Inline {
     // new Person annotation : data sourced from PersonWizardForm.vue / async savePerson()
     // existing Person annotation : data sourced from formats() below e.g. PersonBlot.formats(this.domNode) using static formats(domNode)
     let node = super.create();
-    if (data.ref) {
+    if (lienUtile(data.ref)) {
       node.setAttribute('target', '_blank');
       node.setAttribute('href', data.ref);
     }
@@ -43,7 +49,7 @@ class PersonBlot extends Inline {
 
   format(name, data) {
     if (name === 'person' && data) {
-      if (data.ref) {
+      if (lienUtile(data.ref)) {
         this.domNode.setAttribute('target', '_blank');
         this.domNode.setAttribute('href', data.ref);
       }

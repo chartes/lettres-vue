@@ -10,6 +10,12 @@ import Quill from 'quill';
 
 let Inline = Quill.import('blots/inline');
 
+// Une entité sans référence wikidata ne reçoit pas de lien : la chaîne "null",
+// qui traîne dans d'anciennes annotations, ne doit pas être prise pour une adresse.
+function lienUtile(ref) {
+  return typeof ref === 'string' && ref.trim() !== '' && ref.trim() !== 'null';
+}
+
 class LocationBlot extends Inline {
 
   static create(data) {
@@ -17,7 +23,7 @@ class LocationBlot extends Inline {
     // new Place annotation : data sourced from PlaceWizardForm.vue / async savePlace()
     // existing Place annotation : data sourced from formats() below e.g. LocationBlot.formats(this.domNode) using static formats(domNode)
     let node = super.create();
-    if (data.ref) {
+    if (lienUtile(data.ref)) {
       node.setAttribute('target', '_blank');
       node.setAttribute('href', data.ref);
     }
@@ -45,7 +51,7 @@ class LocationBlot extends Inline {
 
   format(name, data) {
     if (name === 'location' && data) {
-      if (data.ref) {
+      if (lienUtile(data.ref)) {
         this.domNode.setAttribute('target', '_blank');
         this.domNode.setAttribute('href', data.ref);
       }
