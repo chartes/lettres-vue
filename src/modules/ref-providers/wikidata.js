@@ -71,15 +71,17 @@ function callWikidata(url, queryString) {
 
         return parsedJSON.search.map(
             ({
-                 concepturi: uri,
+                 concepturi,
                  label: name,
                  description
 
              }) => {
+                // wikidata redirige /entity/ vers /wiki/ : on garde la forme d'arrivée
+                const uri = concepturi.replace('http:', 'https:').replace('/entity/', '/wiki/')
                 return {
                     nameType: 'unknown',
                     id: uri,
-                    uriForDisplay: uri.replace('http', 'https'),
+                    uriForDisplay: uri,
                     uri,
                     name,
                     repository: 'wikidata',

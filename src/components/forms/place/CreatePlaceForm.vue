@@ -117,7 +117,7 @@
         <app-input
           v-model="refId"
           type="text"
-          placeholder="https://www.wikidata.org/entity/Q640968"
+          placeholder="https://www.wikidata.org/wiki/Q640968"
         />
       </app-field>
     </div>
@@ -336,7 +336,8 @@ export default {
             }
             //console.log(b);
             return {
-              item: b.item.value.replace("http:", "https:"),
+              // wikidata redirige /entity/ vers /wiki/ : on enregistre la forme d'arrivée
+              item: b.item.value.replace("http:", "https:").replace("/entity/", "/wiki/"),
               coords: coordsTmp,
               label: b.label.value,
               description: b.itemDescription ? b.itemDescription.value : null,

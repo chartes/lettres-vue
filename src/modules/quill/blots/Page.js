@@ -27,14 +27,12 @@ class PageBlot extends Inline {
     let node = super.create();
     if (value.page) {
       node.setAttribute('href', value.page.href);
-      node.setAttribute('target', '_blank');
       node.setAttribute('title', value.page.href)
       if (value.page.pageNum) {
         node.innerText = `[p. ${value.page.pageNum}]`
       }
     } else {
       node.setAttribute('href', value.href);
-      node.setAttribute('target', '_blank');
       node.setAttribute('title', value.href)
     }
     /*if (value.pageNum) {
@@ -89,7 +87,6 @@ class PageBlot extends Inline {
         console.log("format(name, data) cond 0 : ", name, data)
         if (data.href) {
           console.log("format(name, data) cond 0.1 : ", name, data)
-          this.domNode.setAttribute('target', '_blank');
           this.domNode.setAttribute('href', data.href);
           this.domNode.setAttribute('title', data.href);
         }
