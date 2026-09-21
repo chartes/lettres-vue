@@ -248,8 +248,13 @@ export default {
       if (from.name === "collection" && to.name === "search" && this.$store.state.collections.selectedCollection.length > 0) {
         this.$store.state.layout.showLeftSideBar = true;
       } else {
-        this.$store.state.search.selectedCollections = [];
-        this.$store.state.collections.selectedCollection = [];
+        // aller-retour entre la recherche et une lettre : la facette des collections reste
+        // posée, comme celles des personnes, des lieux et des dates
+        const parcoursRecherche = ["search", "document"];
+        if (!(parcoursRecherche.includes(from.name) && parcoursRecherche.includes(to.name))) {
+          this.$store.state.search.selectedCollections = [];
+          this.$store.state.collections.selectedCollection = [];
+        }
         this.$store.state.layout.showLeftSideBar = false;
         this.menuOpened = false;
       }
