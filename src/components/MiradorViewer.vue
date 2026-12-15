@@ -32,6 +32,9 @@ export default {
     // canvases of the witness images, in their order (canvas-ids of the witness): the browser takes them
     // from the Gallica manifests, which refuse the server
     canvasIds: { type: Array, required: true },
+    // shown in the information panel, like the manifest of the server: title of the document, citation of the witness
+    title: { type: String, default: null },
+    witnessContent: { type: String, default: null },
     windowId: {type: String, default: "document"},
     // on mobile, size the viewer on the displayed image instead of the full screen height
     fitHeightOnMobile: { type: Boolean, default: false }
@@ -196,7 +199,7 @@ export default {
 
     async fetchManifest(url) {
       try {
-        return await fetchWitnessManifest(url, this.canvasIds);
+        return await fetchWitnessManifest(url, this.canvasIds, { title: this.title, witnessContent: this.witnessContent });
       } catch (e) {
         // Mirador falls back on the manifest of the server
         console.warn("Mirador viewer: ", e.message);

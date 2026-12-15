@@ -703,6 +703,7 @@
         <template #detail="props">
           <document-list-details
             :transcription-hightlight="props.row.transcriptionHighlight"
+            :title="props.row.title"
             :argument="props.row.argument"
             :witnesses="props.row.witnesses"
             :document-id="props.row.id"

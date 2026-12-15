@@ -147,6 +147,7 @@ const actions = {
 
               user_id: d.attributes.lock[0].user_id,
               username: d.attributes.lock[0].username,
+              title: d.attributes.title,
               collections: d.attributes.collections,
               witnesses: d.attributes.witnesses,
             };
@@ -161,6 +162,7 @@ const actions = {
                 "event-date": d.attributes.lock[0].event_date,
                 "expiration-date": d.attributes.lock[0].expiration_date,
                 "is-active": d.attributes.lock[0].is_active,
+                "title": d.attributes.title,
                 "witnesses": d.attributes.witnesses,
                 relationships:
                     {

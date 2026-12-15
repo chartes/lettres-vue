@@ -58,7 +58,9 @@
       v-if="(searchType === 'isParatextSearch' || !searchType) && displayedManifestUrl"
       class="mirador-container"
       :manifest-url="displayedManifestUrl"
-      :canvas-ids="displayedCanvasIds"
+      :canvas-ids="displayedWitness['canvas-ids']"
+      :title="title"
+      :witness-content="displayedWitness.content"
       :window-id="documentId.toString()"
       fit-height-on-mobile
     />
@@ -86,6 +88,11 @@ export default {
         default: undefined,
         required: false,
     },
+    "title": {
+        type: String,
+        default: null,
+        required: false,
+    },
     "argument": {
         type: String,
         default: undefined,
@@ -100,7 +107,7 @@ export default {
   data() {
     return {
       displayedManifestUrl: undefined,
-      displayedCanvasIds: []
+      displayedWitness: null
     }
   },
   created() {
@@ -120,7 +127,7 @@ export default {
       if (this.displayedManifestUrl === newUrl) {
         this.displayedManifestUrl = null
       } else {
-        this.displayedCanvasIds = witness["canvas-ids"] ?? []
+        this.displayedWitness = witness
         this.displayedManifestUrl = newUrl
       }
     },
