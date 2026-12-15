@@ -14,10 +14,10 @@ const canvasIdsOf = manifest => manifest.sequences[0].canvases.map(c => c['@id']
 
 describe('iiif-manifest', () => {
   // fetchManifest keeps its requests for the page load: a fresh module for each test
-  let getCanvasManifestUrl, fetchWitnessManifest, fetchMock
+  let getCanvasManifestUrl, fetchWitnessManifest, getCollectedPages, fetchMock
   beforeEach(async () => {
     vi.resetModules();
-    ({ getCanvasManifestUrl, fetchWitnessManifest } = await import('../iiif-manifest'))
+    ({ getCanvasManifestUrl, fetchWitnessManifest, getCollectedPages } = await import('../iiif-manifest'))
     const manifests = {
       [`${ARK}/manifest.json`]: gallica(ARK, [1, 401, 402, 403]),
       [`${OTHER_ARK}/manifest.json`]: gallica(OTHER_ARK, [7, 363])
@@ -81,6 +81,27 @@ describe('iiif-manifest', () => {
 
     expect(manifest.label).toBe('Catherine de Médicis à Émmanuel-Philibert de Savoie')
     expect(manifest.metadata).toEqual([{ label: 'Citation', value: '<cite>Lettres</cite>, p. 374.' }])
+  })
+
+  it('gives the pages of a witness being edited, from its canvas ids, with the thumbnails of its manifest', async () => {
+    const canvasIds = [canvasId(ARK, 402), canvasId(ARK, 403)]
+    const manifest = await fetchWitnessManifest(witnessManifestUrl(1), canvasIds)
+    manifest.sequences[0].canvases.forEach(c => {
+      c.thumbnail = { '@id': `${c['@id']}/thumbnail.jpg` }
+      c.images = [{ resource: { '@id': `${c['@id']}/full.jpg` } }]
+    })
+
+    expect(getCollectedPages(canvasIds, manifest)).toEqual([
+      { thumbnail: { url: `${canvasId(ARK, 402)}/thumbnail.jpg` }, title: '402', fullUrl: `${canvasId(ARK, 402)}/full.jpg`, num: 1, canvasId: canvasId(ARK, 402) },
+      { thumbnail: { url: `${canvasId(ARK, 403)}/thumbnail.jpg` }, title: '403', fullUrl: `${canvasId(ARK, 403)}/full.jpg`, num: 2, canvasId: canvasId(ARK, 403) }
+    ])
+  })
+
+  it('keeps the pages of a witness being edited when its manifest could not be fetched', () => {
+    expect(getCollectedPages([canvasId(ARK, 402), canvasId(OTHER_ARK, 7)], null)).toEqual([
+      { thumbnail: { url: null }, title: 'f402', fullUrl: null, num: 1, canvasId: canvasId(ARK, 402) },
+      { thumbnail: { url: null }, title: 'f7', fullUrl: null, num: 2, canvasId: canvasId(OTHER_ARK, 7) }
+    ])
   })
 
   it('rejects when no manifest can be fetched', async () => {

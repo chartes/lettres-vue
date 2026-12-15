@@ -133,6 +133,7 @@ import WitnessStatusTraditionForm from "@/components/forms/witness/WitnessStatus
 import InstitutionCreationForm from "@/components/forms/institution/InstitutionCreationForm";
 import ImageSourceForm from "@/components/forms/manifest/ImageSourceForm";
 import ManifestCreationForm from "@/components/forms/manifest/ManifestCreationForm";
+import { fetchWitnessManifest, getCollectedPages } from "@/modules/iiif-manifest";
 
 import AppButton from "@/components/ui/AppButton.vue";
 
@@ -279,21 +280,15 @@ export default {
       }
 
       if (this.manifestUrl) {
-        const r = await fetch(this.manifestUrl);
-        this.manifest = await r.json();
-        //TODO: should I fetch the 'origin' manifest there after ?
-
-        let num = 1;
-        for (const canvas of this.manifest.sequences[0].canvases) {
-          this.collectedPages.push({
-            thumbnail: { url: canvas.thumbnail["@id"] },
-            title: canvas.label,
-            fullUrl: canvas.images[0].resource["@id"],
-            num,
-            canvasId: canvas["@id"],
-          });
-          num += 1;
+        // the pages come from the canvas ids of the witness: the manifest of the server has no canvases (Gallica
+        // refuses it), the one built by the browser only gives their thumbnails, and may fail too
+        const canvasIds = w["canvas-ids"] || [];
+        try {
+          this.manifest = await fetchWitnessManifest(this.manifestUrl, canvasIds);
+        } catch (e) {
+          console.warn("WitnessWizardForm: ", e.message);
         }
+        this.collectedPages.push(...getCollectedPages(canvasIds, this.manifest));
 
         console.log("collectedPages", this.collectedPages);
       }
