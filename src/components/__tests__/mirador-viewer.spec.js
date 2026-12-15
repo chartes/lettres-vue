@@ -56,7 +56,10 @@ describe('MiradorViewer', () => {
     vi.spyOn(console, 'warn').mockImplementation(() => {})
     viewer = { miradorStore: createStore(), windowId: 'document', ...MiradorViewer.methods }
   })
-  afterEach(() => vi.restoreAllMocks())
+  afterEach(() => {
+    viewer.unsubscribeErrors?.()
+    vi.restoreAllMocks()
+  })
 
   const openWindow = (windowManifest = manifest) => viewer.miradorStore.dispatch(Mirador.actions.importConfig({
     manifests: { [MANIFEST_URL]: {} },
@@ -72,4 +75,24 @@ describe('MiradorViewer', () => {
     expect(viewer.miradorStore.getState().infoResponses[`${ARK}/f402`].json).toMatchObject({ '@id': `${ARK}/f402`, width: 2000, height: 3000 })
   })
 
+  it('removes the error dialog of a refused info.json, and asks again when the page is shown again', async () => {
+    const unsized = JSON.parse(JSON.stringify(manifest))
+    unsized.sequences[0].canvases.forEach(c => { c.images[0].resource.width = -1 })
+    viewer.watchErrors()
+    openWindow(unsized)
+    await flush()
+
+    const state = () => viewer.miradorStore.getState()
+    expect(infoJsonRequests()).toEqual([`${ARK}/f402/info.json`])
+    expect(state().infoResponses[`${ARK}/f402`].error).toBeTruthy()
+    expect(state().errors.items).toEqual([])
+
+    viewer.miradorStore.dispatch(Mirador.actions.setCanvas('document', `${ARK}/canvas/f403`))
+    await flush()
+    viewer.miradorStore.dispatch(Mirador.actions.setCanvas('document', `${ARK}/canvas/f402`))
+    await flush()
+
+    expect(infoJsonRequests()).toEqual([`${ARK}/f402/info.json`, `${ARK}/f403/info.json`, `${ARK}/f402/info.json`])
+    expect(state().errors.items).toEqual([])
+  })
 })
