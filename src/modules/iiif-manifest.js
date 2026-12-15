@@ -70,9 +70,11 @@ export const getCanvasManifestUrl = canvasId => `${canvasId.split('/').slice(0, 
  * The manifest of a witness (IIIF Presentation 2): the canvases of its images (canvas-ids, in their order),
  * taken from the manifests holding them, under the id of the witness manifest (manifest_url), so that two
  * witnesses of the same Gallica volume are two manifests for Mirador.
+ * Like the manifest of the server (manifest_factory.py), its label is the title of the document and its
+ * metadata the citation of the witness (its content), in place of those of Gallica.
  * Rejects when none of these manifests could be fetched.
  */
-export async function fetchWitnessManifest (manifestUrl, canvasIds) {
+export async function fetchWitnessManifest (manifestUrl, canvasIds, { title, witnessContent } = {}) {
   const urls = [...new Set(canvasIds.map(getCanvasManifestUrl))]
   const manifests = (await Promise.all(urls.map(url => fetchManifest(url).catch(error => {
     console.warn('fetchWitnessManifest', error.message)
@@ -90,6 +92,8 @@ export async function fetchWitnessManifest (manifestUrl, canvasIds) {
   return withSeeAlsoObjects({
     ...manifest,
     '@id': manifestUrl,
+    ...(title && { label: title }),
+    ...(witnessContent && { metadata: [{ label: 'Citation', value: witnessContent }] }),
     sequences: [{ ...sequence, '@id': `${manifestUrl}/sequence/normal`, canvases }, ...others]
   })
 }

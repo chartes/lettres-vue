@@ -31,6 +31,17 @@ describe('iiif-manifest', () => {
     expect(manifest.sequences[0].startCanvas).toBeUndefined()
     expect(manifest.structures).toBeUndefined()
     expect(manifest.seeAlso).toEqual([{ '@id': 'https://gallica.bnf.fr/services/ark:/12148/x' }])
+    expect(manifest.label).toBe('Lettres de Catherine de Médicis')
+  })
+
+  it('takes the title of the document and the citation of the witness', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, json: async () => gallica(ARK, [402]) })))
+
+    const manifest = await fetchWitnessManifest('https://x/iiif/witnesses/3/manifest', [`${ARK}/canvas/f402`],
+      { title: 'Catherine de Médicis à Émmanuel-Philibert de Savoie', witnessContent: '<cite>Lettres</cite>, p. 374.' })
+
+    expect(manifest.label).toBe('Catherine de Médicis à Émmanuel-Philibert de Savoie')
+    expect(manifest.metadata).toEqual([{ label: 'Citation', value: '<cite>Lettres</cite>, p. 374.' }])
   })
 
   it('rejects when no manifest can be fetched', async () => {

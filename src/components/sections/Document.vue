@@ -479,7 +479,9 @@
               v-if="document && displayedManifestUrl"
               class="mirador-container"
               :manifest-url="displayedManifestUrl"
-              :canvas-ids="displayedCanvasIds"
+              :canvas-ids="displayedWitness ? displayedWitness['canvas-ids'] : []"
+              :title="document.title"
+              :witness-content="displayedWitness ? displayedWitness.content : null"
               :window-id="docId.toString()"
             />
           </div>
@@ -686,6 +688,8 @@
           class="mirador-container"
           :manifest-url="witnessTmpList.filter(doc => doc.id === docId)[0].witnesses[0]['manifest_url']"
           :canvas-ids="witnessTmpList.filter(doc => doc.id === docId)[0].witnesses[0]['canvas-ids']"
+          :title="witnessTmpList.filter(doc => doc.id === docId)[0].title"
+          :witness-content="witnessTmpList.filter(doc => doc.id === docId)[0].witnesses[0].content"
           :window-id="docId.toString()"
         />
 
@@ -824,9 +828,9 @@ export default {
     miradorViewCssStyle: function(){
       return 'margin-top:' +  this.miradorViewBoundingTop + 'px';
     },
-    // canvases of the witness shown in Mirador
-    displayedCanvasIds() {
-      return this.witnesses?.find(w => w.manifest_url === this.displayedManifestUrl)?.["canvas-ids"] ?? [];
+    // witness shown in Mirador
+    displayedWitness() {
+      return (this.witnesses || []).find(w => w.manifest_url === this.displayedManifestUrl) || null;
     },
     ...mapState("document", ["document", "documentLoading", "collections", "witnesses", "currentLock"]),
     ...mapState("search", ["documents", "searchTerm", "searchType"]),
@@ -1029,7 +1033,7 @@ export default {
         this.addressContent = this.$store.state.document.document.address;
         this.argumentContent = this.$store.state.document.document.argument;
       }
-      this.witnessTmpList = this.documents.map(({id, witnesses}) => ({id: id, witnesses: witnesses}))
+      this.witnessTmpList = this.documents.map(({id, title, witnesses}) => ({id: id, title: title, witnesses: witnesses}))
       console.log("created search witnessTmpList", this.witnessTmpList)
 
       console.log("created type", this.type)
