@@ -363,8 +363,9 @@ export default {
     },
     async onSelection(range) {
       console.log("RTE onSelection range", range)
-      console.log("RTE onSelection blots", this.editor.getContents(range.index, range.length).ops)
+      // range is null when the editor loses the focus
       if (range) {
+        console.log("RTE onSelection blots", this.editor.getContents(range.index, range.length).ops)
         this.setRangeBound(range);
         let formats = this.editor.getFormat(range.index, range.length);
         /*if (formats.person && !formats.person.label) {
