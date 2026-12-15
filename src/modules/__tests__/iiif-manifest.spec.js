@@ -22,11 +22,11 @@ const canvasIdsOf = manifest => manifest.sequences[0].canvases.map(c => c['@id']
 
 describe('iiif-manifest', () => {
   // fetchManifest keeps its requests for the page load: a fresh module for each test
-  let getCanvasManifestUrl, fetchWitnessManifest, getCollectedPages, fetchMock
+  let getCanvasManifestUrl, fetchWitnessManifest, getCollectedPages, getInfoResponses, fetchMock
   // a new page load: the module loaded again, the browser storage kept
   const loadPage = async () => {
     vi.resetModules();
-    ({ getCanvasManifestUrl, fetchWitnessManifest, getCollectedPages } = await import('../iiif-manifest'))
+    ({ getCanvasManifestUrl, fetchWitnessManifest, getCollectedPages, getInfoResponses } = await import('../iiif-manifest'))
   }
   beforeEach(async () => {
     localStorage.clear()
@@ -158,6 +158,24 @@ describe('iiif-manifest', () => {
     await fetchWitnessManifest(witnessManifestUrl(1), [canvasId(ARK, 402), canvasId(`${ARK}x`, 7)])
 
     expect(fetchMock.mock.calls.filter(([url]) => url === `${ARK}/manifest.json`)).toHaveLength(2)
+  })
+
+  it('builds the info.json of the images of a witness, from their size and service', async () => {
+    const manifest = await fetchWitnessManifest(witnessManifestUrl(1), [canvasId(ARK, 402), canvasId(ARK, 403)])
+
+    expect(getInfoResponses(manifest)).toEqual([402, 403].map(folio => ({
+      infoId: `${ARK}/f${folio}`,
+      json: { '@context': IMAGE_API_1, '@id': `${ARK}/f${folio}`, width: 2000, height: 3000, profile: LEVEL_2 }
+    })))
+  })
+
+  it('leaves the info.json of an image without size or of another image api to mirador', async () => {
+    const manifest = await fetchWitnessManifest(witnessManifestUrl(1), [canvasId(ARK, 401), canvasId(ARK, 402), canvasId(ARK, 403)])
+    const [unsized, otherApi] = manifest.sequences[0].canvases.map(c => c.images[0].resource)
+    unsized.width = -1
+    otherApi.service = { ...otherApi.service, '@context': 'http://iiif.io/api/image/2/context.json' }
+
+    expect(getInfoResponses(manifest).map(({ infoId }) => infoId)).toEqual([`${ARK}/f403`])
   })
 
   it('rejects when no manifest can be fetched', async () => {

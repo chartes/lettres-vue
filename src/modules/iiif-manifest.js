@@ -180,3 +180,27 @@ export function getCollectedPages (canvasIds, manifest) {
   })
 }
 
+// The contexts of the IIIF Image API 1.1, that of Gallica
+const IMAGE_API_1_CONTEXTS = [
+  'http://iiif.io/api/image/1/context.json',
+  'http://library.stanford.edu/iiif/image-api/1.1/context.json'
+]
+
+/**
+ * The info.json of the images of a manifest, built from the manifest as Mirador would receive them
+ * (receiveInfoResponse), so that it asks the image server (Gallica) only for the tiles: [{ infoId, json }].
+ * Built for the image services of the IIIF Image API 1.1 only, whose info.json needs only the size of the image
+ * and its profile (OpenSeadragon then chooses the tiles); left out when the manifest gives no size
+ * (Gallica sometimes gives -1): Mirador then asks for its info.json.
+ */
+export function getInfoResponses (manifest) {
+  return (manifest?.sequences?.[0]?.canvases ?? []).flatMap(canvas => {
+    const resource = canvas.images?.[0]?.resource
+    const service = [resource?.service].flat()[0]
+    const infoId = service?.['@id']
+    const width = Number(resource?.width ?? canvas.width)
+    const height = Number(resource?.height ?? canvas.height)
+    if (!infoId || !IMAGE_API_1_CONTEXTS.includes(service['@context']) || !(width > 0 && height > 0)) return []
+    return [{ infoId, json: { '@context': service['@context'], '@id': infoId, width, height, profile: service.profile } }]
+  })
+}

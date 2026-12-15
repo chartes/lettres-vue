@@ -1,0 +1,75 @@
+import Mirador from 'mirador'
+import createStore from 'mirador/dist/es/src/state/createStore'
+import MiradorViewer from '../MiradorViewer.vue'
+
+// uuid, imported by Mirador, takes its node build under vitest, and vite empties its crypto module for the browser
+vi.mock('crypto', async () => {
+  const crypto = await vi.importActual('node:crypto')
+  return { ...crypto, default: crypto }
+})
+// its ES modules import Mirador's without extension, which node does not resolve; not needed by the store
+vi.mock('mirador-image-tools', () => ({ miradorImageToolsPlugin: [] }))
+// Mirador fetches through isomorphic-unfetch, a real network request under node: Gallica refuses the info.json,
+// as when it limits the requests of the reader
+const fetchMock = vi.hoisted(() => vi.fn())
+vi.mock('isomorphic-unfetch', () => ({ default: fetchMock }))
+
+const ARK = 'https://gallica.bnf.fr/iiif/ark:/12148/bpt6k6228018d'
+const MANIFEST_URL = 'http://localhost/iiif/witnesses/1/manifest'
+const canvas = folio => ({
+  '@id': `${ARK}/canvas/f${folio}`,
+  '@type': 'sc:Canvas',
+  label: `${folio}`,
+  width: 2000,
+  height: 3000,
+  images: [{
+    '@type': 'oa:Annotation',
+    motivation: 'sc:painting',
+    on: `${ARK}/canvas/f${folio}`,
+    resource: {
+      '@id': `${ARK}/f${folio}/full/full/0/native.jpg`,
+      '@type': 'dctypes:Image',
+      width: 2000,
+      height: 3000,
+      service: {
+        '@context': 'http://iiif.io/api/image/1/context.json',
+        '@id': `${ARK}/f${folio}`,
+        profile: 'http://library.stanford.edu/iiif/image-api/1.1/compliance.html#level2'
+      }
+    }
+  }]
+})
+const manifest = {
+  '@context': 'http://iiif.io/api/presentation/2/context.json',
+  '@id': MANIFEST_URL,
+  '@type': 'sc:Manifest',
+  label: 'Lettre',
+  sequences: [{ '@type': 'sc:Sequence', canvases: [canvas(402), canvas(403)] }]
+}
+const infoJsonRequests = () => fetchMock.mock.calls.map(([url]) => url).filter(url => url.endsWith('/info.json'))
+const flush = () => new Promise(resolve => setTimeout(resolve, 50))
+
+describe('MiradorViewer', () => {
+  let viewer
+  beforeEach(() => {
+    fetchMock.mockReset().mockRejectedValue(new TypeError('NetworkError when attempting to fetch resource.'))
+    vi.spyOn(console, 'warn').mockImplementation(() => {})
+    viewer = { miradorStore: createStore(), windowId: 'document', ...MiradorViewer.methods }
+  })
+  afterEach(() => vi.restoreAllMocks())
+
+  const openWindow = (windowManifest = manifest) => viewer.miradorStore.dispatch(Mirador.actions.importConfig({
+    manifests: { [MANIFEST_URL]: {} },
+    windows: [{ id: 'document', loadedManifest: MANIFEST_URL, manifest: windowManifest, canvasIndex: 0 }]
+  }))
+
+  it('gives mirador the info.json of the images, which it then does not ask gallica for', async () => {
+    viewer.receiveInfoResponses(manifest)
+    openWindow()
+    await flush()
+
+    expect(infoJsonRequests()).toEqual([])
+    expect(viewer.miradorStore.getState().infoResponses[`${ARK}/f402`].json).toMatchObject({ '@id': `${ARK}/f402`, width: 2000, height: 3000 })
+  })
+
+})

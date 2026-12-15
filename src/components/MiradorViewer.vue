@@ -13,9 +13,9 @@ import {Provider} from 'react-redux';
 import Mirador from "mirador";
 import MiradorApp from 'mirador/dist/es/src/components/App';
 import { miradorImageToolsPlugin } from 'mirador-image-tools';
-import createPluggableStore from 'mirador/dist/es/src/state/createPluggableStore';
+import createStore from 'mirador/dist/es/src/state/createStore';
 import {mapActions, mapState} from "vuex";
-import {fetchWitnessManifest} from "@/modules/iiif-manifest";
+import {fetchWitnessManifest, getInfoResponses} from "@/modules/iiif-manifest";
 
 let NEXT_MUI_CLASSES_SEED = 0;
 // same breakpoint as the on-mobile sass mixin
@@ -154,7 +154,11 @@ export default {
           }
         }
         this.reactRoot = ReactDOM.createRoot(document.getElementById(viewerContainerId));
-        this.miradorStore = createPluggableStore(viewerConfig);
+        // as createPluggableStore does, but with the info.json of the images received before the config
+        // adds the window, which asks for them otherwise
+        this.miradorStore = createStore();
+        this.receiveInfoResponses(manifest);
+        this.miradorStore.dispatch(Mirador.actions.importConfig(viewerConfig));
         this.reactRoot.render(
           React.createElement(
             Provider,
@@ -189,6 +193,14 @@ export default {
         container.style.height = `${height}px`;
       }
     },
+    // Mirador asks Gallica only for the tiles of the images whose info.json the manifest gives
+    receiveInfoResponses(manifest) {
+      const { infoResponses = {} } = this.miradorStore?.getState() ?? {};
+      getInfoResponses(manifest)
+        .filter(({ infoId }) => !infoResponses[infoId]?.json)
+        .forEach(({ infoId, json }) => this.dispatchMiradorAction(Mirador.actions.receiveInfoResponse(infoId, json, true)));
+    },
+
     async dispatchMiradorAction(action) {
       // not created yet while its manifest is fetched
       this.miradorStore?.dispatch(action);
@@ -211,6 +223,7 @@ export default {
       // another witness asked meanwhile
       if (url !== this.manifestUrl) return;
       if (manifest) {
+        this.receiveInfoResponses(manifest);
         this.dispatchMiradorAction(Mirador.actions.receiveManifest(url, manifest));
       }
       const action = Mirador.actions.updateWindow(this.windowId, {
