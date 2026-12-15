@@ -97,3 +97,22 @@ export async function fetchWitnessManifest (manifestUrl, canvasIds, { title, wit
     sequences: [{ ...sequence, '@id': `${manifestUrl}/sequence/normal`, canvases }, ...others]
   })
 }
+
+/**
+ * The pages of a witness in the witness wizard (collectedPages), one per canvas id, in its order: with the
+ * thumbnail, label and image of its canvas when the manifest holds it, the canvas id alone otherwise, so that
+ * saving the witness keeps all its images, even when Gallica does not answer.
+ */
+export function getCollectedPages (canvasIds, manifest) {
+  const canvases = new Map((manifest?.sequences?.[0]?.canvases ?? []).map(canvas => [canvas['@id'], canvas]))
+  return canvasIds.map((canvasId, index) => {
+    const canvas = canvases.get(canvasId)
+    return {
+      thumbnail: { url: canvas?.thumbnail?.['@id'] ?? null },
+      title: canvas?.label ?? canvasId.split('/').pop(),
+      fullUrl: canvas?.images?.[0]?.resource?.['@id'] ?? null,
+      num: index + 1,
+      canvasId
+    }
+  })
+}
