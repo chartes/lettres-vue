@@ -250,7 +250,7 @@ export default {
         let pb_elements = document.getElementsByClassName("pb");
         this.pageBreaksElements = pb_elements;
         for (let pb_element of pb_elements) {
-          let canvasIndex = this.witnesses[0].manifest.sequences[0]["canvases"].findIndex(c => c['@id'].split("/").pop() === pb_element.getAttribute('name').toString());
+          let canvasIndex = (this.witnesses[0]["canvas-ids"] ?? []).findIndex(id => id.split("/").pop() === pb_element.getAttribute('name').toString());
           console.log("canvasIndex promise", canvasIndex);
           pb_element.addEventListener('click', (e) => {
             e.preventDefault();

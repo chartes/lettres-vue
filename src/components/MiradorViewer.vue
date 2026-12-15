@@ -15,6 +15,7 @@ import MiradorApp from 'mirador/dist/es/src/components/App';
 import { miradorImageToolsPlugin } from 'mirador-image-tools';
 import createPluggableStore from 'mirador/dist/es/src/state/createPluggableStore';
 import {mapActions, mapState} from "vuex";
+import {fetchWitnessManifest} from "@/modules/iiif-manifest";
 
 let NEXT_MUI_CLASSES_SEED = 0;
 // same breakpoint as the on-mobile sass mixin
@@ -28,6 +29,9 @@ export default {
   components: {},
   props: {
     manifestUrl: { type: String, required: true },
+    // canvases of the witness images, in their order (canvas-ids of the witness): the browser takes them
+    // from the Gallica manifests, which refuse the server
+    canvasIds: { type: Array, required: true },
     windowId: {type: String, default: "document"},
     // on mobile, size the viewer on the displayed image instead of the full screen height
     fitHeightOnMobile: { type: Boolean, default: false }
@@ -42,7 +46,6 @@ export default {
     };
   },
   computed: {
-    ...mapState("document", ["witnesses"]),
     ...mapState("search", ["documents"]),
     ...mapState("layout", ["canvasIndex", "viewerMode"]),
   },
@@ -71,7 +74,7 @@ export default {
       this.unsubscribeFitHeight();
       window.removeEventListener("resize", this.fitHeight);
     }
-    this.reactRoot.unmount()
+    this.reactRoot?.unmount()
   },
   async created() {
     this.$parent.$on("refresh-viewer", await this.updateCurrentWindow);
@@ -84,6 +87,8 @@ export default {
       }
       const manifests = {};
       let url = this.manifestUrl;
+      // built before Mirador sees the manifest id, otherwise it fetches it from the server
+      const manifest = await this.fetchManifest(url);
       try {
         //const collection = await axios.get(this.manifestUrl);
         // waiting for mirador 3 support of collections ?
@@ -108,6 +113,7 @@ export default {
               imageToolsOpen: false,
               id: this.windowId,
               loadedManifest: url,
+              ...(manifest && { manifest }),
               canvasIndex: this.canvasIndex
             },
           ],
@@ -184,11 +190,29 @@ export default {
       }
     },
     async dispatchMiradorAction(action) {
-      this.miradorStore.dispatch(action);
+      // not created yet while its manifest is fetched
+      this.miradorStore?.dispatch(action);
     },
 
-    setManifestUrl(newUrl) {
+    async fetchManifest(url) {
+      try {
+        return await fetchWitnessManifest(url, this.canvasIds);
+      } catch (e) {
+        // Mirador falls back on the manifest of the server
+        console.warn("Mirador viewer: ", e.message);
+        return null;
+      }
+    },
+
+    async setManifestUrl(newUrl) {
       //console.log("setManifestUrl", newUrl);
+      const url = this.manifestUrl;
+      const manifest = await this.fetchManifest(url);
+      // another witness asked meanwhile
+      if (url !== this.manifestUrl) return;
+      if (manifest) {
+        this.dispatchMiradorAction(Mirador.actions.receiveManifest(url, manifest));
+      }
       const action = Mirador.actions.updateWindow(this.windowId, {
         manifestId: this.manifestUrl,
       });
@@ -197,7 +221,7 @@ export default {
 
     async setCanvasId(canvasIndex) {
       console.log("setCanvasId", canvasIndex)
-      this.canvasId = this.witnesses[0].manifest.sequences[0]["canvases"][canvasIndex]["@id"];
+      this.canvasId = this.canvasIds[canvasIndex];
       const action = Mirador.actions.setCanvas(this.windowId, this.canvasId);
       if (this.viewerMode === "text-mode" || !this.viewerMode) {
         this.setViewerMode("text-and-images-mode");
