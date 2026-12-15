@@ -66,15 +66,61 @@ export function withSeeAlsoObjects (manifest) {
 // .../ark:/12148/bpt6k6228018d/canvas/f402 -> .../ark:/12148/bpt6k6228018d/manifest.json
 export const getCanvasManifestUrl = canvasId => `${canvasId.split('/').slice(0, -2).join('/')}/manifest.json`
 
-/**
- * The manifest of a witness (IIIF Presentation 2): the canvases of its images (canvas-ids, in their order),
- * taken from the manifests holding them, under the id of the witness manifest (manifest_url), so that two
- * witnesses of the same Gallica volume are two manifests for Mirador.
- * Like the manifest of the server (manifest_factory.py), its label is the title of the document and its
- * metadata the citation of the witness (its content), in place of those of Gallica.
- * Rejects when none of these manifests could be fetched.
- */
-export async function fetchWitnessManifest (manifestUrl, canvasIds, { title, witnessContent } = {}) {
+// The manifest of a witness is kept in the browser for a while, keyed by its manifest_url and checked against its
+// canvas-ids: a page already seen no longer asks Gallica for the manifest of the whole volume (about 1 MB)
+const WITNESS_MANIFEST_KEY = 'witness-manifest:'
+const WITNESS_MANIFEST_LIFETIME = 7 * 24 * 3600 * 1000
+
+const witnessManifestKeys = () => Object.keys(localStorage).filter(key => key.startsWith(WITNESS_MANIFEST_KEY))
+
+const readSavedWitnessManifest = key => {
+  try {
+    return JSON.parse(localStorage.getItem(key))
+  } catch (e) {
+    return null
+  }
+}
+
+function readWitnessManifest (manifestUrl, canvasIds) {
+  try {
+    const saved = readSavedWitnessManifest(WITNESS_MANIFEST_KEY + manifestUrl)
+    const isValid = saved && Date.now() - saved.savedAt < WITNESS_MANIFEST_LIFETIME &&
+      JSON.stringify(saved.canvasIds) === JSON.stringify(canvasIds)
+    return isValid ? saved.manifest : null
+  } catch (e) {
+    // storage disabled
+    return null
+  }
+}
+
+// The expired witness manifests are forgotten; when the storage is full, the oldest half of them too
+function forgetWitnessManifests ({ oldestHalf = false } = {}) {
+  const saved = witnessManifestKeys()
+    .map(key => ({ key, savedAt: readSavedWitnessManifest(key)?.savedAt ?? 0 }))
+    .sort((a, b) => a.savedAt - b.savedAt)
+  const expired = saved.filter(({ savedAt }) => Date.now() - savedAt >= WITNESS_MANIFEST_LIFETIME)
+  const forgotten = oldestHalf ? saved.slice(0, Math.max(expired.length, Math.ceil(saved.length / 2))) : expired
+  forgotten.forEach(({ key }) => localStorage.removeItem(key))
+}
+
+function saveWitnessManifest (manifestUrl, canvasIds, manifest) {
+  const entry = JSON.stringify({ canvasIds, savedAt: Date.now(), manifest })
+  try {
+    forgetWitnessManifests()
+    localStorage.setItem(WITNESS_MANIFEST_KEY + manifestUrl, entry)
+  } catch (e) {
+    try {
+      forgetWitnessManifests({ oldestHalf: true })
+      localStorage.setItem(WITNESS_MANIFEST_KEY + manifestUrl, entry)
+    } catch (e) {
+      // storage disabled or still full: the manifest is asked again next time
+    }
+  }
+}
+
+// The canvases of the witness (canvas-ids, in their order), taken from the manifests holding them, under the id of
+// the witness manifest (manifest_url), so that two witnesses of the same Gallica volume are two manifests for Mirador
+async function buildWitnessManifest (manifestUrl, canvasIds) {
   const urls = [...new Set(canvasIds.map(getCanvasManifestUrl))]
   const manifests = (await Promise.all(urls.map(url => fetchManifest(url).catch(error => {
     console.warn('fetchWitnessManifest', error.message)
@@ -89,13 +135,30 @@ export async function fetchWitnessManifest (manifestUrl, canvasIds, { title, wit
 
   const manifest = withCanvases(manifests[0], [])
   const [sequence, ...others] = manifest.sequences
-  return withSeeAlsoObjects({
+  const witnessManifest = withSeeAlsoObjects({
     ...manifest,
     '@id': manifestUrl,
-    ...(title && { label: title }),
-    ...(witnessContent && { metadata: [{ label: 'Citation', value: witnessContent }] }),
     sequences: [{ ...sequence, '@id': `${manifestUrl}/sequence/normal`, canvases }, ...others]
   })
+  // kept only whole: a manifest missing one of the volumes is asked again next time
+  if (canvases.length === canvasIds.length) saveWitnessManifest(manifestUrl, canvasIds, witnessManifest)
+  return witnessManifest
+}
+
+/**
+ * The manifest of a witness (IIIF Presentation 2): the canvases of its images (canvas-ids, in their order),
+ * kept in the browser for a while, otherwise taken from the manifests holding them.
+ * Like the manifest of the server (manifest_factory.py), its label is the title of the document and its
+ * metadata the citation of the witness (its content), in place of those of Gallica.
+ * Rejects when none of these manifests could be fetched.
+ */
+export async function fetchWitnessManifest (manifestUrl, canvasIds, { title, witnessContent } = {}) {
+  const manifest = readWitnessManifest(manifestUrl, canvasIds) ?? await buildWitnessManifest(manifestUrl, canvasIds)
+  return {
+    ...manifest,
+    ...(title && { label: title }),
+    ...(witnessContent && { metadata: [{ label: 'Citation', value: witnessContent }] })
+  }
 }
 
 /**
@@ -116,3 +179,4 @@ export function getCollectedPages (canvasIds, manifest) {
     }
   })
 }
+
