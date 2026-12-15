@@ -1,6 +1,14 @@
 const ARK = 'https://gallica.bnf.fr/iiif/ark:/12148/bpt6k6228018d'
 const OTHER_ARK = 'https://gallica.bnf.fr/iiif/ark:/12148/bpt6k6227926r'
-const canvas = (ark, folio) => ({ '@id': `${ark}/canvas/f${folio}`, label: `${folio}` })
+const IMAGE_API_1 = 'http://iiif.io/api/image/1/context.json'
+const LEVEL_2 = 'http://library.stanford.edu/iiif/image-api/1.1/compliance.html#level2'
+const canvas = (ark, folio) => ({
+  '@id': `${ark}/canvas/f${folio}`,
+  label: `${folio}`,
+  width: 2000,
+  height: 3000,
+  images: [{ resource: { '@id': `${ark}/f${folio}/full/full/0/native.jpg`, width: 2000, height: 3000, service: { '@context': IMAGE_API_1, '@id': `${ark}/f${folio}`, profile: LEVEL_2 } } }]
+})
 const canvasId = (ark, folio) => canvas(ark, folio)['@id']
 const gallica = (ark, folios) => ({
   '@id': `${ark}/manifest.json`,
@@ -15,9 +23,14 @@ const canvasIdsOf = manifest => manifest.sequences[0].canvases.map(c => c['@id']
 describe('iiif-manifest', () => {
   // fetchManifest keeps its requests for the page load: a fresh module for each test
   let getCanvasManifestUrl, fetchWitnessManifest, getCollectedPages, fetchMock
-  beforeEach(async () => {
+  // a new page load: the module loaded again, the browser storage kept
+  const loadPage = async () => {
     vi.resetModules();
     ({ getCanvasManifestUrl, fetchWitnessManifest, getCollectedPages } = await import('../iiif-manifest'))
+  }
+  beforeEach(async () => {
+    localStorage.clear()
+    await loadPage()
     const manifests = {
       [`${ARK}/manifest.json`]: gallica(ARK, [1, 401, 402, 403]),
       [`${OTHER_ARK}/manifest.json`]: gallica(OTHER_ARK, [7, 363])
@@ -25,7 +38,10 @@ describe('iiif-manifest', () => {
     fetchMock = vi.fn(async url => manifests[url] ? { ok: true, json: async () => manifests[url] } : { ok: false, status: 404 })
     vi.stubGlobal('fetch', fetchMock)
   })
-  afterEach(() => vi.unstubAllGlobals())
+  afterEach(() => {
+    vi.unstubAllGlobals()
+    vi.useRealTimers()
+  })
 
   it('finds the gallica manifest holding a canvas', () => {
     expect(getCanvasManifestUrl(`${ARK}/canvas/f402`)).toBe(`${ARK}/manifest.json`)
@@ -102,6 +118,46 @@ describe('iiif-manifest', () => {
       { thumbnail: { url: null }, title: 'f402', fullUrl: null, num: 1, canvasId: canvasId(ARK, 402) },
       { thumbnail: { url: null }, title: 'f7', fullUrl: null, num: 2, canvasId: canvasId(OTHER_ARK, 7) }
     ])
+  })
+
+  it('keeps the manifest of a witness in the browser, without asking gallica again on the next page load', async () => {
+    await fetchWitnessManifest(witnessManifestUrl(1), [canvasId(ARK, 402), canvasId(ARK, 403)])
+    await loadPage()
+    const manifest = await fetchWitnessManifest(witnessManifestUrl(1), [canvasId(ARK, 402), canvasId(ARK, 403)],
+      { title: 'Catherine de Médicis au duc de Savoie', witnessContent: '<cite>Lettres</cite>' })
+
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    expect(canvasIdsOf(manifest)).toEqual([canvasId(ARK, 402), canvasId(ARK, 403)])
+    expect(manifest.label).toBe('Catherine de Médicis au duc de Savoie')
+    expect(manifest.metadata).toEqual([{ label: 'Citation', value: '<cite>Lettres</cite>' }])
+  })
+
+  it('asks gallica again when the images of the witness changed', async () => {
+    await fetchWitnessManifest(witnessManifestUrl(1), [canvasId(ARK, 402)])
+    await loadPage()
+    const manifest = await fetchWitnessManifest(witnessManifestUrl(1), [canvasId(ARK, 402), canvasId(ARK, 403)])
+
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+    expect(canvasIdsOf(manifest)).toEqual([canvasId(ARK, 402), canvasId(ARK, 403)])
+  })
+
+  it('asks gallica again after a week', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    await fetchWitnessManifest(witnessManifestUrl(1), [canvasId(ARK, 402)])
+    vi.setSystemTime(Date.now() + 8 * 24 * 3600 * 1000)
+    await loadPage()
+    await fetchWitnessManifest(witnessManifestUrl(1), [canvasId(ARK, 402)])
+
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+    expect(Object.keys(localStorage)).toEqual([`witness-manifest:${witnessManifestUrl(1)}`])
+  })
+
+  it('does not keep the manifest of a witness missing canvases', async () => {
+    await fetchWitnessManifest(witnessManifestUrl(1), [canvasId(ARK, 402), canvasId(`${ARK}x`, 7)])
+    await loadPage()
+    await fetchWitnessManifest(witnessManifestUrl(1), [canvasId(ARK, 402), canvasId(`${ARK}x`, 7)])
+
+    expect(fetchMock.mock.calls.filter(([url]) => url === `${ARK}/manifest.json`)).toHaveLength(2)
   })
 
   it('rejects when no manifest can be fetched', async () => {
