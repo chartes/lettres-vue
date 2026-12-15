@@ -44,7 +44,7 @@
         <button
           class="eye-btn"
           :disabled="!witness.manifest_url"
-          @click="toggleMirador(witness.manifest_url)"
+          @click="toggleMirador(witness)"
         />
         <div class="witness-item-container">
           <p 
@@ -58,6 +58,7 @@
       v-if="(searchType === 'isParatextSearch' || !searchType) && displayedManifestUrl"
       class="mirador-container"
       :manifest-url="displayedManifestUrl"
+      :canvas-ids="displayedCanvasIds"
       :window-id="documentId.toString()"
       fit-height-on-mobile
     />
@@ -98,7 +99,8 @@ export default {
   },
   data() {
     return {
-      displayedManifestUrl: undefined
+      displayedManifestUrl: undefined,
+      displayedCanvasIds: []
     }
   },
   created() {
@@ -112,11 +114,13 @@ export default {
   },
   methods: {
     ...mapActions("layout", ["setViewerMode"]),
-    toggleMirador: function(newUrl) {
+    toggleMirador: function(witness) {
+      const newUrl = witness.manifest_url
       console.log("toggleMirador newUrl", newUrl)
       if (this.displayedManifestUrl === newUrl) {
         this.displayedManifestUrl = null
       } else {
+        this.displayedCanvasIds = witness["canvas-ids"] ?? []
         this.displayedManifestUrl = newUrl
       }
     },
