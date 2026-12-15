@@ -46,6 +46,7 @@ export default {
       defaultManifestUrl: null,
       canvasId: '',
       unsubscribeFitHeight: null,
+      unsubscribeErrors: null,
     };
   },
   computed: {
@@ -77,6 +78,7 @@ export default {
       this.unsubscribeFitHeight();
       window.removeEventListener("resize", this.fitHeight);
     }
+    this.unsubscribeErrors?.()
     this.reactRoot?.unmount()
   },
   async created() {
@@ -162,6 +164,7 @@ export default {
         this.miradorStore = createStore();
         this.receiveInfoResponses(manifest);
         this.miradorStore.dispatch(Mirador.actions.importConfig(viewerConfig));
+        this.watchErrors();
         this.reactRoot.render(
           React.createElement(
             Provider,
@@ -202,6 +205,35 @@ export default {
       getInfoResponses(manifest)
         .filter(({ infoId }) => !infoResponses[infoId]?.json)
         .forEach(({ infoId, json }) => this.dispatchMiradorAction(Mirador.actions.receiveInfoResponse(infoId, json, true)));
+    },
+
+    // Mirador shows any failed IIIF request (info.json refused by Gallica, which limits its requests per client)
+    // in a dialog over the viewer, with the raw message of the browser: "An error occurred / TypeError:
+    // NetworkError when attempting to fetch resource". The reader can do nothing with it, so the error is removed
+    // as it comes, before the dialog opens, and kept in the console. Mirador asks for an image only when it holds
+    // no response for it, a failed one included: the failures of the canvases left are forgotten, so that showing
+    // them again asks again. Taken from dots-vue (use-mirador.js).
+    watchErrors() {
+      // errors already handled while the list is not emptied: removeError calls the subscriber again
+      const handled = new Set();
+      let shownCanvasId = null;
+      this.unsubscribeErrors = this.miradorStore.subscribe(() => {
+        const state = this.miradorStore.getState();
+        const ids = state.errors?.items ?? [];
+        if (!ids.length) handled.clear();
+        ids.filter(id => !handled.has(id)).forEach(id => {
+          handled.add(id);
+          console.warn("Mirador viewer: IIIF request failed", id, String(state.errors[id]?.message ?? ""));
+          this.miradorStore.dispatch(Mirador.actions.removeError(id));
+        });
+
+        const canvasId = state.windows?.[this.windowId]?.canvasId ?? null;
+        if (canvasId === shownCanvasId) return;
+        shownCanvasId = canvasId;
+        Object.entries(this.miradorStore.getState().infoResponses ?? {})
+          .filter(([, response]) => response?.error)
+          .forEach(([infoId]) => this.miradorStore.dispatch(Mirador.actions.removeInfoResponse(infoId)));
+      });
     },
 
     async dispatchMiradorAction(action) {
