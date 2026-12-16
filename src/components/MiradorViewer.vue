@@ -16,6 +16,7 @@ import { miradorImageToolsPlugin } from 'mirador-image-tools';
 import createStore from 'mirador/dist/es/src/state/createStore';
 import {mapActions, mapState} from "vuex";
 import {fetchWitnessManifest, getInfoResponses} from "@/modules/iiif-manifest";
+import {miradorTileRetryPlugin} from "@/modules/mirador-tile-retry";
 
 let NEXT_MUI_CLASSES_SEED = 0;
 // same breakpoint as the on-mobile sass mixin
@@ -168,7 +169,7 @@ export default {
             {store: this.miradorStore},
             React.createElement(
               MiradorApp,
-              {plugins: [...miradorImageToolsPlugin]}
+              {plugins: [...miradorImageToolsPlugin, ...miradorTileRetryPlugin]}
             )
           ),
         )
