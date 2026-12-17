@@ -54,7 +54,16 @@ describe('MiradorViewer', () => {
   beforeEach(() => {
     fetchMock.mockReset().mockRejectedValue(new TypeError('NetworkError when attempting to fetch resource.'))
     vi.spyOn(console, 'warn').mockImplementation(() => {})
-    viewer = { miradorStore: createStore(), windowId: 'document', ...MiradorViewer.methods }
+    viewer = {
+      miradorStore: createStore(),
+      windowId: 'document',
+      canvasIds: [`${ARK}/canvas/f402`, `${ARK}/canvas/f403`],
+      canvasIndex: 0,
+      ...MiradorViewer.methods,
+      // layout store
+      setCanvasIndex: vi.fn(function (index) { this.canvasIndex = index }),
+      $emit: vi.fn()
+    }
   })
   afterEach(() => {
     viewer.unsubscribeErrors?.()
@@ -94,5 +103,49 @@ describe('MiradorViewer', () => {
 
     expect(infoJsonRequests()).toEqual([`${ARK}/f402/info.json`, `${ARK}/f403/info.json`, `${ARK}/f402/info.json`])
     expect(state().errors.items).toEqual([])
+  })
+
+  it('keeps in the store the page turned in mirador, so that showing the page of the store before shows it again', async () => {
+    viewer.receiveInfoResponses(manifest)
+    openWindow()
+    viewer.watchErrors()
+    await flush()
+    expect(viewer.setCanvasIndex).not.toHaveBeenCalled()
+
+    viewer.miradorStore.dispatch(Mirador.actions.setCanvas('document', `${ARK}/canvas/f403`))
+    expect(viewer.setCanvasIndex).toHaveBeenCalledWith(1)
+    viewer.miradorStore.dispatch(Mirador.actions.setCanvas('document', `${ARK}/canvas/f402`))
+    expect(viewer.setCanvasIndex.mock.calls).toEqual([[1], [0]])
+    expect(viewer.$emit.mock.calls).toEqual([['page-turned', 1], ['page-turned', 0]])
+  })
+
+  it('does not tell of the page shown from the store (reading follow, page break clicked) as a page turned', async () => {
+    viewer.receiveInfoResponses(manifest)
+    openWindow()
+    viewer.watchErrors()
+    await flush()
+
+    viewer.canvasIndex = 1
+    viewer.miradorStore.dispatch(Mirador.actions.setCanvas('document', `${ARK}/canvas/f403`))
+    expect(viewer.setCanvasIndex).not.toHaveBeenCalled()
+    expect(viewer.$emit).not.toHaveBeenCalled()
+  })
+
+  it('shows the page of the store when mirador opens on a page asked before it changed, without telling of a page turned', async () => {
+    viewer.receiveInfoResponses(manifest)
+    viewer.watchErrors()
+    // the config is built with the first page; a page break is clicked meanwhile
+    viewer.canvasIndex = 1
+    viewer.canvasAwaited = true
+    openWindow()
+    await flush()
+
+    expect(viewer.miradorStore.getState().windows.document.canvasId).toBe(`${ARK}/canvas/f403`)
+    expect(viewer.setCanvasIndex).not.toHaveBeenCalled()
+    expect(viewer.$emit).not.toHaveBeenCalled()
+
+    // then a page turned by the reader is told again
+    viewer.miradorStore.dispatch(Mirador.actions.setCanvas('document', `${ARK}/canvas/f402`))
+    expect(viewer.$emit.mock.calls).toEqual([['page-turned', 0]])
   })
 })
