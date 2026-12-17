@@ -52,6 +52,7 @@
       <div
         class="document"
         :class="documentCssClass"
+        :style="{ '--controls-height': `${controlsHeight}px` }"
       >
         <div class="columns">
           <document-tag-bar
@@ -67,7 +68,10 @@
             :doc-id="docId"
           />
         </div>
-        <div class="is-flex is-justify-content-center is-align-content-center">
+        <div
+          ref="controls"
+          class="document__controls is-flex is-justify-content-center is-align-content-center"
+        >
           <ul
             v-if="displayedManifestUrl"
             class="controls is-flex"
@@ -288,7 +292,10 @@
               </section>
 
               <!-- transcription -->
-              <section class="document-section document-section-for-transcription">
+              <section
+                ref="transcription"
+                class="document-section document-section-for-transcription"
+              >
                 <div class="heading is-uppercase is-flex is-justify-content-space-between">
                   <span class="heading-content">Édition</span>
                   <span
@@ -471,13 +478,15 @@
           </div>
           <div
             v-show="type === 'text-and-images-mode' || type === 'images-mode'"
+            ref="miradorView"
             class="column_mirador"
             :class="viewerMode"
-            :style="miradorViewCssStyle"
           >
             <mirador-viewer
               v-if="document && displayedManifestUrl"
               class="mirador-container"
+              fit-height-on-mobile
+              :fit-height-max-width="STACKED_MAX_WIDTH"
               :manifest-url="displayedManifestUrl"
               :canvas-ids="displayedWitness ? displayedWitness['canvas-ids'] : []"
               :title="document.title"
@@ -734,6 +743,9 @@ import NoteActions from "@/components/forms/editor/NoteActions.vue";
 import DocumentNotes from "@/components/document/DocumentNotes.vue";
 import escapeRegExp from "lodash/escapeRegExp";
 import MiradorViewer from "@/components/MiradorViewer.vue";
+// below this width the viewer is stacked above the transcription: same breakpoint as the on-small-tablet sass mixin
+const STACKED_MAX_WIDTH = 800;
+
 export default {
   name: "Document",
   //emit: ["open-witness-modal"],
@@ -784,7 +796,10 @@ export default {
       docIdList: [],
       witnessTmpList: [],
 
-      miradorViewBoundingTop: 0,
+      // height of the view mode buttons, which stay at the top of the screen above the text and the viewer
+      controlsHeight: 0,
+      stacked: window.matchMedia(`(max-width: ${STACKED_MAX_WIDTH}px)`).matches,
+      STACKED_MAX_WIDTH,
 
       isLoading: true,
       authorised: true,
@@ -819,9 +834,6 @@ export default {
         return 'can-edit';
       }
       return this.preview ? "is-preview" : "";
-    },
-    miradorViewCssStyle: function(){
-      return 'margin-top:' +  this.miradorViewBoundingTop + 'px';
     },
     // witness shown in Mirador
     displayedWitness() {
@@ -896,6 +908,10 @@ export default {
     },
   },
   watch: {
+    // the buttons are shown once the document is loaded (Vue 2 has no function refs, called with the element)
+    isLoading() {
+      this.$nextTick(() => this.observeControls(this.$refs.controls));
+    },
     titleEditor: function (val) {
       console.log("DocumentVue / watch / titleEditor : ", val)
     },
@@ -916,7 +932,7 @@ export default {
       } else if (val !== oldVal) {
         if (!this.preview) {
           this.type = "text-and-images-mode"
-          window.scrollTo({top: 0, behavior: 'smooth'});
+          this.$nextTick(() => this.scrollToMiradorView());
         } else {
           // Mode Preview : on conserve les marges
           this.type = "images-mode"
@@ -952,10 +968,12 @@ export default {
   beforeDestroy() {
     this.setViewerMode(null);
     this.setDisplayedManifestUrl(null);
-    window.removeEventListener('scroll', this.updateMiradorTopPosition);
+    this.controlsObserver?.disconnect();
+    this.stackedMedia?.removeEventListener("change", this.updateStacked);
   },
   async mounted() {
-    window.addEventListener('scroll', this.updateMiradorTopPosition);
+    this.stackedMedia = window.matchMedia(`(max-width: ${STACKED_MAX_WIDTH}px)`);
+    this.stackedMedia.addEventListener("change", this.updateStacked);
     await this.load(this.docId);
     /*console.log("mounted this.currentLock", this.currentLock)
     if (this.currentLock && this.currentLock.id) {
@@ -1163,14 +1181,29 @@ export default {
         const data = { id: this.docId, type: "document", attributes };
         this.$store.dispatch('document/save', data);
     },
-    updateMiradorTopPosition() {
-      const textView = document.getElementById("document-text-view");
-      if (textView) {
-        const top = textView.getBoundingClientRect().top;
-        const textViewContents = document.getElementById("document-text-view__contents");
-        const topMax = textViewContents.getBoundingClientRect().height;
-        this.miradorViewBoundingTop = top < 0 ? Math.min(topMax, -Math.floor(top)) : 0;
-      }
+    updateStacked({ matches }) {
+      this.stacked = matches;
+    },
+    // the buttons and the viewer follow the page in css (sticky), nothing moves on scroll: the height of the buttons,
+    // under which the viewer stays, is measured only when it changes
+    observeControls(controls) {
+      this.controlsObserver?.disconnect();
+      this.controls = controls;
+      if (!controls) return;
+      this.controlsObserver ??= new ResizeObserver(this.measureControls);
+      this.controlsObserver.observe(controls);
+    },
+    measureControls() {
+      this.controlsHeight = Math.round(this.controls?.getBoundingClientRect().height ?? 0);
+    },
+    // on opening a witness, scroll the document to the transcription under the buttons (stacked: to the viewer above it)
+    scrollToMiradorView() {
+      // the buttons are shown with the viewer: measured now rather than after the scroll
+      this.measureControls();
+      this.$nextTick(() => {
+        const target = this.stacked ? this.$refs.miradorView : this.$refs.transcription;
+        target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
     }
   },
 };
@@ -1219,9 +1252,14 @@ export default {
       margin-top: 20px;
       width: 50% !important;
 
-      @include on-mobile {
+      @include on-small-tablet {
         width: 100% !important;
       }
+    }
+
+    // level with the text beside it
+    & > .document__display > .column_mirador.text-and-images-mode {
+      margin-top: 20px;
     }
 
     /* Fin ajout par Victor */
@@ -1349,14 +1387,14 @@ export default {
       & > .document__display {
         gap: 20px;
 
-        @include on-mobile {
-          flex-direction: column-reverse;
+        @include on-small-tablet {
+          flex-direction: column;
         }
 
         & > .document__display > .document__content.text-and-images-mode {
           width: calc( 50% - 10px ) !important;
 
-          @include on-mobile {
+          @include on-small-tablet {
             width: 100% !important;
           }
         }
@@ -1378,8 +1416,8 @@ export default {
       gap: 20px;
       margin-top: 20px;
 
-      @include on-mobile {
-        flex-direction: column-reverse;
+      @include on-small-tablet {
+        flex-direction: column;
       }
     }
 
@@ -1396,7 +1434,7 @@ export default {
     & > .document__display > .document__content.text-and-images-mode {
       width: calc( 50% - 10px ) !important;
 
-      @include on-mobile {
+      @include on-small-tablet {
         width: 100% !important;
       }
     }
@@ -2272,12 +2310,30 @@ nav.previous-next-navigation {
 }
 
 /* Ajout par Victor */
+// view mode buttons: stay at the top of the screen while the document scrolls under them
+.document__controls {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: white;
+  margin-bottom: 30px;
+
+  &:empty {
+    margin-bottom: 0;
+  }
+}
+
+// scrolled to on opening a witness: under the buttons
+.document-section-for-transcription,
+.column_mirador {
+  scroll-margin-top: var(--controls-height);
+}
+
 .controls {
   width: 100%;
   border-top: 1px dashed #b9192f;
   border-bottom: 1px solid #b8b8b8;
   padding: 12px 0 5px;
-  margin-bottom: 30px;
   justify-content: center;
   align-items: center;
   gap: 20px;
@@ -2352,8 +2408,42 @@ nav.previous-next-navigation {
 }
 .column_mirador.text-and-images-mode {
   width: 50%;
-  @include on-mobile {
+  // stays in the screen, under the buttons, while the text beside it scrolls
+  position: sticky;
+  top: var(--controls-height);
+  align-self: flex-start;
+
+  & ::v-deep .vue-mirador-container {
+    height: calc(100vh - var(--controls-height));
+  }
+
+  @include on-small-tablet {
     width: 100%;
+    position: static;
+
+    // height fitted to the image (fit-height-on-mobile), under the buttons
+    & ::v-deep .vue-mirador-container {
+      max-height: calc(100svh - var(--controls-height));
+    }
+  }
+}
+
+// stacked viewer: between the sections above the transcription and the transcription
+@include on-small-tablet {
+  .document__display:has(> #document-text-view.text-and-images-mode) {
+    gap: 0 !important;
+  }
+  #document-text-view.text-and-images-mode,
+  #document-text-view.text-and-images-mode > #document-text-view__contents {
+    display: contents !important;
+  }
+  #document-text-view.text-and-images-mode > #document-text-view__contents > .document-section-for-transcription,
+  #document-text-view.text-and-images-mode > #document-text-view__contents > .document-section-for-transcription ~ * {
+    order: 2;
+  }
+  .column_mirador.text-and-images-mode {
+    order: 1;
+    margin-bottom: 20px;
   }
 }
 .column_mirador.images-mode {
