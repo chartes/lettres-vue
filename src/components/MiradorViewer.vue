@@ -42,6 +42,8 @@ export default {
     // widest screen considered mobile by fitHeightOnMobile
     fitHeightMaxWidth: { type: Number, default: MOBILE_MAX_WIDTH }
   },
+  // page turned in Mirador by the reader (previous/next, thumbnails), with its canvas index
+  emits: ["page-turned"],
   data() {
     return {
       reactRoot: null,
@@ -50,6 +52,8 @@ export default {
       canvasId: '',
       unsubscribeFitHeight: null,
       unsubscribeErrors: null,
+      // set when Mirador is asked for a page, until it shows the page of the store
+      canvasAwaited: false,
     };
   },
   computed: {
@@ -166,6 +170,8 @@ export default {
         // adds the window, which asks for them otherwise
         this.miradorStore = createStore();
         this.receiveInfoResponses(manifest);
+        // the page of the store may have changed since the config was built
+        this.canvasAwaited = true;
         this.miradorStore.dispatch(Mirador.actions.importConfig(viewerConfig));
         this.watchErrors();
         this.reactRoot.render(
@@ -235,8 +241,25 @@ export default {
         });
 
         const canvasId = state.windows?.[this.windowId]?.canvasId ?? null;
+        const storeCanvasId = this.canvasIds[this.canvasIndex];
+        if (canvasId && canvasId === storeCanvasId) this.canvasAwaited = false;
         if (canvasId === shownCanvasId) return;
         shownCanvasId = canvasId;
+        const canvasIndex = this.canvasIds.indexOf(canvasId);
+        if (canvasIndex < 0 || canvasIndex === this.canvasIndex) {
+          // the page of the store, or none
+        } else if (this.canvasAwaited) {
+          // a page asked before the store changed again (the config built while the manifest was fetched, a click on
+          // a page break while the reading follow moves the text), or the first page of a new manifest: not a page
+          // turned by the reader, which would bring the text back to it. Mirador shows the page of the store.
+          this.canvasAwaited = false;
+          if (storeCanvasId) this.miradorStore.dispatch(Mirador.actions.setCanvas(this.windowId, storeCanvasId));
+        } else {
+          // page turned in Mirador: kept in the store, so that a click on a page break or the reading follow showing
+          // the page of the store before shows it again
+          this.setCanvasIndex(canvasIndex);
+          this.$emit("page-turned", canvasIndex);
+        }
         Object.entries(this.miradorStore.getState().infoResponses ?? {})
           .filter(([, response]) => response?.error)
           .forEach(([infoId]) => this.miradorStore.dispatch(Mirador.actions.removeInfoResponse(infoId)));
@@ -271,6 +294,7 @@ export default {
       const action = Mirador.actions.updateWindow(this.windowId, {
         manifestId: this.manifestUrl,
       });
+      this.canvasAwaited = true;
       this.dispatchMiradorAction(action);
     },
 
@@ -281,6 +305,7 @@ export default {
       if (this.viewerMode === "text-mode" || !this.viewerMode) {
         this.setViewerMode("text-and-images-mode");
       }
+      this.canvasAwaited = true;
       this.dispatchMiradorAction(action);
     },
 

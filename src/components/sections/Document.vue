@@ -295,6 +295,7 @@
               <section
                 ref="transcription"
                 class="document-section document-section-for-transcription"
+                @click.capture="readFromPageBreak"
               >
                 <div class="heading is-uppercase is-flex is-justify-content-space-between">
                   <span class="heading-content">Édition</span>
@@ -483,7 +484,7 @@
             :class="viewerMode"
           >
             <mirador-viewer
-              v-if="document && displayedManifestUrl"
+              v-if="document && displayedManifestUrl && !openingAtPageBreak"
               class="mirador-container"
               fit-height-on-mobile
               :fit-height-max-width="STACKED_MAX_WIDTH"
@@ -492,6 +493,7 @@
               :title="document.title"
               :witness-content="displayedWitness ? displayedWitness.content : null"
               :window-id="docId.toString()"
+              @page-turned="scrollToPage"
             />
           </div>
         </div>
@@ -743,7 +745,7 @@ import NoteActions from "@/components/forms/editor/NoteActions.vue";
 import DocumentNotes from "@/components/document/DocumentNotes.vue";
 import escapeRegExp from "lodash/escapeRegExp";
 import MiradorViewer from "@/components/MiradorViewer.vue";
-import { followPageBreaks } from "@/modules/reading-follow";
+import { followPageBreaks, keepOnReadingLine, scrollToPageBreak } from "@/modules/reading-follow";
 
 // below this width the viewer is stacked above the transcription: same breakpoint as the on-small-tablet sass mixin
 const STACKED_MAX_WIDTH = 800;
@@ -800,6 +802,8 @@ export default {
 
       // height of the view mode buttons, which stay at the top of the screen above the text and the viewer
       controlsHeight: 0,
+      // the clicked page break while the viewer opens at it, Mirador and the reading follow waiting
+      openingAtPageBreak: null,
       stacked: window.matchMedia(`(max-width: ${STACKED_MAX_WIDTH}px)`).matches,
       STACKED_MAX_WIDTH,
 
@@ -844,14 +848,15 @@ export default {
     // reading follow: beside the text, the viewer shows the page of the transcription being read (its page breaks);
     // not when stacked, the viewer being then above the transcription read
     readingFollowCanvasIds() {
-      const followed = !this.preview && !this.isLoading && !this.stacked && this.type === "text-and-images-mode";
+      const followed = !this.preview && !this.isLoading && !this.stacked && this.type === "text-and-images-mode"
+        && !this.openingAtPageBreak;
       return followed ? this.displayedWitness?.["canvas-ids"] ?? null : null;
     },
     ...mapState("document", ["document", "documentLoading", "collections", "witnesses", "currentLock"]),
     ...mapState("search", ["documents", "searchTerm", "searchType"]),
     ...mapState("user", ["current_user", "jwt"]),
     ...mapState("locks", ["lockOwner"]),
-    ...mapState("layout", ["displayedManifestUrl", "viewerMode"]),
+    ...mapState("layout", ["displayedManifestUrl", "viewerMode", "canvasIndex"]),
     ...mapActions("search", ["getDocumentsTotal"]),
     ...mapGetters("document", ["locationDateFrom", "locationDateTo"]),
     ...mapGetters("placenames", ["getRoleByLabel"]),
@@ -940,7 +945,12 @@ export default {
       } else if (val !== oldVal) {
         if (!this.preview) {
           this.type = "text-and-images-mode"
-          this.$nextTick(() => this.scrollToMiradorView());
+          const pageBreak = this.clickedPageBreak;
+          if (pageBreak?.isConnected && !this.stacked) {
+            this.openAtPageBreak(pageBreak);
+          } else {
+            this.$nextTick(() => this.scrollToMiradorView());
+          }
         } else {
           // Mode Preview : on conserve les marges
           this.type = "images-mode"
@@ -987,6 +997,7 @@ export default {
     this.controlsObserver?.disconnect();
     this.stackedMedia?.removeEventListener("change", this.updateStacked);
     this.stopReadingFollow?.();
+    this.stopKeepingOnReadingLine?.();
   },
   async mounted() {
     this.stackedMedia = window.matchMedia(`(max-width: ${STACKED_MAX_WIDTH}px)`);
@@ -1208,6 +1219,7 @@ export default {
       if (canvasIds && this.$refs.transcription) {
         this.stopReadingFollow = followPageBreaks(this.$refs.transcription, canvasIds, this.setCanvasIndex, {
           topInset: this.controlsHeight,
+          getCanvasIndex: () => this.canvasIndex,
         });
       }
     },
@@ -1230,6 +1242,48 @@ export default {
       this.$nextTick(() => {
         const target = this.stacked ? this.$refs.miradorView : this.$refs.transcription;
         target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    },
+    // page turned in the viewer beside the text: the text is brought to that page on the reading line
+    scrollToPage(canvasIndex) {
+      if (this.readingFollowCanvasIds && this.$refs.transcription) {
+        scrollToPageBreak(this.$refs.transcription, this.readingFollowCanvasIds, canvasIndex, { topInset: this.controlsHeight });
+      }
+    },
+    // a click on a page break (its page is shown by DocumentTranscription) reads from it: put on the reading line,
+    // the reading follow shows the same page instead of that of the text the scroll brought there.
+    // Viewer closed or of another witness: it opens at the page break (openAtPageBreak). Listened to in capture, before
+    // the listener of the link (DocumentTranscription), which opens the viewer: the browser runs the watchers between
+    // the listeners of a click, before the page break would be known.
+    readFromPageBreak(event) {
+      const pageBreak = event.target.closest?.("a.pb");
+      if (!pageBreak || this.stacked) return;
+      this.clickedPageBreak = pageBreak;
+      // read by the watcher of displayedManifestUrl, run once the listener of the link has shown the page
+      setTimeout(() => {
+        this.clickedPageBreak = null;
+      });
+      if (this.readingFollowCanvasIds) {
+        this.keepOnReadingLine(pageBreak);
+      }
+    },
+    keepOnReadingLine(pageBreak, onStop) {
+      this.stopKeepingOnReadingLine?.();
+      this.stopKeepingOnReadingLine = keepOnReadingLine(pageBreak, { topInset: this.controlsHeight, onStop });
+    },
+    // viewer opened by a click on a page break: 1. its column opens, halving the width of the text, 2. the text is
+    // brought to the page break on the reading line, kept there until laid out, 3. Mirador opens and the reading
+    // follow starts, from that page break. Otherwise the reading follow shows the page of the text the new layout
+    // brought on the reading line, and Mirador lays out the columns when it sets the viewer mode.
+    openAtPageBreak(pageBreak) {
+      this.openingAtPageBreak = pageBreak;
+      this.setViewerMode("text-and-images-mode");
+      this.$nextTick(() => {
+        this.measureControls();
+        // once laid out
+        requestAnimationFrame(() => this.keepOnReadingLine(pageBreak, () => {
+          this.openingAtPageBreak = null;
+        }));
       });
     }
   },
