@@ -748,6 +748,7 @@ import AppButton from "@/components/ui/AppButton.vue";
 import AppCollapse from "@/components/ui/AppCollapse.vue";
 
 import AppModal from "@/components/ui/AppModal.vue";
+import { followPageBreaks } from "@/modules/reading-follow";
 
 // below this width the viewer is stacked above the transcription: same breakpoint as the on-small-tablet sass mixin
 const STACKED_MAX_WIDTH = 800;
@@ -843,6 +844,12 @@ export default {
     // witness shown in Mirador
     displayedWitness() {
       return (this.witnesses || []).find(w => w.manifest_url === this.displayedManifestUrl) || null;
+    },
+    // reading follow: beside the text, the viewer shows the page of the transcription being read (its page breaks);
+    // not when stacked, the viewer being then above the transcription read
+    readingFollowCanvasIds() {
+      const followed = !this.preview && !this.isLoading && !this.stacked && this.type === "text-and-images-mode";
+      return followed ? this.displayedWitness?.["canvas-ids"] ?? null : null;
     },
     ...mapState("document", ["document", "documentLoading", "collections", "witnesses", "currentLock"]),
     ...mapState("search", ["documents", "searchTerm", "searchType"]),
@@ -965,12 +972,22 @@ export default {
     canEdit: function () {
       console.log("watch canEdit", this.canEdit)
     },
+    readingFollowCanvasIds: {
+      handler: "followReading",
+      flush: "post",
+    },
+    // the reading lines are counted under the buttons
+    controlsHeight: {
+      handler: "followReading",
+      flush: "post",
+    },
   },
   beforeUnmount() {
     this.setViewerMode(null);
     this.setDisplayedManifestUrl(null);
     this.controlsObserver?.disconnect();
     this.stackedMedia?.removeEventListener("change", this.updateStacked);
+    this.stopReadingFollow?.();
   },
   async mounted() {
     this.stackedMedia = window.matchMedia(`(max-width: ${STACKED_MAX_WIDTH}px)`);
@@ -984,7 +1001,7 @@ export default {
   },
   methods: {
     ...mapActions("locks", ["fetchLockOwner"]),
-    ...mapActions("layout", ["setLastSeen", "setDisplayedManifestUrl", "setViewerMode"]),
+    ...mapActions("layout", ["setLastSeen", "setDisplayedManifestUrl", "setViewerMode", "setCanvasIndex"]),
     async load(docId) {
       this.isLoading = true;
       try {
@@ -1184,6 +1201,16 @@ export default {
     },
     updateStacked({ matches }) {
       this.stacked = matches;
+    },
+    followReading() {
+      this.stopReadingFollow?.();
+      this.stopReadingFollow = null;
+      const canvasIds = this.readingFollowCanvasIds;
+      if (canvasIds && this.$refs.transcription) {
+        this.stopReadingFollow = followPageBreaks(this.$refs.transcription, canvasIds, this.setCanvasIndex, {
+          topInset: this.controlsHeight,
+        });
+      }
     },
     // the buttons and the viewer follow the page in css (sticky), nothing moves on scroll: the height of the buttons,
     // under which the viewer stays, is measured only when it changes
