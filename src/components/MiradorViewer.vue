@@ -7,6 +7,7 @@
 </template>
 
 <script>
+import { markRaw } from "vue";
 import React from 'react';
 import ReactDOM from "react-dom/client";
 import {Provider} from 'react-redux';
@@ -162,10 +163,13 @@ export default {
             seed: NEXT_MUI_CLASSES_SEED++
           }
         }
-        this.reactRoot = ReactDOM.createRoot(document.getElementById(viewerContainerId));
+        // markRaw: Vue would wrap the React root and the Mirador store in its reactive proxies, through which React
+        // reaches its tree: its components then get a proxy as `this`, and React, comparing them to themselves,
+        // unmounts the OpenSeadragon viewer it has just mounted (production build)
+        this.reactRoot = markRaw(ReactDOM.createRoot(document.getElementById(viewerContainerId)));
         // as createPluggableStore does, but with the info.json of the images received before the config
         // adds the window, which asks for them otherwise
-        this.miradorStore = createStore();
+        this.miradorStore = markRaw(createStore());
         this.receiveInfoResponses(manifest);
         // the page of the store may have changed since the config was built
         this.canvasAwaited = true;
