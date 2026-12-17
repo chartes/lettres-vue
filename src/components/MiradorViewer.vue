@@ -38,7 +38,9 @@ export default {
     witnessContent: { type: String, default: null },
     windowId: {type: String, default: "document"},
     // on mobile, size the viewer on the displayed image instead of the full screen height
-    fitHeightOnMobile: { type: Boolean, default: false }
+    fitHeightOnMobile: { type: Boolean, default: false },
+    // widest screen considered mobile by fitHeightOnMobile
+    fitHeightMaxWidth: { type: Number, default: MOBILE_MAX_WIDTH }
   },
   data() {
     return {
@@ -184,17 +186,21 @@ export default {
     fitHeight() {
       const container = document.getElementById(`vue-mirador-container-${this.windowId}`);
       if (!container) return;
-      if (window.innerWidth > MOBILE_MAX_WIDTH) {
+      if (window.innerWidth > this.fitHeightMaxWidth) {
         container.style.height = "";
+        this.fittedHeight = null;
         return;
       }
       const canvas = Mirador.selectors.getCurrentCanvas(this.miradorStore.getState(), { windowId: this.windowId });
       if (!canvas || !canvas.getWidth() || !canvas.getHeight()) return;
       // top bar + image fitted to the viewer width + room for the overlaid controls above and below the image
       const imageHeight = container.clientWidth * canvas.getHeight() / canvas.getWidth();
-      const height = Math.round(Math.min(TOP_BAR_HEIGHT + imageHeight + 2 * CONTROLS_HEIGHT, window.innerHeight));
-      if (container.style.height !== `${height}px`) {
-        container.style.height = `${height}px`;
+      // at most the screen height without the browser bars (svh): it does not change when they show or hide on
+      // scroll, which would move the text below the viewer
+      const height = `min(${Math.round(TOP_BAR_HEIGHT + imageHeight + 2 * CONTROLS_HEIGHT)}px, 100svh)`;
+      if (this.fittedHeight !== height) {
+        container.style.height = height;
+        this.fittedHeight = height;
       }
     },
     // Mirador asks Gallica only for the tiles of the images whose info.json the manifest gives

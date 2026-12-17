@@ -713,7 +713,8 @@ a.portail_button:hover {
   display: flex;
   align-items: flex-start;
   gap: 40px;
-  overflow: hidden;
+  // clip rather than hidden: does not make a scroll container, which would stop the viewer of a document following the page (sticky)
+  overflow: clip;
 
   @include on-small-tablet {
     display: block !important;
