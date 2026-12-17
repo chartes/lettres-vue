@@ -32,8 +32,9 @@ export default {
   props: {
     manifestUrl: { type: String, required: true },
     // canvases of the witness images, in their order (canvas-ids of the witness): the browser takes them
-    // from the Gallica manifests, which refuse the server
-    canvasIds: { type: Array, required: true },
+    // from the Gallica manifests, which refuse the server. None when the API does not give them (canvas-ids missing):
+    // Mirador shows the manifest of the server, and the pages are not followed
+    canvasIds: { type: Array, default: () => [] },
     // shown in the information panel, like the manifest of the server: title of the document, citation of the witness
     title: { type: String, default: null },
     witnessContent: { type: String, default: null },

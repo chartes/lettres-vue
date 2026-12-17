@@ -131,6 +131,20 @@ describe('MiradorViewer', () => {
     expect(viewer.$emit).not.toHaveBeenCalled()
   })
 
+  it('shows the manifest of the server for a witness without canvas ids, without following its pages', async () => {
+    // canvas-ids missing from the API: the prop takes its default
+    viewer.canvasIds = MiradorViewer.props.canvasIds.default()
+    viewer.receiveInfoResponses(manifest)
+    openWindow()
+    viewer.watchErrors()
+    await flush()
+
+    viewer.miradorStore.dispatch(Mirador.actions.setCanvas('document', `${ARK}/canvas/f403`))
+    expect(viewer.miradorStore.getState().windows.document.canvasId).toBe(`${ARK}/canvas/f403`)
+    expect(viewer.setCanvasIndex).not.toHaveBeenCalled()
+    expect(viewer.$emit).not.toHaveBeenCalled()
+  })
+
   it('shows the page of the store when mirador opens on a page asked before it changed, without telling of a page turned', async () => {
     viewer.receiveInfoResponses(manifest)
     viewer.watchErrors()
