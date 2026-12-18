@@ -59,6 +59,8 @@ describe('MiradorViewer', () => {
       windowId: 'document',
       canvasIds: [`${ARK}/canvas/f402`, `${ARK}/canvas/f403`],
       canvasIndex: 0,
+      sharedCanvasIndex: true,
+      ownCanvasIndex: 0,
       ...MiradorViewer.methods,
       // layout store
       setCanvasIndex: vi.fn(function (index) { this.canvasIndex = index }),
@@ -117,6 +119,29 @@ describe('MiradorViewer', () => {
     viewer.miradorStore.dispatch(Mirador.actions.setCanvas('document', `${ARK}/canvas/f402`))
     expect(viewer.setCanvasIndex.mock.calls).toEqual([[1], [0]])
     expect(viewer.$emit.mock.calls).toEqual([['page-turned', 1], ['page-turned', 0]])
+  })
+
+  it('keeps to itself the page turned in a preview, which another viewer of the search page does not follow', async () => {
+    viewer.sharedCanvasIndex = false
+    viewer.receiveInfoResponses(manifest)
+    openWindow()
+    viewer.watchErrors()
+    await flush()
+
+    viewer.miradorStore.dispatch(Mirador.actions.setCanvas('document', `${ARK}/canvas/f403`))
+    expect(viewer.ownCanvasIndex).toBe(1)
+    expect(viewer.setCanvasIndex).not.toHaveBeenCalled()
+    expect(viewer.$emit.mock.calls).toEqual([['page-turned', 1]])
+
+    // page turned in another preview, kept in the store by none of them; then another witness opened
+    viewer.setCanvasId = vi.fn()
+    viewer.setManifestUrl = vi.fn()
+    viewer.canvasIndex = 0
+    MiradorViewer.watch.canvasIndex.call(viewer)
+    expect(viewer.setCanvasId).not.toHaveBeenCalled()
+    MiradorViewer.watch.manifestUrl.call(viewer, 'http://localhost/iiif/witnesses/2/manifest')
+    expect(viewer.ownCanvasIndex).toBe(0)
+    expect(viewer.setManifestUrl).toHaveBeenCalled()
   })
 
   it('does not tell of the page shown from the store (reading follow, page break clicked) as a page turned', async () => {

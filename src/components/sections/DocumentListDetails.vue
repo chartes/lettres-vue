@@ -62,6 +62,7 @@
       :title="title"
       :witness-content="displayedWitness.content"
       :window-id="documentId.toString()"
+      :shared-canvas-index="false"
       fit-height-on-mobile
     />
   </div>

@@ -42,7 +42,11 @@ export default {
     // on mobile, size the viewer on the displayed image instead of the full screen height
     fitHeightOnMobile: { type: Boolean, default: false },
     // widest screen considered mobile by fitHeightOnMobile
-    fitHeightMaxWidth: { type: Number, default: MOBILE_MAX_WIDTH }
+    fitHeightMaxWidth: { type: Number, default: MOBILE_MAX_WIDTH },
+    // page shown: the canvasIndex of the layout store, shared with the transcription (document page, reading follow),
+    // or, when false, a page of the viewer's own (search previews, which show several viewers at once), which a
+    // witness opened anew starts on its first page
+    sharedCanvasIndex: { type: Boolean, default: true }
   },
   // page turned in Mirador by the reader (previous/next, thumbnails), with its canvas index
   emits: ["page-turned"],
@@ -56,6 +60,8 @@ export default {
       unsubscribeErrors: null,
       // set when Mirador is asked for a page, until it shows the page of the store
       canvasAwaited: false,
+      // page of the viewer when it does not share the canvasIndex of the store
+      ownCanvasIndex: 0,
     };
   },
   computed: {
@@ -65,10 +71,13 @@ export default {
   watch: {
     manifestUrl(newValue, oldValue) {
       console.log("Mirador watch manifestUrl / newValue : ", newValue)
+      if (!this.sharedCanvasIndex) this.ownCanvasIndex = 0;
       this.setManifestUrl(this.manifestUrl);
     },
     canvasIndex() {
       console.log("Mirador watch canvasIndex", this.canvasIndex)
+      // the page of another viewer
+      if (!this.sharedCanvasIndex) return;
       this.setCanvasId(this.canvasIndex)
     },
     viewerMode: {
@@ -92,6 +101,14 @@ export default {
   },
   methods: {
     ...mapActions("layout", ["setViewerMode", "setCanvasIndex"]),
+    // page of the viewer: the canvasIndex of the store, or its own (sharedCanvasIndex)
+    getCanvasIndex() {
+      return this.sharedCanvasIndex ? this.canvasIndex : this.ownCanvasIndex;
+    },
+    keepCanvasIndex(canvasIndex) {
+      if (this.sharedCanvasIndex) this.setCanvasIndex(canvasIndex);
+      else this.ownCanvasIndex = canvasIndex;
+    },
     async initialize() {
       if (this.viewerMode === "text-mode" || !this.viewerMode) {
         this.setViewerMode("text-and-images-mode");
@@ -125,7 +142,7 @@ export default {
               id: this.windowId,
               loadedManifest: url,
               ...(manifest && { manifest }),
-              canvasIndex: this.canvasIndex
+              canvasIndex: this.getCanvasIndex()
             },
           ],
           window: {
@@ -243,12 +260,12 @@ export default {
         });
 
         const canvasId = state.windows?.[this.windowId]?.canvasId ?? null;
-        const storeCanvasId = this.canvasIds[this.canvasIndex];
+        const storeCanvasId = this.canvasIds[this.getCanvasIndex()];
         if (canvasId && canvasId === storeCanvasId) this.canvasAwaited = false;
         if (canvasId === shownCanvasId) return;
         shownCanvasId = canvasId;
         const canvasIndex = this.canvasIds.indexOf(canvasId);
-        if (canvasIndex < 0 || canvasIndex === this.canvasIndex) {
+        if (canvasIndex < 0 || canvasIndex === this.getCanvasIndex()) {
           // the page of the store, or none
         } else if (this.canvasAwaited) {
           // a page asked before the store changed again (the config built while the manifest was fetched, a click on
@@ -259,7 +276,7 @@ export default {
         } else {
           // page turned in Mirador: kept in the store, so that a click on a page break or the reading follow showing
           // the page of the store before shows it again
-          this.setCanvasIndex(canvasIndex);
+          this.keepCanvasIndex(canvasIndex);
           this.$emit("page-turned", canvasIndex);
         }
         Object.entries(this.miradorStore.getState().infoResponses ?? {})
